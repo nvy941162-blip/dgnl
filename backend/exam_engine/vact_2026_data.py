@@ -1119,12 +1119,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho phương trình 2 2 1   x mx x  với m là tham số thực. Tập hợp tất cả giá trị của m để \nphương trình trên vô nghiệm là:",
+            "prompt": "Cho phương trình 2 2 1- + = -x mx x  với m là tham số thực. Tập hợp tất cả giá trị của m để \nphương trình trên vô nghiệm là:",
             "options": {
-                "A": "1 ; .2     ",
-                "B": "1 ;2 .2     ",
-                "C": "1; .2     ",
-                "D": " ;2 ."
+                "A": "1 ; .2( )  ∞  ",
+                "B": "1 ;2 .2( )    ",
+                "C": "1; .2( ) -∞   ",
+                "D": "( );2 .-∞"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 62 theo chuẩn ĐHQG-HCM 2026."
@@ -1155,7 +1155,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho 2log 5a , 5log 3b . Biết 24log 15  ma abn ab  với m, n là các số nguyên. Giá trị \n2 2 S m n  là:",
+            "prompt": "Cho 2log 5=a , 5log 3=b . Biết 24log 15 += +ma abn ab  với m, n là các số nguyên. Giá trị \n2 2= +S m n  là:",
             "options": {
                 "A": "2.",
                 "B": "5.",
@@ -1209,7 +1209,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Tập nghiệm của phương trình cos 2 3sin 2 0  x x  là: \nA. 52 ; 2 ; 2 ,2 6 6        S k k k k     . \nC. 22 ; 2 ; 2 ,2 3 3        S k k k k     . \nB. 52 ; 2 ,6 6       S k k k    .  \nD. 22 ; 2 ,3 3       S k k k    .",
+            "prompt": "Tập nghiệm của phương trình cos 2 3sin 2 0+ - =x x  là: \nA. 52 ; 2 ; 2 ,2 6 6{ }= + + + ∈   'S k k k kπ π ππ π π . \nC. 22 ; 2 ; 2 ,2 3 3{ }= + + + ∈   'S k k k kπ π ππ π π . \nB. 52 ; 2 ,6 6{ }= + + ∈   'S k k kπ π π π .  \nD. 22 ; 2 ,3 3{ }= + + ∈   'S k k kπ π π π .",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1227,7 +1227,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho tam giác ABC có a, b, c lần lượt là độ dài các cạnh đối diện với các đỉnh A, B, C. Biết \n   \n2 2 2 2b b a c a c   , khi đó số đo của góc A bằng: \nA. 030 . B. 045 . C. 060 . D. 0120 .",
+            "prompt": "Cho tam giác ABC có a, b, c lần lượt là độ dài các cạnh đối diện với các đỉnh A, B, C. Biết \n( ) ( )\n2 2 2 2b b a c a c- = - , khi đó số đo của góc A bằng: \nA. 030 . B. 045 . C. 060 . D. 0120 .",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1245,12 +1245,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho hàm số  \n2 4 , 22\n1, 2\nx xf x x\nm x\n   \n  \n với m là tham số thực. Giá trị của m để hàm số liên tục tại \n0 2x   là:",
+            "prompt": "Cho hàm số ( )\n2 4 , 22\n1, 2\nx xf x x\nm x\n{ - ≠|= -\n| + =\n với m là tham số thực. Giá trị của m để hàm số liên tục tại \n0 2x =  là:",
             "options": {
-                "A": "3m  .",
-                "B": "2m  .",
-                "C": "4m  .",
-                "D": "1m  ."
+                "A": "3m = .",
+                "B": "2m = .",
+                "C": "4m = .",
+                "D": "1m = ."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 69 theo chuẩn ĐHQG-HCM 2026."
@@ -1263,12 +1263,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho hàm số . .xy x e  Tập nghiệm của bất phương trình 0y y y     là:",
+            "prompt": "Cho hàm số . .xy x e=  Tập nghiệm của bất phương trình 0y y y'' '- - >  là:",
             "options": {
-                "A": " 1 ;  .",
-                "B": " ;1 .",
-                "C": " 1; .",
-                "D": " ; 1  ."
+                "A": "( )1 ;- +∞ .",
+                "B": "( );1+∞ .",
+                "C": "( )1;+∞ .",
+                "D": "( ); 1+∞ - ."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 70 theo chuẩn ĐHQG-HCM 2026."
@@ -1281,15 +1281,15 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho hàm số ( )f x  liên tục trên [0; 2] và thoả mãn\n2\n0\n( )d 7f x x  . Tính giá trị\n0\n2\n( ( ) )d .f x x x",
+            "prompt": "Cho hàm số $f(x)$ liên tục trên $[0; 2]$ và thoả mãn $\\int_{0}^{2} f(x)\\,dx = 7$. Tính giá trị $\\int_{0}^{2} (f(x) - x)\\,dx$.",
             "options": {
                 "A": "5.",
-                "B": "5.",
-                "C": "3.",
+                "B": "-5.",
+                "C": "-3.",
                 "D": "3."
             },
             "correct_answer": "A",
-            "explanation": "Lời giải chi tiết câu hỏi số 71 theo chuẩn ĐHQG-HCM 2026."
+            "explanation": "Ta có $\\int_{0}^{2} (f(x) - x)\\,dx = \\int_{0}^{2} f(x)\\,dx - \\int_{0}^{2} x\\,dx = 7 - \\left[\\frac{x^2}{2}\\right]_{0}^{2} = 7 - 2 = 5$."
         },
         {
             "question_number": 72,
@@ -1299,10 +1299,10 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Xét hàm số ( )y f x  có ( ) 3 ( 2)f x x x    và đồ thị ( )C  của nó thì đi qua gốc toạ độ. Tính diện \ntích phần hình phẳng giới hạn bởi ( )C  và trục hoành.",
+            "prompt": "Xét hàm số ( )y f x=  có ( ) 3 ( 2)f x x x' = -  và đồ thị ( )C  của nó thì đi qua gốc toạ độ. Tính diện \ntích phần hình phẳng giới hạn bởi ( )C  và trục hoành.",
             "options": {
                 "A": "0.",
-                "B": "27 .4",
+                "B": "27 .4-",
                 "C": "4.",
                 "D": "27 .4  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 73 đến 74 \nĐể sản xuất mỗi cái bánh loại A cần 200 g bột và 25 g thịt, để sản xuất mỗi bánh loại B cần 100 g \nbột và 50 g thịt. Số nguyên liệu có sẵn gồm 5 kg bột và 1 kg thịt."
             },
@@ -1317,7 +1317,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": "Để sản xuất mỗi cái bánh loại A cần 200 g bột và 25 g thịt, để sản xuất mỗi bánh loại B cần 100 g \nbột và 50 g thịt. Số nguyên liệu có sẵn gồm 5 kg bột và 1 kg thịt.",
-            "prompt": "Gọi x là số bánh loại A và y  là số bánh loại B. Hệ bất phương trình biểu diễn các ràng buộc \nnguyên liệu là: \nA. \n200 100 5000\n25 50 1000 .\n, 0\nx y\nx y\nx y\n \n  \n \n \nC. \n200 25 5000\n100 50 1000 .\n, 0\nx y\nx y\nx y\n \n  \n \n \nB. \n200 100 1000\n25 50 5000 .\n, 0\nx y\nx y\nx y\n \n  \n \n \nD. \n200 25 1000\n100 50 5000.\n, 0\nx y\nx y\nx y\n \n  \n ",
+            "prompt": "Gọi x là số bánh loại A và y  là số bánh loại B. Hệ bất phương trình biểu diễn các ràng buộc \nnguyên liệu là: \nA. \n200 100 5000\n25 50 1000 .\n, 0\nx y\nx y\nx y\n+ ≤{\n| + ≤\n| ≥\n \nC. \n200 25 5000\n100 50 1000 .\n, 0\nx y\nx y\nx y\n+ ≤{\n| + ≤\n| ≥\n \nB. \n200 100 1000\n25 50 5000 .\n, 0\nx y\nx y\nx y\n+ ≤{\n| + ≤\n| ≥\n \nD. \n200 25 1000\n100 50 5000.\n, 0\nx y\nx y\nx y\n+ ≤{\n| + ≤\n| ≥",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1340,7 +1340,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "250.",
                 "B": "300.",
                 "C": "350.",
-                "D": "400.  \n\n \n13 \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 75 đến 76 \nCho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n \n  "
+                "D": "400.  \n\n \n13 \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 75 đến 76 \nCho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n+ ={\n + ="
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 74 theo chuẩn ĐHQG-HCM 2026."
@@ -1352,13 +1352,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n \n  ",
+            "passage": "Cho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n+ ={\n + =",
             "prompt": "Công sai d  của cấp số cộng ( )nu  là:",
             "options": {
-                "A": "1d  .",
-                "B": "2d  .",
-                "C": "3d  .",
-                "D": "4d  ."
+                "A": "1d = .",
+                "B": "2d = .",
+                "C": "3d = .",
+                "D": "4d = ."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 75 theo chuẩn ĐHQG-HCM 2026."
@@ -1370,13 +1370,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n \n  ",
-            "prompt": "Tính giá trị giới hạn 5 3lim 2nn un  .",
+            "passage": "Cho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n+ ={\n + =",
+            "prompt": "Tính giá trị giới hạn 5 3lim 2nn un→∞ -+ .",
             "options": {
                 "A": "0.",
                 "B": "5.",
                 "C": "10.",
-                "D": ".  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 77 đến 78 \nTrong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A   và hai mặt phẳng ( ) : 2 2 0,P x y z    \n( ) : 2 0.Q x y z  "
+                "D": ".+∞  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 77 đến 78 \nTrong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A -  và hai mặt phẳng ( ) : 2 2 0,P x y z+ - =  \n( ) : 2 0.Q x y z- + ="
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 76 theo chuẩn ĐHQG-HCM 2026."
@@ -1388,7 +1388,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A   và hai mặt phẳng ( ) : 2 2 0,P x y z    \n( ) : 2 0.Q x y z  ",
+            "passage": "Trong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A -  và hai mặt phẳng ( ) : 2 2 0,P x y z+ - =  \n( ) : 2 0.Q x y z- + =",
             "prompt": "Khoảng cách từ điểm A đến mặt phẳng (P) bằng:",
             "options": {
                 "A": "3.",
@@ -1406,8 +1406,8 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A   và hai mặt phẳng ( ) : 2 2 0,P x y z    \n( ) : 2 0.Q x y z  ",
-            "prompt": "Mặt phẳng đi qua A và vuông góc với (P) và (Q) có phương trình: \nA. 6 4 2 0.x y z     \nC. 6 4 22 0.x y z     \n B. 6 4 2 0.x y z     \nD. 6 4 26 0.x y z     \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 79 đến 81 \nCho hàm số 3 3 .y x x m  ",
+            "passage": "Trong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A -  và hai mặt phẳng ( ) : 2 2 0,P x y z+ - =  \n( ) : 2 0.Q x y z- + =",
+            "prompt": "Mặt phẳng đi qua A và vuông góc với (P) và (Q) có phương trình: \nA. 6 4 2 0.x y z+ + - =  \nC. 6 4 22 0.x y z- + + =  \n B. 6 4 2 0.x y z- - - =  \nD. 6 4 26 0.x y z+ - - =  \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 79 đến 81 \nCho hàm số 3 3 .y x x m= - +",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1424,8 +1424,8 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hàm số 3 3 .y x x m  ",
-            "prompt": "Với 1,m  giá trị lớn của hàm số trên đoạn  2;2  là:",
+            "passage": "Cho hàm số 3 3 .y x x m= - +",
+            "prompt": "Với 1,m = giá trị lớn của hàm số trên đoạn [ ]2;2-  là:",
             "options": {
                 "A": "4.",
                 "B": "3.",
@@ -1442,13 +1442,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hàm số 3 3 .y x x m  ",
+            "passage": "Cho hàm số 3 3 .y x x m= - +",
             "prompt": "Tất cả giá trị của m để hàm số nghịch biến trên tập xác định là:",
             "options": {
-                "A": "[ 1;3]m  .",
-                "B": "1m .",
-                "C": "1[ ; 4]2m  .",
-                "D": "m ."
+                "A": "[ 1;3]m∈ - .",
+                "B": "1m= .",
+                "C": "1[ ; 4]2m∈ - .",
+                "D": "m∈∅ ."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 80 theo chuẩn ĐHQG-HCM 2026."
@@ -1460,8 +1460,8 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hàm số 3 3 .y x x m  ",
-            "prompt": "Tính tổng tất cả giá trị nguyên của tham số m  sao cho phương trình 3 3x x m    có 3 nghiệm \nthực phân biệt.",
+            "passage": "Cho hàm số 3 3 .y x x m= - +",
+            "prompt": "Tính tổng tất cả giá trị nguyên của tham số m  sao cho phương trình 3 3x x m- + =  có 3 nghiệm \nthực phân biệt.",
             "options": {
                 "A": "–1.",
                 "B": "2.",
@@ -1520,7 +1520,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "9 .19",
                 "B": "10 .19",
                 "C": "1 .2",
-                "D": "3 .5  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 85 đến 87 \nTrong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n     5;1 , 1;5 , 7; 3 .A B C "
+                "D": "3 .5  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 85 đến 87 \nTrong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n( ) ( ) ( )5;1 , 1;5 , 7; 3 .A B C- -"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 84 theo chuẩn ĐHQG-HCM 2026."
@@ -1532,7 +1532,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n     5;1 , 1;5 , 7; 3 .A B C ",
+            "passage": "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n( ) ( ) ( )5;1 , 1;5 , 7; 3 .A B C- -",
             "prompt": "Gọi G là trọng tâm của tam giác ABC. Khoảng cách OG là:",
             "options": {
                 "A": "2.",
@@ -1550,7 +1550,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n     5;1 , 1;5 , 7; 3 .A B C ",
+            "passage": "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n( ) ( ) ( )5;1 , 1;5 , 7; 3 .A B C- -",
             "prompt": "Gọi M là trung điểm cạnh AC. Gọi N là điểm sao cho BMCN là hình bình hành. Tổng hoành độ \nvà tung độ của N bằng:",
             "options": {
                 "A": "7.",
@@ -1568,13 +1568,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n     5;1 , 1;5 , 7; 3 .A B C ",
+            "passage": "Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n( ) ( ) ( )5;1 , 1;5 , 7; 3 .A B C- -",
             "prompt": "Gọi D là điểm nằm trên cạnh BC sao cho đường tròn đường kính DB tiếp xúc trục tung. Hiệu \nhoành độ và tung độ của D là:",
             "options": {
                 "A": "2.",
                 "B": "2,5.",
                 "C": "3.",
-                "D": "3,5. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 88 đến 90 \nCho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a"
+                "D": "3,5. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 88 đến 90 \nCho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a="
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 87 theo chuẩn ĐHQG-HCM 2026."
@@ -1586,7 +1586,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a",
+            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a=",
             "prompt": "Thể tích hình chóp S.BHD là:",
             "options": {
                 "A": "31 .6 a",
@@ -1604,13 +1604,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a",
+            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a=",
             "prompt": "Chu vi tam giác SBD là:",
             "options": {
-                "A": "2 2 3 5 .2 a ",
-                "B": "2 2 3 5 .2 a ",
-                "C": "2 2 2 5 .2 a",
-                "D": "2 2 3 5 .2 a "
+                "A": "2 2 3 5 .2 a+ +",
+                "B": "2 2 3 5 .2 a+ +",
+                "C": "2 2 2 5 .2 a+",
+                "D": "2 2 3 5 .2 a+ +"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 89 theo chuẩn ĐHQG-HCM 2026."
@@ -1622,7 +1622,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a",
+            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a=",
             "prompt": "Khoảng cách từ H đến mặt phẳng (SBD) xấp xỉ:",
             "options": {
                 "A": "0,5 .a",
@@ -1839,12 +1839,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": "Bảng tần số cân nặng khi sinh (đơn vị kilôgam) của 1.500 trẻ sơ sinh được cho như sau:",
-            "prompt": "Cho x  và s lần lượt là trung bình mẫu và độ lệch chuẩn mẫu của cân nặng 1.500 trẻ sơ sinh. \nGiá trị (kg) của x s  xấp xỉ:",
+            "prompt": "Cho x  và s lần lượt là trung bình mẫu và độ lệch chuẩn mẫu của cân nặng 1.500 trẻ sơ sinh. \nGiá trị (kg) của x s-  xấp xỉ:",
             "options": {
                 "A": "2,80.",
                 "B": "2,90.",
                 "C": "3,00.",
-                "D": "3,10. \nKhoảng cân nặng (kg) Tần số f \n0,0-1,0 1 \n1,0-2,0 6 \n2,0-2,5 60 \n2,5-3,0 280 \n3,0-3,5 820 \n3,5-4,0 320 \n4,0-5,0 10 \n5,0-6,0 3 \n\n \n16 \n \n3.2. SUY LUẬN KHOA HỌC \nDựa vào thông tin dưới đây để trả lời các câu từ 103 đến 105 \nÁp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n    \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg."
+                "D": "3,10. \nKhoảng cân nặng (kg) Tần số f \n0,0-1,0 1 \n1,0-2,0 6 \n2,0-2,5 60 \n2,5-3,0 280 \n3,0-3,5 820 \n3,5-4,0 320 \n4,0-5,0 10 \n5,0-6,0 3 \n\n \n16 \n \n3.2. SUY LUẬN KHOA HỌC \nDựa vào thông tin dưới đây để trả lời các câu từ 103 đến 105 \nÁp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n= × +  \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 102 theo chuẩn ĐHQG-HCM 2026."
@@ -1856,7 +1856,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "chemistry",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Áp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n    \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg.",
+            "passage": "Áp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n= × +  \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg.",
             "prompt": "Nhận xét nào sau đây sai?",
             "options": {
                 "A": "Áp suất hơi bão hòa của dung dịch X thấp hơn 23,52 mmHg.",
@@ -1874,7 +1874,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "chemistry",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Áp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n    \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg.",
+            "passage": "Áp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n= × +  \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg.",
             "prompt": "Có bốn dung dịch X₁, X₂, X₃ và X₄ được điều chế bằng cách hòa tan cùng một khối lượng lần \nlượt các chất tan: saccharose (C 12H22O11), maltose (C₁₂H₂₂O₁₁), glycerol (C₃H₈O₃) và sorbitol (C₆H₁₄O₆) \nvào cùng một lượng nước. Gọi P₁, P₂, P₃ và P₄ lần lượt là áp suất hơi bão hòa của các dung dịch X₁, X₂, X₃ \nvà X₄. Hãy chọn nhận xét đúng về mối quan hệ giữa P₁, P₂, P₃ và P₄.",
             "options": {
                 "A": "P1 = P2 < P3 < P4.",
@@ -1892,13 +1892,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "chemistry",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Áp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n    \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg.",
+            "passage": "Áp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n= × +  \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg.",
             "prompt": "Cần hòa tan bao nhiêu gam glucose (C₆H₁₂O₆) vào 200 g nước để tạo thành dung dịch có áp \nsuất hơi bão hòa bằng với áp suất hơi bão hòa của dung dịch X? Glucose là chất tan không bay hơi và \nkhối lượng phân tử là 180 g/mol.",
             "options": {
                 "A": "8 gam.",
                 "B": "24 gam.",
                 "C": "36 gam.",
-                "D": "72 gam. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 106 đến 108 \nTrong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n  hchf   \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J."
+                "D": "72 gam. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 106 đến 108 \nTrong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n= = hchfe l  \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 105 theo chuẩn ĐHQG-HCM 2026."
@@ -1910,7 +1910,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "physics",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n  hchf   \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J.",
+            "passage": "Trong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n= = hchfe l  \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J.",
             "prompt": "Phát biểu nào sau đây đúng?",
             "options": {
                 "A": "Ở thế kỷ XIX, các nhà khoa học cho rằng ánh sáng lan truyền trong môi trường ê-te.",
@@ -1928,7 +1928,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "physics",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n  hchf   \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J.",
+            "passage": "Trong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n= = hchfe l  \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J.",
             "prompt": "Tần số ánh sáng nhỏ nhất mà kính thiên văn James Webb có thể thu được gần đúng là:",
             "options": {
                 "A": "1,1.1013 Hz.",
@@ -1946,7 +1946,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "physics",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Trong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n  hchf   \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J.",
+            "passage": "Trong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n= = hchfe l  \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J.",
             "prompt": "Cho các phát biểu sau: \n(1) Năng lượng của mỗi photon tia cực tím có thể gây bỏng da chủ yếu lớn hơn 3,88 eV. \n(2) Tia cực tím luôn có hại. \n(3) Kính thiên văn James Webb chỉ quan sát ánh sáng trong vùng hồng ngoại. \n(4) Ánh sáng là một dạng của sóng điện từ.  \nCác phát biểu đúng là:",
             "options": {
                 "A": "(1), (4).",
