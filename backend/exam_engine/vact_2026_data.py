@@ -296,7 +296,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Ngày xưa, thường cũng chỉ học một thầy, cùng lắm là vài ba thầy, chứ không như ngày nay, mỗi năm \nmột lớp rồi mỗi môn một thầy.",
                 "B": "Mỗi người nghĩ một phách, mỗi người làm một nẻo, mạnh ai người nấy lo, còn thì “sống chết mặc bay”.",
                 "C": "Các cuộc thi bơi được tiến hành trong bể bơi có 6-10 đường bơi, mỗi một đường bơi rộng 2-2.5 m, \nđược ngăn cách bằng dây phao.",
-                "D": "Thiết kế đặc biệt ở đây khiến ta dù nhắm tịt mắt hay giương to mắt thì cũng như nhau, bởi chỉ nhìn \nthấy có mỗi một màu đen. \n\n \n6"
+                "D": "Thiết kế đặc biệt ở đây khiến ta dù nhắm tịt mắt hay giương to mắt thì cũng như nhau, bởi chỉ nhìn \nthấy có mỗi một màu đen."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 16 theo chuẩn ĐHQG-HCM 2026."
@@ -368,7 +368,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Để làm gián đoạn mạch kể chuyện chính.",
                 "B": "Để làm nổi bật tầm quan trọng của mối quan hệ giữa má và con.",
                 "C": "Để thể hiện triết lý sống đề cao tính nhân văn.",
-                "D": "Để bổ sung thông tin và tạo cảm giác tự nhiên, gần gũi. \n \nDựa vào thông tin dưới đây để trả lời câu từ 21 đến 25 \n(1) Chạy dọc theo kênh Tàu Hủ, bến Bình Đông xưa, nhờ giao thông thủy lộ thuận tiện, cộng với cư \ndân bản địa và làng Minh Hương phát triển sầm uất, đã thành nơi tụ hội ghe thuyền từ khắp các tỉnh miền \nTây và cả Nam Bộ, khiến khu vực này dần cực thịnh trong buôn bán và xuất khẩu lúa gạo.  \n(2) Dựa theo những ghi chép thì tên gọi kênh Tàu Hủ có khá nhiều lý giải. “Ký ức lịch sử về Sài \nGòn và vùng phụ cận” của Trương Vĩnh Ký (Nguyễn Đình Đầu dịch, NXB Trẻ) có đoạn: “Hai bên bờ \nrạch Chợ Lớn là hai dãy phố lớn bằng gạch gọi là Tàu khậu, để cho người Hoa từ Trung Quốc hằng năm \nđi ghe biển tới thuê. Họ đem hàng hóa chứa trong các phố đó, hoặc để bán sỉ, bán lẻ khi lưu trú tại Sài \nGòn”. “Tàu khậu” ở đây là ngữ âm của người Triều Châu, nghĩa là “nhà gạch” (thổ khố), phương ngữ \n“tàu khậu” bị biến âm dần trở thành “tàu hủ”. Một lý giải khác bắt nguồn từ hình dáng của dòng kênh, do \ncó những đoạn thắt như cổ hũ, đọc lâu dần trại ra thành âm “tàu hũ, tàu hủ” như ngày nay. \n(3) Nhắc đến bến Bình Đông, không thể không đề cập đến các kho, vựa - chành (phương ngữ của \nngười Triều Châu, nghĩa là bến, bãi), nhà máy tên tuổi như kho Hữu Thành với sáu cửa, nhà máy xay lúa \nPhong Thạnh với công suất lên đến 500 tấn/ngày.  \n(4) Còn về diện mạo phố xá, kiến trúc nhà ở đặc trưng ở bến Bình Đông mang hình thái thuộc địa \nvới các chi tiết trang trí chạy chỉ nổi thạch cao, lan can sắt mỹ nghệ, ngói tây, cửa lá sách… có công năng \n\n \n7 \n \ndùng để buôn bán (tầng trệt) và cư ngụ (tầng trên). Với sự phát triển của nhịp sống đô thị, cả bến Bình \nĐông hiện chỉ còn sót lại lác đác dãy nhà cổ liên kế gồm từng cụm ba gian, năm gian, bảy gian… nằm \ncách nhau một khoảng trống bằng với bề ngang của từng gian nhà gần chân cầu Máy Rượu.  \n(5) Qua thời gian, những cư dân gốc của dãy phố này cũng lần lượt ra đi. Những khoảng trống giữa \ncác dãy nhà được người đến sau tận dụng, xây nối thành những căn nhà phố mới với kiến trúc “phá bĩnh” \n- giữa các dãy nhà ngói đỏ điểm xuyết một “gạch nối” là căn nhà hiện đại, mái đúc - chẳng ăn nhập gì với \nnhững căn nhà vốn mang nét cổ kính từ hàng trăm năm nay.  \n(Nguyễn Đình, Chuyện nhỏ ở Chợ Lớn)"
+                "D": "Để bổ sung thông tin và tạo cảm giác tự nhiên, gần gũi."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 20 theo chuẩn ĐHQG-HCM 2026."
@@ -458,7 +458,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Nhận thức rõ hơn về giá trị văn hóa, lịch sử của bến Bình Đông.",
                 "B": "Trân trọng những giá trị di sản mà cha ông đã để lại.",
                 "C": "Hoài niệm, tiếc nuối với những giá trị xưa cũ đang dần mai một.",
-                "D": "Hiểu rõ hơn về những thách thức của công tác bảo tồn văn hóa. \n \nDựa vào thông tin dưới đây để trả lời câu từ 26 đến 30  \n“(1) Học văn là học tha nhân mà cũng đồng thời là học bản thân ta. Ta học bảng tuần hoàn \nMendeleev là học tri thức do nhà bác học cung cấp. Còn ta học tác phẩm của L. Tolstoi là vừa học những \ntâm hồn Nga yêu chuộng hòa bình, chán ghét chiến tranh, vừa học tiếng vang của nó vào tâm hồn ta, xem \ncách ta bắt lấy và đón nhận tín hiệu từ tác phẩm đó. Nếu ta chỉ thâu nhận nội dung và các thủ pháp nghệ \nthuật trong tiểu thuyết như các nguyên tố hóa học của bảng tuần hoàn thì mãi mãi ta không hiểu gì văn \nhọc mà cũng không hiểu gì bản thân ta. \n(2) Học văn là học kinh nghiệm làm người ở đời để chính mình tự quyết lấy cuộc đời mình. Vì \nkhông ai có thể thay ta đưa ra lời giải bài toán cuộc đời ta. Người học văn vì tiếp xúc với nhiều cuộc đời \ntrong sách vở nên có thể lúng túng, lưỡng lự, phân vân và băn khoăn khi va chạm với cuộc đời thực tế. Ta \ntham khảo từ những cuộc đời đó để rồi đưa ra giải pháp của riêng ta. \n(3) Học văn là học cách ứng xử với quá khứ, đối mặt với hiện tại và dự báo cho tương lai. Vì vậy \nmà chúng ta cần cả văn chương dấn thân lẫn văn chương viễn mơ, cần cả tiểu thuyết lịch sử, tiểu thuyết \nhiện thực lẫn tiểu thuyết viễn tưởng. Học văn là để mở rộng chiều kích cuộc đời ta, để ta không biến \nthành “con người một chiều kích” như Herbert Marcuse cảnh báo từ những năm 60 thế kỷ trước. \n(4) Học văn là học sống ở đời giữa muôn người cũng đồng thời là học làm người tự do lựa chọn. \nTheo tinh thần của Jean-Paul Sartre, con người bị buộc phải tự do, có tự do mới có lựa chọn. Lựa chọn \nchỉ có ý nghĩa khi lựa chọn trong tự do. Nhưng tự do của ta không đối lập với tự do của người khác, tự do \ncủa ta chỉ có ý nghĩa khi hiện hữu cùng tự do của người khác”. \n(Huỳnh Như Phương, Hồi âm từ phương Nam) \n\n \n8"
+                "D": "Hiểu rõ hơn về những thách thức của công tác bảo tồn văn hóa."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 25 theo chuẩn ĐHQG-HCM 2026."
@@ -548,7 +548,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Mở ra cho con người một hành trình tự hiểu biết bản thân và người khác.",
                 "B": "Bồi đắp con người sự hiểu biết và mẫn tiệp của tâm hồn phong phú.",
                 "C": "Giữ vai trò như một nghi lễ bắt buộc, đánh dấu sự trưởng thành của con người.",
-                "D": "Hướng đến sự hình thành ý thức tự do của mỗi người.  \n \n1.2. TIẾNG ANH \nQuestions 31-35: Choose a suitable word or phrase (A, B, C, or D) to fill in each blank."
+                "D": "Hướng đến sự hình thành ý thức tự do của mỗi người."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 30 theo chuẩn ĐHQG-HCM 2026."
@@ -638,7 +638,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "qualify",
                 "B": "qualified",
                 "C": "qualifying",
-                "D": "qualification  \n \nQuestions 36-40: Each of the following sentences has one error (A, B, C, or D). Find it."
+                "D": "qualification"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 35 theo chuẩn ĐHQG-HCM 2026."
@@ -723,7 +723,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Jane said that her parents wanted hers to marry someone that they trusted. \n A    B   C    D \n \nQuestions 41-45: Which of the following best restates each of the given sentences?",
+            "prompt": "Jane said that her parents wanted hers to marry someone that they trusted. \n A    B   C    D",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -746,7 +746,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "The shop’s large number of customers is definitely the result of its new products.",
                 "B": "It is certain that customers always love the shop’s new and popular products.",
                 "C": "The popularity of the shop’s new products might be attracting many customers.",
-                "D": "Customers visit the shop because it is always filled with popular products.  \n \n\n \n9"
+                "D": "Customers visit the shop because it is always filled with popular products."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 41 theo chuẩn ĐHQG-HCM 2026."
@@ -818,7 +818,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Jane’s husband asked her not to forget to lock the door before going to bed.",
                 "B": "Jane reminded her husband to lock the door before he went to bed.",
                 "C": "Jane said to her husband that he must lock the door before going to bed.",
-                "D": "Jane told her husband not to leave the door locked before he went to bed. \n \nQuestions 46-52: Read the passage carefully.  \n1 A former teacher, Butler, wanted a change in her life. After many years of working in the U.S., she \ndreamed of living somewhere quiet, peaceful, and affordable. She discovered Latronico, a small \nmountain village in southern Italy’s Basilicata region. There, she was able to buy a charming old \nhouse at a very low price compared to what she would pay in a big city. For her, this was the \nbeginning of a new chapter filled with hope and peace. \n2 Buying the house was easier than she had expected. Latronico has a special program called “La Tua \nCasa a Latronico” (Your Home in Latronico). The program helps people purchase and restore empty \nhouses that once belonged to families who moved away. This made the process simple and \nwelcoming for newcomers. It is part of a wider trend across Italy, where small towns invite people to \nsettle and stop villages from becoming empty. \n3 After moving in, Butler began to work on her house. Many of these old houses need improvements, \nand hers was no different. She fixed the floors, painted the walls, and hired local workers to upgrade \nthe kitchen and bathrooms. With each improvement, the house felt more like home. She enjoyed the \nprocess because it allowed her to be creative while also supporting local workers. In this way, she \nwas not just fixing her house but also joining the community. \n4 Life in Latronico soon became more than just home renovations. She loved walking through the \nquiet streets, greeting neighbors, and visiting small shops. People in the village were warm and \nfriendly, making her feel part of the community very quickly. Simple moments – like buying bread \nat the bakery or sitting in the town square – became joyful experiences. She felt that her new life was \nslower, healthier, and more connected compared to her old stressful, fast-paced city life. Her story \nshows how affordable housing programs can give people a second chance.  \n \nChoose an option (A, B, C, or D) that best answers each question."
+                "D": "Jane told her husband not to leave the door locked before he went to bed."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 45 theo chuẩn ĐHQG-HCM 2026."
@@ -872,7 +872,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "It sells the houses that are no longer resided in.",
                 "B": "It provides easy opportunities for newcomers.",
                 "C": "It started a new housing trend all over Italy.",
-                "D": "It keeps some villages from being deserted. \n\n \n10"
+                "D": "It keeps some villages from being deserted."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 48 theo chuẩn ĐHQG-HCM 2026."
@@ -939,7 +939,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": "1 A former teacher, Butler, wanted a change in her life. After many years of working in the U.S., she \ndreamed of living somewhere quiet, peaceful, and affordable. She discovered Latronico, a small \nmountain village in southern Italy’s Basilicata region. There, she was able to buy a charming old \nhouse at a very low price compared to what she would pay in a big city. For her, this was the \nbeginning of a new chapter filled with hope and peace. \n2 Buying the house was easier than she had expected. Latronico has a special program called “La Tua \nCasa a Latronico” (Your Home in Latronico). The program helps people purchase and restore empty \nhouses that once belonged to families who moved away. This made the process simple and \nwelcoming for newcomers. It is part of a wider trend across Italy, where small towns invite people to \nsettle and stop villages from becoming empty. \n3 After moving in, Butler began to work on her house. Many of these old houses need improvements, \nand hers was no different. She fixed the floors, painted the walls, and hired local workers to upgrade \nthe kitchen and bathrooms. With each improvement, the house felt more like home. She enjoyed the \nprocess because it allowed her to be creative while also supporting local workers. In this way, she \nwas not just fixing her house but also joining the community. \n4 Life in Latronico soon became more than just home renovations. She loved walking through the \nquiet streets, greeting neighbors, and visiting small shops. People in the village were warm and \nfriendly, making her feel part of the community very quickly. Simple moments – like buying bread \nat the bakery or sitting in the town square – became joyful experiences. She felt that her new life was \nslower, healthier, and more connected compared to her old stressful, fast-paced city life. Her story \nshows how affordable housing programs can give people a second chance.  \n \nChoose an option (A, B, C, or D) that best answers each question.",
-            "prompt": "In paragraph 4, what did Butler say about her life before she came to Latronico?  \nA. It was totally carefree. \nC. It suited old people more. \n B. It was quick-moving. \nD. It had nothing but stress. \n \n \nQuestions 53-60: Read the passage carefully.  \n1. Climate change is making the world’s weather more extreme. Scientists say that regions with hotter \nair can hold more water, and warmer seas give storms extra strength. This means storms today are \noften stronger, wetter, and more dangerous than those in the past. These changes are not just \npredictions for the future - they are already happening and affecting millions of people. \n2. One big effect is the increase in rainfall and flooding. Typhoons no longer bring only strong winds; \nthey now dump record amounts of water. In 2023, Typhoon Haikui hit Taiwan and later Hong \nKong, where it caused the heaviest rainfall in 140 years. Streets, subways, and homes were flooded, \nand daily life was stopped for many people. This shows how climate change turns storms into water \ndisasters, especially in crowded cities that do not have strong drainage systems.  \n3. Another effect is that typhoons now cause more economic damage. The bigger and more developed \ncities are, the more expensive it is to repair. Typhoon Doksuri in 2023 is a clear example. It flooded \nBeijing and other parts of China, destroying homes and farmland. The cost reached more than 28 \nbillion dollars, making it the most expensive typhoon in China’s history. Climate change makes such \nstorms more frequent, and urban growth makes the damage higher, a dangerous mix for modern \nsocieties. \n4. A third effect is that storms are stronger than they would be due to climate change. In 2024, \nscientists studied Typhoon Gaemi and found that its winds were about 9 mph stronger and rainfall \n14% heavier because of hotter oceans. They also said climate change made storms like Gaemi 30% \nmore likely. This proves climate change is not just a background factor; it directly increases the \npower of storms. \n5. Finally, climate change is making typhoons intensify faster, which gives people less time to prepare. \nIn 2025, Typhoon Kajiki grew very quickly before striking Vietnam. Nearly 600,000 people had to \nevacuate, and many cities, including Hanoi, were badly flooded. This rapid growth shows how \nclimate change makes storms more dangerous by reducing warning time.  \n6. Countries now need stronger plans, better evacuation systems, and more climate action to protect \npeople in the years ahead. \n \nChoose an option (A, B, C, or D) that best answers each question.",
+            "prompt": "In paragraph 4, what did Butler say about her life before she came to Latronico?  \nA. It was totally carefree. \nC. It suited old people more. \n B. It was quick-moving. \nD. It had nothing but stress.",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1016,7 +1016,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "cause many water disasters for their populations",
                 "B": "can develop storms into deadly typhoons",
                 "C": "may be the most vulnerable to climate change",
-                "D": "suffer from serious flooding caused by storms \n\n \n11"
+                "D": "suffer from serious flooding caused by storms"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 56 theo chuẩn ĐHQG-HCM 2026."
@@ -1088,7 +1088,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "higher economic losses, serious floods, greater intensity, and higher speed",
                 "B": "higher speed, serious floods, higher economic losses, and greater intensity",
                 "C": "serious floods, higher economic losses, greater intensity, and higher speed",
-                "D": "serious floods, higher speed, higher economic losses, and greater intensity  \n \nPHẦN 2. TOÁN HỌC"
+                "D": "serious floods, higher speed, higher economic losses, and greater intensity"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 60 theo chuẩn ĐHQG-HCM 2026."
@@ -1245,12 +1245,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho hàm số ( )\n2 4 , 22\n1, 2\nx xf x x\nm x\n{ - ≠|= -\n| + =\n với m là tham số thực. Giá trị của m để hàm số liên tục tại \n0 2x =  là:",
+            "prompt": "Cho hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2}, & x \\neq 2 \\\\ m + 1, & x = 2 \\end{cases}$ với $m$ là tham số thực. Giá trị của $m$ để hàm số liên tục tại $x_0 = 2$ là:",
             "options": {
-                "A": "3m = .",
-                "B": "2m = .",
-                "C": "4m = .",
-                "D": "1m = ."
+                "A": "$m = 3$.",
+                "B": "$m = 2$.",
+                "C": "$m = 4$.",
+                "D": "$m = 1$."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 69 theo chuẩn ĐHQG-HCM 2026."
@@ -1263,12 +1263,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Cho hàm số . .xy x e=  Tập nghiệm của bất phương trình 0y y y'' '- - >  là:",
+            "prompt": "Cho hàm số $y = x \\cdot e^x$. Tập nghiệm của bất phương trình $y'' - y' - y > 0$ là:",
             "options": {
-                "A": "( )1 ;- +∞ .",
-                "B": "( );1+∞ .",
-                "C": "( )1;+∞ .",
-                "D": "( ); 1+∞ - ."
+                "A": "$(-1; +\\infty)$.",
+                "B": "$(-\\infty; 1)$.",
+                "C": "$(1; +\\infty)$.",
+                "D": "$(-\\infty; -1)$."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 70 theo chuẩn ĐHQG-HCM 2026."
@@ -1299,12 +1299,12 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": None,
-            "prompt": "Xét hàm số ( )y f x=  có ( ) 3 ( 2)f x x x' = -  và đồ thị ( )C  của nó thì đi qua gốc toạ độ. Tính diện \ntích phần hình phẳng giới hạn bởi ( )C  và trục hoành.",
+            "prompt": "Xét hàm số $y = f(x)$ có $f'(x) = 3x(x - 2)$ và đồ thị $(C)$ của nó đi qua gốc toạ độ. Tính diện tích phần hình phẳng giới hạn bởi $(C)$ và trục hoành.",
             "options": {
-                "A": "0.",
-                "B": "27 .4-",
-                "C": "4.",
-                "D": "27 .4  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 73 đến 74 \nĐể sản xuất mỗi cái bánh loại A cần 200 g bột và 25 g thịt, để sản xuất mỗi bánh loại B cần 100 g \nbột và 50 g thịt. Số nguyên liệu có sẵn gồm 5 kg bột và 1 kg thịt."
+                "A": "$0$.",
+                "B": "$-\\dfrac{27}{4}$.",
+                "C": "$4$.",
+                "D": "$\\dfrac{27}{4}$."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 72 theo chuẩn ĐHQG-HCM 2026."
@@ -1340,7 +1340,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "250.",
                 "B": "300.",
                 "C": "350.",
-                "D": "400.  \n\n \n13 \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 75 đến 76 \nCho cấp số cộng ( )nu  xác định bởi: \n1 5\n2 6\n12\n16\nu u\nu u\n+ ={\n + ="
+                "D": "400."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 74 theo chuẩn ĐHQG-HCM 2026."
@@ -1376,7 +1376,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "0.",
                 "B": "5.",
                 "C": "10.",
-                "D": ".+∞  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 77 đến 78 \nTrong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A -  và hai mặt phẳng ( ) : 2 2 0,P x y z+ - =  \n( ) : 2 0.Q x y z- + ="
+                "D": ".+∞"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 76 theo chuẩn ĐHQG-HCM 2026."
@@ -1407,7 +1407,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": "Trong không gian tọa độ Oxyz, cho điểm (2; 2; 3)A -  và hai mặt phẳng ( ) : 2 2 0,P x y z+ - =  \n( ) : 2 0.Q x y z- + =",
-            "prompt": "Mặt phẳng đi qua A và vuông góc với (P) và (Q) có phương trình: \nA. 6 4 2 0.x y z+ + - =  \nC. 6 4 22 0.x y z- + + =  \n B. 6 4 2 0.x y z- - - =  \nD. 6 4 26 0.x y z+ - - =  \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 79 đến 81 \nCho hàm số 3 3 .y x x m= - +",
+            "prompt": "Mặt phẳng đi qua A và vuông góc với (P) và (Q) có phương trình: \nA. 6 4 2 0.x y z+ + - =  \nC. 6 4 22 0.x y z- + + =  \n B. 6 4 2 0.x y z- - - =  \nD. 6 4 26 0.x y z+ - - =",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1466,7 +1466,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "–1.",
                 "B": "2.",
                 "C": "1.",
-                "D": "0. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 82 đến 84 \nMột nhà máy có hai lô hàng cần kiểm tra. Lô A có 10 sản phẩm, trong đó có 7 sản phẩm tốt và 3 \nsản phẩm lỗi. Lô B có 15 sản phẩm, trong đó có 10 sản phẩm tốt và 5 sản phẩm lỗi."
+                "D": "0."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 81 theo chuẩn ĐHQG-HCM 2026."
@@ -1520,7 +1520,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "9 .19",
                 "B": "10 .19",
                 "C": "1 .2",
-                "D": "3 .5  \n \nDựa vào thông tin dưới đây để trả lời các câu từ 85 đến 87 \nTrong mặt phẳng tọa độ Oxy, cho tam giác ABC có tọa độ các đỉnh lần lượt là \n( ) ( ) ( )5;1 , 1;5 , 7; 3 .A B C- -"
+                "D": "3 .5"
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 84 theo chuẩn ĐHQG-HCM 2026."
@@ -1538,7 +1538,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "2.",
                 "B": "3.",
                 "C": "1.",
-                "D": "2. \n\n \n14"
+                "D": "2."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 85 theo chuẩn ĐHQG-HCM 2026."
@@ -1574,7 +1574,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "2.",
                 "B": "2,5.",
                 "C": "3.",
-                "D": "3,5. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 88 đến 90 \nCho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a="
+                "D": "3,5."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 87 theo chuẩn ĐHQG-HCM 2026."
@@ -1586,13 +1586,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a=",
+            "passage": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$. Hình chiếu vuông góc $H$ của $S$ lên mặt đáy $(ABCD)$ là trung điểm của $AB$. Biết $SH = a$.",
             "prompt": "Thể tích hình chóp S.BHD là:",
             "options": {
-                "A": "31 .6 a",
-                "B": "31 .12 a",
-                "C": "32 .12 a",
-                "D": "33 .12 a"
+                "A": "$\\dfrac{1}{6}a^3$.",
+                "B": "$\\dfrac{1}{12}a^3$.",
+                "C": "$\\dfrac{2}{12}a^3$.",
+                "D": "$\\dfrac{3}{12}a^3$."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 88 theo chuẩn ĐHQG-HCM 2026."
@@ -1604,7 +1604,7 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a=",
+            "passage": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$. Hình chiếu vuông góc $H$ của $S$ lên mặt đáy $(ABCD)$ là trung điểm của $AB$. Biết $SH = a$.",
             "prompt": "Chu vi tam giác SBD là:",
             "options": {
                 "A": "2 2 3 5 .2 a+ +",
@@ -1622,13 +1622,13 @@ VACT_2026_SAMPLE_EXAM = {
             "domain": "math",
             "difficulty": "medium",
             "points": 10.0,
-            "passage": "Cho hình chóp S.ABCD có đáy là hình vuông cạnh a. Hình chiếu vuông góc H của S lên mặt đáy \n(ABCD) là trung điểm của AB. Biết .SH a=",
+            "passage": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$. Hình chiếu vuông góc $H$ của $S$ lên mặt đáy $(ABCD)$ là trung điểm của $AB$. Biết $SH = a$.",
             "prompt": "Khoảng cách từ H đến mặt phẳng (SBD) xấp xỉ:",
             "options": {
-                "A": "0,5 .a",
-                "B": "0, 66 .a",
-                "C": "0,33 .a",
-                "D": "0, 25 .a  \n \nPHẦN 3. TƯ DUY KHOA HỌC  \n3.1. LOGIC, PHÂN TÍCH SỐ LIỆU \nDựa vào thông tin dưới đây để trả lời các câu từ 91 đến 93 \nNhân dịp tổ chức buổi lễ 20/11, đội văn nghệ của trường định sẽ biểu diễn 5 tiết mục là: đơn ca \nnam, đơn ca nữ, song ca nam nữ, tốp ca học sinh và tốp ca giáo viên. Thứ tự các tiết mục tuân theo các \nràng buộc sau đây: \n- Song ca nam nữ phải được biểu diễn trước đơn ca nữ. \n- Tốp ca học sinh phải được biểu diễn trước tốp ca giáo viên. \n- Đơn ca nam và tốp ca học sinh phải được biểu diễn liền kề nhau."
+                "A": "$0,5a$.",
+                "B": "$0,66a$.",
+                "C": "$0,33a$.",
+                "D": "$0,25a$."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 90 theo chuẩn ĐHQG-HCM 2026."
@@ -1682,7 +1682,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Đơn ca nam được biểu diễn cuối cùng.",
                 "B": "Đơn ca nữ được biểu diễn thứ tư.",
                 "C": "Song ca nam nữ biểu diễn thứ ba.",
-                "D": "Tốp ca học sinh biểu diễn thứ hai. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 94 đến 96 \nBan cán sự của lớp sẽ được thành lập gồm đúng năm đại diện, trong đó có một người giữ vai trò lớp \ntrưởng. Các thành viên này được lựa chọn từ hai nhóm: nhóm học sinh nam gồm F, G, J, K, M và nhóm \nhọc sinh nữ gồm P, Q, R, S. Các điều kiện lựa chọn ban cán sự phải được thỏa mãn như sau: \n- Trong mỗi nhóm (nam và nữ) phải có ít nhất 2 đại diện. \n- Lớp trưởng phải thuộc nhóm có đúng 2 đại diện trong ban cán sự. \n- Nếu F được chọn thì Q cũng phải được chọn. \n- Nếu G được chọn thì K cũng phải được chọn. \n- Nếu J hoặc M được chọn thì người kia cũng phải được chọn. \n- M và P không thể cùng được chọn."
+                "D": "Tốp ca học sinh biểu diễn thứ hai."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 93 theo chuẩn ĐHQG-HCM 2026."
@@ -1713,7 +1713,7 @@ VACT_2026_SAMPLE_EXAM = {
             "difficulty": "medium",
             "points": 10.0,
             "passage": "Ban cán sự của lớp sẽ được thành lập gồm đúng năm đại diện, trong đó có một người giữ vai trò lớp \ntrưởng. Các thành viên này được lựa chọn từ hai nhóm: nhóm học sinh nam gồm F, G, J, K, M và nhóm \nhọc sinh nữ gồm P, Q, R, S. Các điều kiện lựa chọn ban cán sự phải được thỏa mãn như sau: \n- Trong mỗi nhóm (nam và nữ) phải có ít nhất 2 đại diện. \n- Lớp trưởng phải thuộc nhóm có đúng 2 đại diện trong ban cán sự. \n- Nếu F được chọn thì Q cũng phải được chọn. \n- Nếu G được chọn thì K cũng phải được chọn. \n- Nếu J hoặc M được chọn thì người kia cũng phải được chọn. \n- M và P không thể cùng được chọn.",
-            "prompt": "Nếu cả F lẫn K đều không được chọn, thì điều nào sau đây có thể đúng? \nA. G được chọn. \nC. J là lớp trưởng. \nB. P được chọn. \nD. Q là lớp trưởng. \n \n\n \n15",
+            "prompt": "Nếu cả F lẫn K đều không được chọn, thì điều nào sau đây có thể đúng? \nA. G được chọn. \nC. J là lớp trưởng. \nB. P được chọn. \nD. Q là lớp trưởng.",
             "options": {
                 "A": "Phương án A",
                 "B": "Phương án B",
@@ -1736,7 +1736,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Nếu G được chọn thì Q cũng được chọn.",
                 "B": "Nếu G được chọn thì R cũng được chọn.",
                 "C": "Nếu J được chọn thì F cũng được chọn.",
-                "D": "Nếu J được chọn thì Q cũng được chọn. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 97 đến 99 \nHai biểu đồ tròn dưới đây cung cấp thông tin về thị phần điện thoại của công ty X và Y trong các \nnăm 2015 và 2025. \n \nBiết rằng tổng số điện thoại bán ra năm 2015 là 50 triệu sản phẩm và năm 2025 là 95 triệu sản phẩm."
+                "D": "Nếu J được chọn thì Q cũng được chọn."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 96 theo chuẩn ĐHQG-HCM 2026."
@@ -1790,7 +1790,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "26,4%.",
                 "B": "29,6%.",
                 "C": "31,1%.",
-                "D": "36,4%. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 100 đến 102 \nBảng tần số cân nặng khi sinh (đơn vị kilôgam) của 1.500 trẻ sơ sinh được cho như sau:"
+                "D": "36,4%."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 99 theo chuẩn ĐHQG-HCM 2026."
@@ -1844,7 +1844,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "2,80.",
                 "B": "2,90.",
                 "C": "3,00.",
-                "D": "3,10. \nKhoảng cân nặng (kg) Tần số f \n0,0-1,0 1 \n1,0-2,0 6 \n2,0-2,5 60 \n2,5-3,0 280 \n3,0-3,5 820 \n3,5-4,0 320 \n4,0-5,0 10 \n5,0-6,0 3 \n\n \n16 \n \n3.2. SUY LUẬN KHOA HỌC \nDựa vào thông tin dưới đây để trả lời các câu từ 103 đến 105 \nÁp suất hơi bão hòa của chất lỏng dễ bay hơi là áp suất hơi của nó khi tốc độ bay hơi của chất lỏng \nbằng tốc độ ngưng tụ của hơi ở nhiệt độ nhất định. Chất càng dễ bay hơi thì áp suất hơi bão hòa cao và \nkhi nhiệt độ tăng, áp suất hơi bão hòa cũng tăng. Liên hệ giữa áp suất hơi bão hòa của dung dịch ( )AP  và \náp suất hơi bão hòa của dung môi tinh chất 0AP  như sau: \n0 .AA A\nA B\nnP P n n= × +  \nTrong đó An và Bn  lần lượt là số mol của dung môi A và chất tan B.  \nHòa tan 24 gam urea (NH 2)2CO vào 200 gam nước được dung dịch X. Biết urea là chất tan không \nbay hơi và khối lượng phân tử của urea là 60 g/mol. Khối lượng phân tử của nước (H 2O) là 18 g/mol. Áp \nsuất hơi bão hòa của nước nguyên chất ở 025 Clà 23,8 mmHg."
+                "D": "3,10."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 102 theo chuẩn ĐHQG-HCM 2026."
@@ -1898,7 +1898,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "8 gam.",
                 "B": "24 gam.",
                 "C": "36 gam.",
-                "D": "72 gam. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 106 đến 108 \nTrong thế kỷ XIX, nhiều nhà khoa học cho rằng ánh sáng cần một môi trường đặc biệt để lan \ntruyền, gọi là ê-te (ether). Tuy nhiên, nhiều thí nghiệm, đặc biệt là thí nghiệm Michelson - Morley (1887) \nkhông xác nhận sự tồn tại của môi trường này. Theo lý thuyết trường điện từ Maxwell, ánh sáng có bản \nchất là sóng điện từ với tốc độ lan truyền trong chân không là c = 3.10 8 m/s. Ngoài ra, thí nghiệm hiện \ntượng quang điện cho thấy ánh sáng còn mang tính hạt, với các hạt ánh sáng gọi là photon. Ngày nay, \nngười ta thừa nhận ánh sáng có lưỡng tính sóng - hạt.  \nMỗi ngày, Mặt Trời gửi đến Trái Đất nhiều loại bức xạ điện từ: ánh sáng khả kiến giúp chúng ta \nquan sát, tia cực tím có thể gây bỏng da (với bước sóng ngắn hơn 320 nm) nhưng cũng hỗ trợ tổng hợp \nvitamin D, tia hồng ngoại (bước sóng dài hơn 760 nm) giúp giữ ấm Trái Đất. Việc hiểu bản chất ánh sáng \ncòn giúp khám phá vũ trụ nhờ các kính thiên văn hiện đại. Ví dụ, kính thiên văn James Webb thu nhận \nbức xạ có bước sóng trong chân không từ 0,60 μm (màu da cam) đến 28,5 μm (hồng ngoại trung), cho \nphép mở rộng khả năng quan sát vũ trụ. \nCho biết năng lượng của một photon ánh sáng ε (J) được tính theo công thức:  \n= = hchfe l  \nvới f (Hz) và λ (m) lần lượt là tần số và bước sóng của ánh sáng, h = 6,625.10-34 J.s được gọi là hằng số \nPlanck, 1 eV = 1,6.10-19 J."
+                "D": "72 gam."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 105 theo chuẩn ĐHQG-HCM 2026."
@@ -1934,7 +1934,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "1,1.1013 Hz.",
                 "B": "5,0.1014 Hz.",
                 "C": "9,4.1014 Hz.",
-                "D": "3,9.1014 Hz. \n \n \n\n \n17"
+                "D": "3,9.1014 Hz."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 107 theo chuẩn ĐHQG-HCM 2026."
@@ -1952,7 +1952,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "(1), (4).",
                 "B": "(1), (3).",
                 "C": "(4).",
-                "D": "(2), (3), (4). \n \nDựa vào thông tin dưới đây để trả lời các câu từ 109 đến 111 \nĐể đánh giá ảnh hưởng của nước thải sinh hoạt đến tính thấm của màng tế bào sinh vật, sinh viên \nsử dụng 5 mẫu mô rễ củ cải đường giống nhau (có chứa sắc tố tím betacyanin) làm vật liệu thí nghiệm.  \nMỗi mẫu mô được rửa sạch và ngâm vào một ống nghiệm chứa 5 mL dung dịch tương ứng với một \nnghiệm thức. Nước thải sinh hoạt được pha loãng bằng nước máy sinh hoạt theo các tỷ lệ quy định trong \nbảng. Sau khi ủ trong 15 phút ở 025 C,độ hấp thụ của dung dịch được đo tại bước sóng 460 nm (A460).  \nGiá trị độ hấp thụ ánh sáng phản ánh mức độ khuếch tán betacyanin qua màng tế bào, từ đó xác định sự \nthay đổi tính thấm của màng tế bào. Thí nghiệm được lặp lại 5 lần, số liệu thu được là giá trị trung bình \ncủa 5 lần đo. \nNghiệm thức \n(NT) Dung dịch xử lý Độ hấp thụ ánh sáng  \nNT 1 Nước máy sinh hoạt 0,090 ± 0,006 \nNT 2 Nước thải pha loãng 25% 0,150 ± 0,020 \nNT 3 Nước thải không pha loãng 0,400 ± 0,105 \nNT 4 Nước thải pha loãng 50% + than hoạt tính 0,130 ± 0,012 \nNT 5 Chất tẩy rửa 0,1% 0,520 ± 0,040"
+                "D": "(2), (3), (4)."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 108 theo chuẩn ĐHQG-HCM 2026."
@@ -2006,7 +2006,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "IV.",
                 "B": "I, II, IV.",
                 "C": "I, II, III, IV.",
-                "D": "III, IV. \n \nDựa vào thông tin dưới đây để trả lời các câu từ 112 đến 114 \nBáo The New York Times dẫn số liệu được Cục Thống kê dân số Hoa Kỳ công bố ngày 22/6/2023 \ncho thấy, độ tuổi trung vị (median age) của Hoa Kỳ trong năm 2022 đạt con số kỷ lục 38,9 tuổi. Tuổi \ntrung vị là chỉ số quan trọng trong việc biểu thị sự phân bổ dân số theo độ tuổi (trên một đơn vị lãnh thổ), \nchia dân số thành hai nhóm với số lượng bằng nhau. Nói cách khác, với tuổi trung vị 38,9 thì Hoa Kỳ \nđang có số người dân trên 38,9 tuổi đúng bằng số người trẻ hơn mốc này. \nTrong những năm qua, tuổi trung vị của Hoa Kỳ liên tục tăng. Năm 1980, chỉ số này chỉ dừng ở \nmức 30 tuổi. Đến năm 2000, tuổi trung vị của Hoa Kỳ đã tăng vọt lên 35. Tuổi trung vị gần 39 cho thấy, \nHoa Kỳ đang có dân số già quá nhanh. Trong tương lai, điều này sẽ dẫn đến những thách thức to lớn với \nlực lượng lao động, nền kinh tế cũng như các chương trình xã hội. \nBáo The New York Times dẫn nguồn nhiều chuyên gia khẳng định nguyên nhân chính dẫn đến sự \ngia tăng tuổi trung vị là tỷ lệ sinh thấp. Tại Hoa Kỳ, phụ nữ thuộc thế hệ Gen Y (sinh trong khoảng năm \n1981-1996, phần lớn hiện nay trong độ tuổi sinh đẻ) có xu hướng ưu tiên học tập và làm việc khi còn trẻ. \n\n \n18 \n \nĐiều này dẫn đến việc họ kết hôn muộn hơn và có ít con hơn. Yếu tố người nhập cư cũng góp phần làm \ntăng tuổi trung vị. Trước đây, hầu hết người nhập cư đến Hoa Kỳ là người trong độ tuổi lao động, thường \ncó nhiều con hơn người đã ở Hoa Kỳ từ nhiều thế hệ. Tuy nhiên, từ năm 2016, số người nhập cư vào Hoa \nKỳ đã giảm, thậm chí chạm đáy trong giai đoạn đại dịch COVID-19. \n(Ngọc Đức, Vì sao dân số Mỹ già quá nhanh?)"
+                "D": "III, IV."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 111 theo chuẩn ĐHQG-HCM 2026."
@@ -2060,7 +2060,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Sự ưu tiên học tập và làm việc của phụ nữ thế hệ Gen Y dẫn đến kết hôn muộn và có ít con hơn.",
                 "B": "Tỷ lệ sinh giảm ở phụ nữ trước thế hệ Gen Y khiến cho dân số trẻ giảm dần.",
                 "C": "Sự gia tăng của các dịch vụ y tế giúp kéo dài tuổi thọ của người dân.",
-                "D": "Mức độ di cư từ các quốc gia phát triển vào Hoa Kỳ ngày càng tăng. \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 115 đến 117 \nVăn hóa Tây Âu thế kỷ V-X dựa trên nền tảng nền kinh tế tự cung tự cấp, sự giao lưu trao đổi rất \nhạn chế, văn hóa vì vậy cũng phát triển không đáng kể. Tới thế kỷ XIV, với sự phát triển kinh tế công \nthương ở các thành thị, quan hệ sản xuất tư bản chủ nghĩa dần dần hình thành và ngày càng lớn mạnh. \nCác nhà tư tưởng của giai cấp tư sản không còn chịu chấp nhận những giáo lí phong kiến lỗi thời, họ vận \nđộng khôi phục lại sự huy hoàng của văn hóa Tây Âu thời cổ đại. Họ tìm thấy trong nền văn hóa cổ đại \nnhững yếu tố phù hợp với mình, có lợi cho mình để đấu tranh chống lại những trói buộc của nền văn hóa \ntrung cổ. Phong trào Văn hóa Phục hưng xuất hiện đầu tiên ở Ý, vì ở đây thế kỷ XIV đã xuất hiện các \nthành thị tự do như những quốc gia nhỏ. Quan hệ sản xuất tư bản đã chiếm địa vị chi phối đời sống văn \nhóa. Ý lại là trung tâm của đế quốc Rôma cổ đại, vì vậy ở đây còn giữ lại nhiều di sản văn hóa cổ đại của \nHy Lạp - Rôma. Hơn ai hết, các nhà văn hóa Ý có điều kiện khôi phục lại nền văn hóa trước tiên khi có \nđiều kiện. Từ Ý, phong trào lan sang Anh, Pháp, Tây Ban Nha, Đức...  \n(Vũ Dương Ninh, Lịch sử văn minh thế giới)"
+                "D": "Mức độ di cư từ các quốc gia phát triển vào Hoa Kỳ ngày càng tăng."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 114 theo chuẩn ĐHQG-HCM 2026."
@@ -2114,7 +2114,7 @@ VACT_2026_SAMPLE_EXAM = {
                 "A": "Vì nó khôi phục toàn bộ văn hóa Hy Lạp - Rôma cổ đại, phát triển lên một tầm cao mới.",
                 "B": "Vì nó kế thừa tinh hoa văn hóa Hy Lạp - Rôma cổ đại, phát triển lên một tầm cao mới.",
                 "C": "Vì nó khôi phục toàn bộ văn hóa thế giới cổ đại, phát triển lên một tầm cao mới.",
-                "D": "Vì nó kế thừa tinh hoa văn hóa thế giới cổ đại, phát triển lên một tầm cao mới. \n \n \nDựa vào thông tin dưới đây để trả lời các câu từ 118 đến 120 \nAn và Khang quyết định khởi nghiệp với ý tưởng mở một cửa hàng bánh ngọt kết hợp quán cà phê. \nSau khi lên ý tưởng, họ đã thiết kế thực đơn bao gồm nhiều loại bánh ngọt và đồ uống đa dạng, với giá cả \nphù hợp cho nhóm khách hàng mục tiêu là giới trẻ. Trong quá trình chuẩn bị, An đảm nhận việc quảng bá \nvà tuyển dụng nhân sự, trong khi Khang lo phần tài chính và quản lý nguồn nguyên liệu. Họ dự định sử \ndụng bao bì và vật dụng thân thiện với môi trường như túi giấy và ống hút tre như là một hành động bảo \n\n \n19 \n \nvệ môi trường. Với niềm tin vào ý tưởng độc đáo và lượng khách hàng tiềm năng, An và Khang tin rằng \nhọ sẽ dễ dàng nhận được nguồn vốn vay từ ngân hàng để thực hiện hoạt động kinh doanh."
+                "D": "Vì nó kế thừa tinh hoa văn hóa thế giới cổ đại, phát triển lên một tầm cao mới."
             },
             "correct_answer": "A",
             "explanation": "Lời giải chi tiết câu hỏi số 117 theo chuẩn ĐHQG-HCM 2026."

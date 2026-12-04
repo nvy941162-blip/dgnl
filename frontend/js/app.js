@@ -436,6 +436,15 @@ const app = {
       .replace(/\bext\{([^}]+)\}/g, '\\text{$1}')
       .replace(/\\phi\s*(\d+)/g, '\\Phi = $1\\text{ mm}');
 
+    // Chuyển đổi biểu thức toán học dạng code thô (VD: T = 2 * pi * sqrt(m / k)) sang KaTeX đẹp mắt
+    if (!str.includes('$') && /\b(?:sqrt\(|[a-zA-Z]\s*=\s*.*\bpi\b)/.test(str)) {
+      str = str
+        .replace(/\b([A-Za-z_]+)\s*=\s*\(?1\s*\/\s*2\s*\*?\s*pi\)?\s*\*?\s*sqrt\(([^)]+)\)/g, '$$$1 = \\frac{1}{2\\pi}\\sqrt{$2}$$')
+        .replace(/\b([A-Za-z_]+)\s*=\s*2\s*\*?\s*pi\s*\*?\s*sqrt\(([^)]+)\)/g, '$$$1 = 2\\pi\\sqrt{$2}$$')
+        .replace(/\bsqrt\(([^)]+)\)/g, '\\sqrt{$1}')
+        .replace(/\bpi\b/g, '\\pi');
+    }
+
     // Tách chuỗi theo các khối đã có dấu $ (ví dụ $$...$$ hoặc $...$)
     // để không can thiệp làm hỏng các công thức đã bọc chuẩn
     const tokens = str.split(/(\$\$[\s\S]*?\$\$|\$[^\$\n]+?\$)/g);
