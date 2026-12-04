@@ -116,17 +116,28 @@ Hãy viết một báo cáo tư vấn và lộ trình ôn tập cá nhân hóa d
 Viết bằng tiếng Việt với văn phong truyền cảm hứng, ngắn gọn, khoa học và giàu tính định hướng thực chiến."""
 
     if gemini_rotator.keys:
-        ok, text_res, _ = gemini_rotator.generate_content(
-            prompt=prompt,
-            system_instruction="Bạn là chuyên gia cố vấn khảo thí kỳ thi ĐGNL."
-        )
-        if ok and len(text_res) > 100:
-            return text_res
+        import threading
+        result_box = {}
+        def _call_llm():
+            try:
+                ok, text_res, _ = gemini_rotator.generate_content(
+                    prompt=prompt,
+                    system_instruction="Bạn là chuyên gia cố vấn khảo thí kỳ thi ĐGNL."
+                )
+                if ok and len(text_res) > 100:
+                    result_box["text"] = text_res
+            except Exception:
+                pass
+        th = threading.Thread(target=_call_llm, daemon=True)
+        th.start()
+        th.join(timeout=2.5)
+        if "text" in result_box:
+            return result_box["text"]
 
     if OPENAI_API_KEY:
         try:
             from openai import OpenAI
-            client = OpenAI(api_key=OPENAI_API_KEY, base_url=OPENAI_BASE_URL)
+            client = OpenAI(api_key=OPENAI_API_KEY, base_url=OPENAI_BASE_URL, timeout=3.5)
             response = client.chat.completions.create(
                 model=OPENAI_MODEL,
                 messages=[

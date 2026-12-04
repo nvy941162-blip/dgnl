@@ -73,21 +73,21 @@ class DomainGenerators:
         return unique[:target_count]
 
     # =========================================================================
-    # 1. TIẾNG VIỆT (20 CÂU)
+    # 1. TIẾNG VIỆT (30 CÂU - CHUẨN V-ACT 2025-2026)
     # =========================================================================
-    def generate_vietnamese_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 20 câu hỏi Tiếng Việt: 10 câu đơn lẻ + 2 bài đọc hiểu (mỗi bài 5 câu)"""
+    def generate_vietnamese_batch(self, topic: str, target_count: int = 30) -> List[Dict[str, Any]]:
+        """Sinh 30 câu hỏi Tiếng Việt: 15 câu đơn lẻ + 3 bài đọc hiểu (mỗi bài 5 câu)"""
         results: List[Dict[str, Any]] = []
 
-        # Đợt 1: 10 câu đơn lẻ (ngữ pháp, từ vựng, từ đồng nghĩa/trái nghĩa, câu sai quy tắc, biện pháp tu từ)
+        # Đợt 1: 15 câu đơn lẻ (ngữ pháp, từ vựng, từ đồng nghĩa/trái nghĩa, câu sai quy tắc, biện pháp tu từ)
         prompt_standalone = f"""Bạn là Chuyên gia ra đề thi ĐGNL ĐHQG môn Tiếng Việt.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Tiếng Việt đơn lẻ (không cần đoạn văn dài) về chủ đề/phong cách: {topic}.
+Hãy tạo đúng 15 câu hỏi trắc nghiệm Tiếng Việt đơn lẻ (không cần đoạn văn dài) về chủ đề/phong cách: {topic}.
 Yêu cầu bao quát các dạng:
-- 2 câu về dùng từ, lỗi chính tả hoặc từ đồng âm/từ Hán-Việt.
-- 2 câu phát hiện lỗi ngữ pháp, lỗi logic hoặc câu sai cấu trúc ngữ pháp.
-- 2 câu về biện pháp tu từ (ẩn dụ, hoán dụ, điệp từ, nghịch ngữ).
-- 2 câu về liên kết câu và mạch lạc trong văn bản.
-- 2 câu về phong cách chức năng ngôn ngữ (báo chí, khoa học, chính luận, nghệ thuật).
+- 3 câu về dùng từ, lỗi chính tả hoặc từ đồng âm/từ Hán-Việt.
+- 3 câu phát hiện lỗi ngữ pháp, lỗi logic hoặc câu sai cấu trúc ngữ pháp.
+- 3 câu về biện pháp tu từ (ẩn dụ, hoán dụ, điệp từ, nghịch ngữ).
+- 3 câu về liên kết câu và mạch lạc trong văn bản.
+- 3 câu về phong cách chức năng ngôn ngữ (báo chí, khoa học, chính luận, nghệ thuật).
 
 Trả về định dạng JSON array với các trường:
 [
@@ -100,17 +100,17 @@ Trả về định dạng JSON array với các trường:
     "difficulty": "medium"
   }}
 ]"""
-        ok, items, _ = self.rotator.generate_json(prompt_standalone, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "vietnamese", "section_1_language", 10)
-        results.extend(valid_items[:10])
+        ok, items, _ = self.rotator.generate_json(prompt_standalone, max_output_tokens=5000)
+        valid_items = self._clean_and_validate_items(items, "vietnamese", "part_1_vietnamese", 15)
+        results.extend(valid_items[:15])
 
-        # Đợt 2: 2 bài đọc hiểu (mỗi bài 5 câu)
+        # Đợt 2: 3 bài đọc hiểu (mỗi bài 5 câu)
         prompt_reading = f"""Bạn là Chuyên gia ra đề thi ĐGNL ĐHQG môn Tiếng Việt.
-Hãy viết 2 đoạn văn bản đọc hiểu (mỗi đoạn 150-250 từ về văn hóa, khoa học, nghệ thuật hoặc xã hội liên quan chủ đề '{topic}').
-Với mỗi đoạn văn, hãy tạo đúng 5 câu hỏi đọc hiểu (tổng cộng 10 câu hỏi).
+Hãy viết 3 đoạn văn bản đọc hiểu (mỗi đoạn 150-250 từ về văn hóa, khoa học, nghệ thuật hoặc xã hội liên quan chủ đề '{topic}').
+Với mỗi đoạn văn, hãy tạo đúng 5 câu hỏi đọc hiểu (tổng cộng 15 câu hỏi).
 Trường 'passage' phải chứa đoạn văn đọc hiểu tương ứng.
 
-Trả về định dạng JSON array đúng 10 phần tử:
+Trả về định dạng JSON array đúng 15 phần tử:
 [
   {{
     "passage": "Nội dung đoạn văn đọc hiểu...",
@@ -121,29 +121,29 @@ Trả về định dạng JSON array đúng 10 phần tử:
     "difficulty": "medium"
   }}
 ]"""
-        ok2, items2, _ = self.rotator.generate_json(prompt_reading, max_output_tokens=5000)
-        valid_items2 = self._clean_and_validate_items(items2, "vietnamese", "section_1_language", 10)
-        results.extend(valid_items2[:10])
+        ok2, items2, _ = self.rotator.generate_json(prompt_reading, max_output_tokens=6000)
+        valid_items2 = self._clean_and_validate_items(items2, "vietnamese", "part_1_vietnamese", 15)
+        results.extend(valid_items2[:15])
 
-        return self._deduplicate_and_pad(results, 20, lambda i: self._generate_fallback_vietnamese(i, topic))
+        return self._deduplicate_and_pad(results, target_count, lambda i: self._generate_fallback_vietnamese(i, topic))
 
     # =========================================================================
-    # 2. TIẾNG ANH (20 CÂU)
+    # 2. TIẾNG ANH (30 CÂU - CHUẨN V-ACT 2025-2026)
     # =========================================================================
-    def generate_english_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 20 câu hỏi Tiếng Anh: 10 câu grammar/vocabulary + 2 bài reading passages (mỗi bài 5 câu)"""
+    def generate_english_batch(self, topic: str, target_count: int = 30) -> List[Dict[str, Any]]:
+        """Sinh 30 câu hỏi Tiếng Anh: 15 câu grammar/vocab/paraphrase + 3 bài reading passages (mỗi bài 5 câu)"""
         results: List[Dict[str, Any]] = []
 
-        # Đợt 1: 10 câu Grammar & Vocabulary
+        # Đợt 1: 15 câu Grammar, Vocabulary, Error ID & Sentence Transformation
         prompt_grammar = f"""You are a test developer for the VNU Assessment Test (ĐGNL) English section.
-Generate exactly 10 multiple-choice questions focusing on Advanced Grammar and High School Vocabulary about the theme '{topic}'.
+Generate exactly 15 multiple-choice questions focusing on Advanced Grammar, Vocabulary, Error Identification, and Sentence Transformation about '{topic}'.
 Include:
-- 3 questions on Conditionals, Inversion, Subjunctive, or Relative Clauses.
-- 3 questions on Advanced Vocabulary, Collocations, or Idioms.
-- 2 questions on Verb tenses, Passive voice, or Participle clauses.
-- 2 questions on Error identification or Sentence transformation.
+- 4 questions on Conditionals, Inversion, Subjunctive, or Relative Clauses.
+- 4 questions on Advanced Vocabulary, Collocations, or Idioms.
+- 4 questions on Verb tenses, Passive voice, or Participle clauses.
+- 3 questions on Error identification or Sentence transformation/paraphrase.
 
-Return strictly a valid JSON array of 10 items:
+Return strictly a valid JSON array of 15 items:
 [
   {{
     "prompt": "Question text...",
@@ -154,22 +154,22 @@ Return strictly a valid JSON array of 10 items:
     "difficulty": "medium"
   }}
 ]"""
-        ok, items, _ = self.rotator.generate_json(prompt_grammar, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "english", "section_1_language", 10)
-        results.extend(valid_items[:10])
+        ok, items, _ = self.rotator.generate_json(prompt_grammar, max_output_tokens=5000)
+        valid_items = self._clean_and_validate_items(items, "english", "part_1_english", 15)
+        results.extend(valid_items[:15])
 
-        # Đợt 2: 2 Reading passages (5 questions each)
+        # Đợt 2: 3 Reading passages (5 questions each)
         prompt_reading = f"""You are a test developer for the VNU Assessment Test (ĐGNL) English section.
-Write 2 interesting academic reading passages (150-200 words each about science, technology, environment, or economics related to '{topic}').
-For each passage, write exactly 5 reading comprehension questions:
+Write 3 interesting academic reading passages (150-200 words each about science, technology, environment, or economics related to '{topic}').
+For each passage, write exactly 5 reading comprehension questions (15 total):
 1. Main idea / purpose
 2. Specific factual detail
-3. Vocabulary in context (the word '...' in paragraph X is closest in meaning to...)
+3. Vocabulary in context
 4. Inference / tone of author
-5. Reference word (the word 'they/it' refers to...)
+5. Reference word
 
 Put the passage text in the 'passage' field.
-Return strictly valid JSON array of 10 items:
+Return strictly valid JSON array of 15 items:
 [
   {{
     "passage": "Full passage text...",
@@ -180,59 +180,60 @@ Return strictly valid JSON array of 10 items:
     "difficulty": "medium"
   }}
 ]"""
-        ok2, items2, _ = self.rotator.generate_json(prompt_reading, max_output_tokens=5000)
-        valid_items2 = self._clean_and_validate_items(items2, "english", "section_1_language", 10)
-        results.extend(valid_items2[:10])
+        ok2, items2, _ = self.rotator.generate_json(prompt_reading, max_output_tokens=6000)
+        valid_items2 = self._clean_and_validate_items(items2, "english", "part_1_english", 15)
+        results.extend(valid_items2[:15])
 
-        return self._deduplicate_and_pad(results, 20, lambda i: self._generate_fallback_english(i, topic))
+        return self._deduplicate_and_pad(results, target_count, lambda i: self._generate_fallback_english(i, topic))
 
     # =========================================================================
-    # 3. TOÁN HỌC (10 CÂU)
+    # 3. TOÁN HỌC (30 CÂU - CHUẨN V-ACT 2025-2026)
     # =========================================================================
-    def generate_math_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu Toán học THPT (Hàm số, tích phân, hình không gian Oxyz, xác suất) với chuẩn công thức LaTeX ($...$)"""
-        prompt = f"""Bạn là Chuyên gia ra đề thi Toán học kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Toán học THPT đa dạng, tính ứng dụng cao:
-- 2 câu Giải tích & Hàm số (cực trị, tiệm cận, đồ thị).
-- 2 câu Đạo hàm & Tích phân (ứng dụng tính diện tích, thể tích, bài toán chuyển động).
-- 2 câu Hình học không gian & Tọa độ Oxyz (khoảng cách, góc, mặt cầu).
-- 2 câu Tổ hợp, Xác suất và Thống kê (xác suất có điều kiện, biến cố độc lập).
-- 2 câu Phương trình, bất phương trình mũ - logarit hoặc bài toán tối ưu thực tế.
-
+    def generate_math_batch(self, topic: str, target_count: int = 30) -> List[Dict[str, Any]]:
+        """Sinh 30 câu Toán học THPT (Tư duy toán học, giải tích, hình học, xác suất, thực tế) với chuẩn KaTeX ($...$)"""
+        results: List[Dict[str, Any]] = []
+        batch_prompt_specs = [
+            "Giải tích, Hàm số, Đạo hàm & Tích phân (ứng dụng diện tích, thể tích, chuyển động)",
+            "Hình học phẳng, Hình học không gian & Tọa độ Oxyz, Lượng giác",
+            "Tổ hợp, Xác suất, Thống kê, Mũ - Logarit & Bài toán tối ưu thực tế"
+        ]
+        for spec in batch_prompt_specs:
+            if len(results) >= target_count:
+                break
+            prompt = f"""Bạn là Chuyên gia ra đề thi Toán học kỳ thi ĐGNL ĐHQG (Phần 2: 30 câu Toán học).
+Hãy tạo đúng 10 câu hỏi trắc nghiệm Toán học THPT thuộc chuyên đề: {spec}.
 QUY ĐỊNH CÔNG THỨC TOÁN HỌC (BẮT BUỘC):
-- Tất cả công thức toán học, biểu thức đại số, biến số, hàm số, phương trình (ví dụ: $y = \\frac{{x - 2}}{{x + 1}}$, $f'(x) = 0$, $\\sqrt{{x}}$, $\\int_0^1 f(x)dx$, $S = (2; +\\infty)$) BẮT BUỘC phải được đặt trong cặp dấu $...$ theo chuẩn LaTeX để hệ thống KaTeX hiển thị đẹp mắt.
-- Trong các phương án options A, B, C, D và lời giải explanation, mọi ký hiệu và công thức toán cũng PHẢI kẹp trong cặp dấu $...$.
+- Tất cả công thức toán học, biểu thức đại số, biến số, hàm số, phương trình BẮT BUỘC đặt trong cặp dấu $...$ theo chuẩn LaTeX.
+- Trong options A, B, C, D và explanation, mọi ký hiệu toán cũng PHẢI kẹp trong $...$.
 
 Trả về định dạng JSON array đúng 10 câu:
 [
   {{
-    "prompt": "Nội dung bài toán Toán học (công thức đặt trong $...$)...",
+    "prompt": "Nội dung bài toán Toán học...",
     "passage": null,
     "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}},
     "correct_answer": "A",
-    "explanation": "Lời giải chi tiết từng bước (công thức đặt trong $...$)...",
+    "explanation": "Lời giải chi tiết...",
     "difficulty": "medium"
   }}
 ]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "math", "section_2_logic_data", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self._generate_fallback_math(i))
+            ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4500)
+            valid_items = self._clean_and_validate_items(items, "math", "part_2_math", 10)
+            results.extend(valid_items[:10])
+
+        return self._deduplicate_and_pad(results, target_count, lambda i: self._generate_fallback_math(i))
 
     # =========================================================================
-    # 4. TƯ DUY LOGIC (10 CÂU)
+    # 4. TƯ DUY LOGIC (6 CÂU - PHẦN 3.1 CHUẨN V-ACT 2025-2026)
     # =========================================================================
-    def generate_logic_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu Tư duy logic: 5 câu logic đơn lẻ + 5 câu bài toán nhóm tình huống"""
+    def generate_logic_batch(self, topic: str, target_count: int = 6) -> List[Dict[str, Any]]:
+        """Sinh 6 câu Tư duy logic suy luận (mệnh đề & bài toán sắp xếp tình huống)"""
         prompt = f"""Bạn là Chuyên gia ra đề Tư duy logic kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Tư duy logic suy luận:
-- 4 câu logic mệnh đề: phủ định mệnh đề, quan hệ nhân quả kéo theo 'Nếu... thì...', tương đương logic.
-- 6 câu bài toán logic tình huống suy luận:
-  + Sắp xếp chỗ ngồi theo điều kiện bàn tròn/bàn dài.
-  + Thứ tự xếp hạng hoặc phân công lịch trực tuần.
-  + Bài toán người nói thật - người nói dối.
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm Tư duy logic suy luận:
+- Logic mệnh đề: phủ định mệnh đề, quan hệ nhân quả kéo theo 'Nếu... thì...'.
+- Bài toán logic tình huống: sắp xếp chỗ ngồi, thứ tự xếp hạng, phân công lịch trực.
 
-Mỗi câu phải có giả thiết chặt chẽ, duy nhất 1 đáp án suy ra được một cách logic, giải thích rõ ràng.
-Trả về định dạng JSON array đúng 10 câu:
+Trả về định dạng JSON array đúng {target_count} câu:
 [
   {{
     "passage": "Giả thiết tình huống (hoặc null nếu câu ngắn)...",
@@ -243,9 +244,9 @@ Trả về định dạng JSON array đúng 10 câu:
     "difficulty": "medium"
   }}
 ]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "logic", "section_2_logic_data", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self.logic_data_agent.generate_logic_puzzle(i))
+        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=3500)
+        valid_items = self._clean_and_validate_items(items, "logic", "part_3_logic_data", target_count)
+        return self._deduplicate_and_pad(valid_items, target_count, lambda i: self.logic_data_agent.generate_logic_puzzle(i))
 
     # =========================================================================
     # 5. PHÂN TÍCH SỐ LIỆU (10 CÂU)
@@ -363,148 +364,67 @@ Trả về định dạng JSON array đúng 10 câu:
             "explanation": "Tổng kim ngạch 2022 = Xuất khẩu (371.8) + Nhập khẩu (360.6) = 732.4 tỷ USD."
         })
 
-        return questions[:10]
+        return questions[:6] if len(questions) >= 6 else questions
+
+    def _generate_data_analysis_with_count(self, topic: str, target_count: int = 6) -> List[Dict[str, Any]]:
+        return self.generate_data_analysis_batch(topic)[:target_count]
+
+    def _generate_subject_batch(self, domain: str, section_id: str, target_count: int, prompt: str, fallback_fn) -> List[Dict[str, Any]]:
+        """Helper sinh câu hỏi theo môn học và tự động khử trùng / bù đắp đủ số lượng."""
+        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=3000)
+        valid_items = self._clean_and_validate_items(items, domain, section_id, target_count)
+        return self._deduplicate_and_pad(valid_items, target_count, fallback_fn)
 
     # =========================================================================
-    # 6. HÓA HỌC (10 CÂU)
+    # 6. SUY LUẬN KHOA HỌC (18 CÂU = 6 MÔN x 3 CÂU - CHUẨN V-ACT 2025-2026)
     # =========================================================================
-    def generate_chemistry_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu trắc nghiệm Hóa học THPT"""
-        prompt = f"""Bạn là Chuyên gia ra đề Hóa học kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Hóa học THPT (chủ đề: {topic}):
-- 3 câu Hóa hữu cơ: este, lipit, cacbohiđrat, amin, amino axit, polime.
-- 3 câu Hóa vô cơ: kim loại kiềm, kiềm thổ, nhôm, sắt, phi kim, ăn mòn kim loại.
-- 2 câu Bài toán thực tế / ứng dụng: xử lý môi trường, phân bón, pin điện hóa, độ pH.
-- 2 câu Thí nghiệm hóa học: hiện tượng thí nghiệm, thứ tự thao tác an toàn phòng thí nghiệm.
+    def generate_chemistry_batch(self, topic: str, target_count: int = 3) -> List[Dict[str, Any]]:
+        """Sinh câu hỏi Suy luận khoa học môn Hóa học THPT"""
+        prompt = f"""Bạn là Chuyên gia ra đề Hóa học kỳ thi ĐGNL ĐHQG (Phần 3.2 Suy luận khoa học).
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm Hóa học gắn với thí nghiệm thực tiễn, phản ứng hữu cơ/vô cơ (chủ đề: {topic}).
+Trả về định dạng JSON array đúng {target_count} câu:
+[{{"prompt": "...", "passage": null, "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}}, "correct_answer": "C", "explanation": "...", "difficulty": "medium"}}]"""
+        return self._generate_subject_batch("chemistry", "part_3_scientific_reasoning", target_count, prompt, lambda i: self._generate_fallback_science("chemistry", i))
 
-Trả về định dạng JSON array đúng 10 câu:
-[
-  {{
-    "prompt": "Nội dung câu hỏi Hóa học...",
-    "passage": null,
-    "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}},
-    "correct_answer": "C",
-    "explanation": "Phương trình phản ứng và giải thích...",
-    "difficulty": "medium"
-  }}
-]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "chemistry", "section_3_problem_solving", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self._generate_fallback_science("chemistry", i))
+    def generate_physics_batch(self, topic: str, target_count: int = 3) -> List[Dict[str, Any]]:
+        """Sinh câu hỏi Suy luận khoa học môn Vật lý THPT"""
+        prompt = f"""Bạn là Chuyên gia ra đề Vật lý kỳ thi ĐGNL ĐHQG (Phần 3.2 Suy luận khoa học).
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm Vật lý gắn với hiện tượng, đồ thị thí nghiệm (chủ đề: {topic}).
+Trả về định dạng JSON array đúng {target_count} câu:
+[{{"prompt": "...", "passage": null, "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}}, "correct_answer": "A", "explanation": "...", "difficulty": "medium"}}]"""
+        return self._generate_subject_batch("physics", "part_3_scientific_reasoning", target_count, prompt, lambda i: self._generate_fallback_science("physics", i))
 
-    # =========================================================================
-    # 7. VẬT LÝ (10 CÂU)
-    # =========================================================================
-    def generate_physics_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu trắc nghiệm Vật lý THPT"""
-        prompt = f"""Bạn là Chuyên gia ra đề Vật lý kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Vật lý THPT (chủ đề: {topic}):
-- 2 câu Dao động cơ học (con lắc lò xo, con lắc đơn, dao động tắt dần/cưỡng bức).
-- 2 câu Sóng cơ & Sóng âm (giao thoa sóng, mức cường độ âm).
-- 2 câu Dòng điện xoay chiều (đoạn mạch RLC không phân nhánh, cộng hưởng điện, công suất).
-- 2 câu Sóng ánh sáng (tán sắc, giao thoa khe Young, quang phổ).
-- 2 câu Vật lý hạt nhân & Thuyết lượng tử (hiện tượng quang điện, phóng xạ, phản ứng hạt nhân).
+    def generate_biology_batch(self, topic: str, target_count: int = 3) -> List[Dict[str, Any]]:
+        """Sinh câu hỏi Suy luận khoa học môn Sinh học THPT"""
+        prompt = f"""Bạn là Chuyên gia ra đề Sinh học kỳ thi ĐGNL ĐHQG (Phần 3.2 Suy luận khoa học).
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm Sinh học về di truyền, tiến hóa và sinh thái học (chủ đề: {topic}).
+Trả về định dạng JSON array đúng {target_count} câu:
+[{{"prompt": "...", "passage": null, "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}}, "correct_answer": "A", "explanation": "...", "difficulty": "medium"}}]"""
+        return self._generate_subject_batch("biology", "part_3_scientific_reasoning", target_count, prompt, lambda i: self._generate_fallback_science("biology", i))
 
-Trả về định dạng JSON array đúng 10 câu:
-[
-  {{
-    "prompt": "Nội dung câu hỏi Vật lý...",
-    "passage": null,
-    "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}},
-    "correct_answer": "A",
-    "explanation": "Công thức và phân tích vật lý...",
-    "difficulty": "medium"
-  }}
-]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "physics", "section_3_problem_solving", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self._generate_fallback_science("physics", i))
+    def generate_history_batch(self, topic: str, target_count: int = 3) -> List[Dict[str, Any]]:
+        """Sinh câu hỏi Suy luận khoa học môn Lịch sử"""
+        prompt = f"""Bạn là Chuyên gia ra đề Lịch sử kỳ thi ĐGNL ĐHQG (Phần 3.2 Suy luận khoa học).
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm phân tích sự kiện Lịch sử Việt Nam & Thế giới (chủ đề: {topic}).
+Trả về định dạng JSON array đúng {target_count} câu:
+[{{"prompt": "...", "passage": null, "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}}, "correct_answer": "B", "explanation": "...", "difficulty": "medium"}}]"""
+        return self._generate_subject_batch("history", "part_3_scientific_reasoning", target_count, prompt, lambda i: self._generate_fallback_social("history", i))
 
-    # =========================================================================
-    # 8. SINH HỌC (10 CÂU)
-    # =========================================================================
-    def generate_biology_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu trắc nghiệm Sinh học THPT"""
-        prompt = f"""Bạn là Chuyên gia ra đề Sinh học kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Sinh học THPT (chủ đề: {topic}):
-- 3 câu Cơ chế di truyền và biến dị (ADN, phiên mã, mã di truyền, đột biến gen/NST).
-- 2 câu Quy luật di truyền & Di truyền học người (Menđen, liên kết gen, phả hệ).
-- 2 câu Tiến hóa & Bằng chứng tiến hóa (chọn lọc tự nhiên, di - nhập gen).
-- 3 câu Sinh thái học & Môi trường (quần thể, chuỗi thức ăn, chu trình sinh địa hóa, bảo vệ đa dạng sinh học).
+    def generate_geography_batch(self, topic: str, target_count: int = 3) -> List[Dict[str, Any]]:
+        """Sinh câu hỏi Suy luận khoa học môn Địa lý"""
+        prompt = f"""Bạn là Chuyên gia ra đề Địa lý kỳ thi ĐGNL ĐHQG (Phần 3.2 Suy luận khoa học).
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm phân tích thực tiễn Địa lý Việt Nam (chủ đề: {topic}).
+Trả về định dạng JSON array đúng {target_count} câu:
+[{{"prompt": "...", "passage": null, "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}}, "correct_answer": "A", "explanation": "...", "difficulty": "medium"}}]"""
+        return self._generate_subject_batch("geography", "part_3_scientific_reasoning", target_count, prompt, lambda i: self._generate_fallback_social("geography", i))
 
-Trả về định dạng JSON array đúng 10 câu:
-[
-  {{
-    "prompt": "Nội dung câu hỏi Sinh học...",
-    "passage": null,
-    "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}},
-    "correct_answer": "A",
-    "explanation": "Cơ sở sinh học...",
-    "difficulty": "medium"
-  }}
-]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "biology", "section_3_problem_solving", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self._generate_fallback_science("biology", i))
-
-    # =========================================================================
-    # 9. LỊCH SỬ (10 CÂU)
-    # =========================================================================
-    def generate_history_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu trắc nghiệm Lịch sử Việt Nam & Thế giới"""
-        prompt = f"""Bạn là Chuyên gia ra đề Lịch sử kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Lịch sử tư duy cao (chủ đề: {topic}):
-- 6 câu Lịch sử Việt Nam giai đoạn cận - hiện đại:
-  + Phong trào giải phóng dân tộc (1930 - 1945, CMT8).
-  + Kháng chiến chống Pháp (1945 - 1954, Điện Biên Phủ, Hiệp định Genève).
-  + Kháng chiến chống Mỹ (1954 - 1975, các chiến lược chiến tranh, Hiệp định Paris 1973).
-  + Công cuộc Đổi mới từ năm 1986.
-- 4 câu Lịch sử Thế giới:
-  + Trật tự hai cực Ianta và Chiến tranh lạnh.
-  + Quá trình liên kết khu vực (ASEAN, EU).
-  + Liên Hợp Quốc và quan hệ quốc tế thời kỳ toàn cầu hóa.
-
-Trả về định dạng JSON array đúng 10 câu:
-[
-  {{
-    "prompt": "Nội dung câu hỏi Lịch sử...",
-    "passage": null,
-    "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}},
-    "correct_answer": "B",
-    "explanation": "Bối cảnh lịch sử và phân tích ý nghĩa...",
-    "difficulty": "medium"
-  }}
-]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "history", "section_3_problem_solving", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self._generate_fallback_social("history", i))
-
-    # =========================================================================
-    # 10. ĐỊA LÝ (10 CÂU)
-    # =========================================================================
-    def generate_geography_batch(self, topic: str) -> List[Dict[str, Any]]:
-        """Sinh 10 câu trắc nghiệm Địa lý Việt Nam"""
-        prompt = f"""Bạn là Chuyên gia ra đề Địa lý kỳ thi ĐGNL ĐHQG.
-Hãy tạo đúng 10 câu hỏi trắc nghiệm Địa lý Việt Nam:
-- 3 câu Địa lý tự nhiên: vị trí địa lý, phạm vi lãnh thổ, tính chất nhiệt đới ẩm gió mùa, địa hình, sông ngòi, thiên tai bão lũ.
-- 2 câu Địa lý dân cư: đặc điểm dân số, cơ cấu lao động, phân bố dân cư và đô thị hóa.
-- 3 câu Địa lý các ngành kinh tế: nông - lâm - thủy sản, công nghiệp năng lượng, giao thông vận tải, du lịch.
-- 2 câu Địa lý các vùng kinh tế trọng điểm (Đồng bằng sông Hồng, Đông Nam Bộ, Đồng bằng sông Cửu Long...).
-
-Trả về định dạng JSON array đúng 10 câu:
-[
-  {{
-    "prompt": "Nội dung câu hỏi Địa lý...",
-    "passage": null,
-    "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}},
-    "correct_answer": "A",
-    "explanation": "Giải thích dựa trên quy luật địa lý và thực tiễn Việt Nam...",
-    "difficulty": "medium"
-  }}
-]"""
-        ok, items, _ = self.rotator.generate_json(prompt, max_output_tokens=4000)
-        valid_items = self._clean_and_validate_items(items, "geography", "section_3_problem_solving", 10)
-        return self._deduplicate_and_pad(valid_items, 10, lambda i: self._generate_fallback_social("geography", i))
+    def generate_civics_law_batch(self, topic: str, target_count: int = 3) -> List[Dict[str, Any]]:
+        """Sinh câu hỏi Suy luận khoa học môn Giáo dục Kinh tế & Pháp luật"""
+        prompt = f"""Bạn là Chuyên gia ra đề GDKT&PL kỳ thi ĐGNL ĐHQG (Phần 3.2 Suy luận khoa học).
+Hãy tạo đúng {target_count} câu hỏi trắc nghiệm tình huống kinh tế thị trường và pháp luật thực tiễn (chủ đề: {topic}).
+Trả về định dạng JSON array đúng {target_count} câu:
+[{{"prompt": "...", "passage": null, "options": {{"A": "...", "B": "...", "C": "...", "D": "..."}}, "correct_answer": "A", "explanation": "...", "difficulty": "medium"}}]"""
+        return self._generate_subject_batch("civics_law", "part_3_scientific_reasoning", target_count, prompt, lambda i: self._generate_fallback_social("civics_law", i))
 
     # =========================================================================
     # FALLBACK GENERATORS (TẠO CÂU HỎI THAY THẾ ĐA DẠNG 100% KHÔNG TRÙNG LẶP)
@@ -655,33 +575,186 @@ Trả về định dạng JSON array đúng 10 câu:
                 "options": {"A": "Lách cách, róc rách, ào ào", "B": "Thướt tha, nhỏ nhắn, xinh xắn", "C": "Liêu xiêu, lênh khênh, gập ghềnh", "D": "Mênh mông, bao la, bát ngát"},
                 "correct_answer": "A",
                 "explanation": "'Lách cách', 'róc rách', 'ào ào' đều mô phỏng âm thanh thực tế trong đời sống tự nhiên."
+            },
+            {
+                "prompt": "Câu nào sau đây mắc lỗi sai quy chiếu (chủ thể hành động ở hai vế không khớp nhau)?",
+                "options": {
+                    "A": "Bước vào phòng thi, mọi áp lực bỗng nhiên tan biến hết.",
+                    "B": "Khi bước vào phòng thi, thí sinh cần giữ tâm lý thật bình tĩnh.",
+                    "C": "Sau khi đọc kỹ đề bài, học sinh bắt đầu phác thảo dàn ý.",
+                    "D": "Nhờ ôn luyện chăm chỉ, em đã đạt điểm cao trong kỳ thi thử."
+                },
+                "correct_answer": "A",
+                "explanation": "Cụm 'Bước vào phòng thi' hàm ý chủ thể là con người, nhưng chủ ngữ vế sau lại là 'mọi áp lực' (vật vô tri không thể 'bước vào')."
+            },
+            {
+                "prompt": "Trong tác phẩm 'Vợ nhặt' của nhà văn Kim Lân, chi tiết 'nồi chè khoán' cuối truyện mang ý nghĩa nghệ thuật sâu sắc nào?",
+                "options": {
+                    "A": "Phản ánh hiện thực đói nghèo cùng cực nhưng vẫn ánh lên niềm tin vào tương lai đổi đời",
+                    "B": "Thể hiện sự sung túc, đủ đầy của gia đình bà cụ Tứ",
+                    "C": "Cho thấy sự tuyệt vọng hoàn toàn, bế tắc không lối thoát của nhân vật Tràng",
+                    "D": "Minh họa phong tục ẩm thực truyền thống của vùng đồng bằng Bắc Bộ"
+                },
+                "correct_answer": "A",
+                "explanation": "Nồi cháo cám ('chè khoán') vừa phơi bày hiện thực nạn đói 1945 vừa làm nền cho ánh sáng niềm tin cách mạng cuối truyện."
+            },
+            {
+                "prompt": "Từ 'xuân' trong câu thơ 'Mùa xuân người cầm súng / Lộc giắt đầy trên lưng' (Thanh Hải) mang ý nghĩa nào?",
+                "options": {
+                    "A": "Vừa là mùa xuân của thiên nhiên đất trời vừa ẩn dụ cho sức sống thanh xuân của dân tộc",
+                    "B": "Chỉ thuần túy là một danh từ chỉ thời gian tiết khí tháng Giêng",
+                    "C": "Chỉ tên riêng của một nhân vật lịch sử",
+                    "D": "Mang nghĩa phủ định quy luật luân chuyển của tự nhiên"
+                },
+                "correct_answer": "A",
+                "explanation": "Thanh Hải kết hợp nghĩa thực (mùa xuân của thiên nhiên) với nghĩa ẩn dụ (mùa xuân đất nước, tuổi trẻ)."
+            },
+            {
+                "prompt": "Xác định từ viết SAI chính tả trong các từ ngữ sau:",
+                "options": {"A": "Sáng lạng", "B": "Xán lạn", "C": "Chín muồi", "D": "Trau chuốt"},
+                "correct_answer": "A",
+                "explanation": "Từ chuẩn chính tả tiếng Việt là 'xán lạn' (tươi sáng, rực rỡ), không viết là 'sáng lạng'."
+            },
+            {
+                "prompt": "Trong các cặp từ sau, cặp từ nào là cặp từ đồng âm?",
+                "options": {
+                    "A": "Đường (gia vị ngọt) và đường (lối đi)",
+                    "B": "Chân (bộ phận cơ thể) và chân (chân núi)",
+                    "C": "Mũi (bộ phận cơ thể) và mũi (mũi thuyền)",
+                    "D": "Cổ (bộ phận cơ thể) và cổ (cổ chai)"
+                },
+                "correct_answer": "A",
+                "explanation": "'Đường' (vị ngọt) và 'đường' (lối đi) có vỏ âm thanh giống nhau nhưng nghĩa hoàn toàn không liên quan (từ đồng âm); các cặp còn lại là từ nhiều nghĩa."
+            },
+            {
+                "prompt": "Phong cách ngôn ngữ nào có đặc trưng nổi bật là tính khuôn mẫu, tính minh xác và tính công vụ?",
+                "options": {"A": "Phong cách ngôn ngữ hành chính", "B": "Phong cách ngôn ngữ sinh hoạt", "C": "Phong cách ngôn ngữ nghệ thuật", "D": "Phong cách ngôn ngữ báo chí"},
+                "correct_answer": "A",
+                "explanation": "Ba đặc trưng cơ bản của phong cách ngôn ngữ hành chính là tính khuôn mẫu, tính minh xác và tính công vụ."
+            },
+            {
+                "prompt": "Biện pháp tu từ cú pháp nào được sử dụng trong câu văn: 'Tre giữ làng, giữ nước, giữ mái nhà tranh, giữ đồng lúa chín'?",
+                "options": {"A": "Liệt kê và điệp ngữ (điệp từ 'giữ')", "B": "Đảo ngữ và câu hỏi tu từ", "C": "Chêm xen và nói giảm nói tránh", "D": "Tương phản và nghịch ngữ"},
+                "correct_answer": "A",
+                "explanation": "Thép Mới dùng điệp từ 'giữ' kết hợp liệt kê các đối tượng gắn bó với cây tre để nhấn mạnh công lao của tre."
+            },
+            {
+                "prompt": "Từ Hán-Việt 'bất khả kháng' có nghĩa là gì?",
+                "options": {
+                    "A": "Không thể chống cự hoặc ngăn cản được",
+                    "B": "Có thể dễ dàng vượt qua bằng ý chí",
+                    "C": "Sự việc xảy ra có thể dự đoán trước hoàn toàn",
+                    "D": "Không đáng để quan tâm hay giải quyết"
+                },
+                "correct_answer": "A",
+                "explanation": "'Bất' (không), 'khả' (có thể), 'kháng' (chống lại) -> không thể chống lại hay ngăn cản được."
+            },
+            {
+                "prompt": "Trong cấu trúc một đoạn văn diễn dịch, câu chủ đề thường nằm ở vị trí nào?",
+                "options": {"A": "Đầu đoạn văn", "B": "Giữa đoạn văn", "C": "Cuối đoạn văn", "D": "Không có câu chủ đề"},
+                "correct_answer": "A",
+                "explanation": "Đoạn văn diễn dịch đặt câu chủ đề (khái quát ý chính) ở đầu đoạn, các câu sau triển khai làm rõ."
+            },
+            {
+                "prompt": "Thành ngữ 'Nước đến chân mới nhảy' phê phán thói quen xấu nào của con người?",
+                "options": {
+                    "A": "Thói quen chần chừ, bị động, sát hạn mới vội vã làm",
+                    "B": "Tính cách nóng vội, hấp tấp không suy nghĩ kỹ",
+                    "C": "Sự liều lĩnh, mạo hiểm bất chấp nguy hiểm",
+                    "D": "Thói quen khoe khoang thành tích cá nhân"
+                },
+                "correct_answer": "A",
+                "explanation": "'Nước đến chân mới nhảy' phê phán thái độ thụ động, đợi đến lúc cấp bách mới lo đối phó."
+            },
+            {
+                "prompt": "Câu văn nào sau đây sử dụng đúng hoàn toàn dấu câu và ngữ pháp tiếng Việt?",
+                "options": {
+                    "A": "Trải qua nhiều thế hệ, truyền thống hiếu học vẫn luôn được giữ gìn và phát huy.",
+                    "B": "Trải qua nhiều thế hệ; truyền thống hiếu học vẫn luôn được giữ gìn và phát huy.",
+                    "C": "Mặc dù trời mưa to nhưng mà bạn An vẫn đi học đúng giờ?",
+                    "D": "Bởi vì lười học. Nên kết quả thi của bạn ấy chưa cao."
+                },
+                "correct_answer": "A",
+                "explanation": "Câu A dùng dấu phẩy ngăn cách trạng ngữ và nòng cốt câu chuẩn xác; các câu còn lại sai dấu chấm phẩy, dấu hỏi hoặc tách vế câu ghép bằng dấu chấm."
+            },
+            {
+                "prompt": "Phương thức biểu đạt chính của một bài bình luận về vấn đề ô nhiễm rác thải nhựa trên báo chí là gì?",
+                "options": {"A": "Nghị luận", "B": "Miêu tả", "C": "Biểu cảm", "D": "Tự sự"},
+                "correct_answer": "A",
+                "explanation": "Bài bình luận trình bày quan điểm, lý lẽ, dẫn chứng nhằm thuyết phục người đọc thuộc phương thức nghị luận."
             }
         ]
         chosen = templates[idx % len(templates)]
         return {
             "domain": "vietnamese",
-            "section_id": "section_1_language",
+            "section_id": "part_1_vietnamese",
             "difficulty": "medium",
             "passage": None,
             **chosen
         }
 
     def _generate_fallback_english(self, idx: int, topic: str) -> Dict[str, Any]:
+        extra_en = [
+            {
+                "prompt": "Had it not been for the sudden power outage, the research team ______ the experiment on schedule.",
+                "options": {"A": "would have completed", "B": "will complete", "C": "completed", "D": "had completed"},
+                "correct_answer": "A",
+                "explanation": "Đảo ngữ câu điều kiện loại 3 (Had it not been for...) kết hợp với mệnh đề chính dùng 'would have + V3/ed'."
+            },
+            {
+                "prompt": "The committee decided to ______ the annual conference until next spring due to severe weather warnings.",
+                "options": {"A": "put off", "B": "put out", "C": "put on", "D": "put up with"},
+                "correct_answer": "A",
+                "explanation": "'Put off' nghĩa là trì hoãn (postpone); 'put out' là dập tắt; 'put up with' là chịu đựng."
+            },
+            {
+                "prompt": "Choose the sentence that is CLOSEST in meaning to: 'Although the new policy was controversial, it significantly reduced urban traffic congestion.'",
+                "options": {
+                    "A": "Despite sparking debate, the new policy proved effective in easing city traffic.",
+                    "B": "Because everyone agreed on the new policy, traffic congestion disappeared.",
+                    "C": "The new policy failed to reduce traffic congestion despite widespread support.",
+                    "D": "Urban traffic congestion worsened after the controversial policy was introduced."
+                },
+                "correct_answer": "A",
+                "explanation": "'Although... controversial' tương đương 'Despite sparking debate', và 'significantly reduced congestion' tương đương 'effective in easing traffic'."
+            },
+            {
+                "prompt": "Find the underlined part that needs correction: 'Neither the manager nor his assistants was aware of the urgent schedule change.'",
+                "options": {"A": "was aware", "B": "Neither", "C": "his assistants", "D": "urgent schedule change"},
+                "correct_answer": "A",
+                "explanation": "Với cấu trúc 'Neither A nor B', động từ chia theo chủ ngữ gần nhất B ('his assistants' - số nhiều), nên phải dùng 'were aware'."
+            },
+            {
+                "prompt": "Renewable energy sources, ______ solar and wind power, play a pivotal role in mitigating global climate change.",
+                "options": {"A": "such as", "B": "instead of", "C": "regardless of", "D": "in spite of"},
+                "correct_answer": "A",
+                "explanation": "'Such as' dùng để liệt kê ví dụ minh họa cho danh từ đứng trước."
+            }
+        ]
+        if idx >= 28:
+            chosen = extra_en[(idx - 28) % len(extra_en)]
+            return {
+                "domain": "english",
+                "section_id": "part_1_english",
+                "difficulty": "medium",
+                "passage": None,
+                **chosen
+            }
         from backend.agent_council.spt_generators import _generate_fresh_english
-        q = _generate_fresh_english("section_1_language", "multiple_choice", idx)
+        q = _generate_fresh_english("part_1_english", "multiple_choice", idx)
         return {
             "domain": "english",
-            "section_id": "section_1_language",
+            "section_id": "part_1_english",
             "passage": None,
             **q
         }
 
     def _generate_fallback_math(self, idx: int) -> Dict[str, Any]:
         from backend.agent_council.spt_generators import _generate_fresh_math
-        q = _generate_fresh_math("section_2_logic_data", "multiple_choice", idx)
+        q = _generate_fresh_math("part_2_math", "multiple_choice", idx)
         return {
             "domain": "math",
-            "section_id": "section_2_logic_data",
+            "section_id": "part_2_math",
             "passage": None,
             **q
         }
@@ -691,29 +764,31 @@ Trả về định dạng JSON array đúng 10 câu:
             _generate_fresh_physics, _generate_fresh_chemistry, _generate_fresh_biology
         )
         if domain == "chemistry":
-            q = _generate_fresh_chemistry("section_3_problem_solving", "multiple_choice", idx)
+            q = _generate_fresh_chemistry("part_3_scientific_reasoning", "multiple_choice", idx)
         elif domain == "physics":
-            q = _generate_fresh_physics("section_3_problem_solving", "multiple_choice", idx)
+            q = _generate_fresh_physics("part_3_scientific_reasoning", "multiple_choice", idx)
         else:
-            q = _generate_fresh_biology("section_3_problem_solving", "multiple_choice", idx)
+            q = _generate_fresh_biology("part_3_scientific_reasoning", "multiple_choice", idx)
         return {
             "domain": domain,
-            "section_id": "section_3_problem_solving",
+            "section_id": "part_3_scientific_reasoning",
             "passage": None,
             **q
         }
 
     def _generate_fallback_social(self, domain: str, idx: int) -> Dict[str, Any]:
         from backend.agent_council.spt_generators import (
-            _generate_fresh_history, _generate_fresh_geography
+            _generate_fresh_history, _generate_fresh_geography, _generate_fresh_civics_law
         )
         if domain == "history":
-            q = _generate_fresh_history("section_3_problem_solving", "multiple_choice", idx)
+            q = _generate_fresh_history("part_3_scientific_reasoning", "multiple_choice", idx)
+        elif domain == "civics_law":
+            q = _generate_fresh_civics_law("part_3_scientific_reasoning", "multiple_choice", idx)
         else:
-            q = _generate_fresh_geography("section_3_problem_solving", "multiple_choice", idx)
+            q = _generate_fresh_geography("part_3_scientific_reasoning", "multiple_choice", idx)
         return {
             "domain": domain,
-            "section_id": "section_3_problem_solving",
+            "section_id": "part_3_scientific_reasoning",
             "passage": None,
             **q
         }

@@ -80,7 +80,7 @@ def calculate_question_weights(questions: List[Dict[str, Any]], max_total_score:
                     weights[q_num] = 0.25
         return weights
 
-    # Phân bổ V-ACT 1200 điểm
+    # Phân bổ V-ACT 1200 điểm (Chuẩn 2025-2026: 600 - 300 - 300)
     sections = {
         "section_1_language": [],
         "section_2_logic_data": [],
@@ -88,14 +88,18 @@ def calculate_question_weights(questions: List[Dict[str, Any]], max_total_score:
     }
 
     for q in questions:
-        sec_id = q.get("section_id", "section_1_language")
-        if sec_id in sections:
-            sections[sec_id].append(q)
+        sec_id = q.get("section_id", "")
+        q_num = q.get("question_number", 1)
+        if sec_id in ("section_1_language", "part_1_vietnamese", "part_1_english"):
+            sections["section_1_language"].append(q)
+        elif sec_id in ("section_2_math", "part_2_math", "section_2_logic_data"):
+            sections["section_2_logic_data"].append(q)
+        elif sec_id in ("section_3_science", "part_3_logic_data", "part_3_scientific_reasoning", "section_3_problem_solving"):
+            sections["section_3_problem_solving"].append(q)
         else:
-            q_num = q.get("question_number", 1)
-            if q_num <= 40 or q_num <= 60:
+            if q_num <= 60:
                 sections["section_1_language"].append(q)
-            elif q_num <= 70 or q_num <= 90:
+            elif q_num <= 90:
                 sections["section_2_logic_data"].append(q)
             else:
                 sections["section_3_problem_solving"].append(q)
@@ -330,9 +334,15 @@ def grade_submission(
                 status = "wrong"
 
         total_score += earned_point
-        if q_num <= 40 or sec_id == "section_1_language":
+        if sec_id in ("section_1_language", "part_1_vietnamese", "part_1_english") or (not sec_id and q_num <= 60):
             sec1_score += earned_point
-        elif q_num <= 70 or sec_id == "section_2_logic_data":
+        elif sec_id in ("section_2_math", "part_2_math", "section_2_logic_data") or (not sec_id and q_num <= 90):
+            sec2_score += earned_point
+        elif sec_id in ("section_3_science", "part_3_logic_data", "part_3_scientific_reasoning", "section_3_problem_solving"):
+            sec3_score += earned_point
+        elif q_num <= 60:
+            sec1_score += earned_point
+        elif q_num <= 90:
             sec2_score += earned_point
         else:
             sec3_score += earned_point
@@ -456,6 +466,9 @@ def grade_submission(
         "sec1_score": round(part1_score if is_spt else sec1_score, 2),
         "sec2_score": round(part2_score if is_spt else sec2_score, 2),
         "sec3_score": round(part3_score if is_spt else sec3_score, 2),
+        "sec1_max": None if is_spt else 600.0,
+        "sec2_max": None if is_spt else 300.0,
+        "sec3_max": None if is_spt else 300.0,
         "sec4_score": round(part4_score, 2),
         "correct_count": correct_count,
         "partial_count": partial_count,

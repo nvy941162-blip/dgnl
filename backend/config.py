@@ -68,9 +68,9 @@ EXAM_DURATION_MINUTES = 150
 TOTAL_QUESTIONS = 120
 MAX_TOTAL_SCORE = 1200
 
-# Sub-section max scores (ĐHQG HCM Standard: 400 - 300 - 500 = 1200)
+# Sub-section max scores (ĐHQG HCM 2025-2026 Standard: 600 - 300 - 300 = 1200)
 SCORE_DISTRIBUTION = {
-    "section_1_language": 400.0,       # 40 câu (20 TV + 20 TA)
-    "section_2_logic_data": 300.0,     # 30 câu (10 Toán + 10 Logic + 10 Số liệu)
-    "section_3_problem_solving": 500.0 # 50 câu (10 Hóa + 10 Lý + 10 Sinh + 10 Sử + 10 Địa)
+    "section_1_language": 600.0,       # 60 câu (30 TV + 30 TA)
+    "section_2_logic_data": 300.0,     # 30 câu (Toán học)
+    "section_3_problem_solving": 300.0 # 30 câu (12 Logic & PT số liệu + 18 Suy luận khoa học)
 }

@@ -1457,6 +1457,7 @@ SPT_CIVICS_LAW_EXAM = {
             "question_type": "multiple_choice",
             "domain": "civics_law",
             "difficulty": "medium",
+            "points": 0.25,
             "passage": "Bộ Lao động - Thương binh và Xã hội ước tính năm 2023, khoảng 155.000 lao động Việt Nam đi làm việc ở nước ngoài, tăng 8,55% so với năm 2022, mức cao nhất từ trước đến nay. Mỗi năm, bình quân từ 120.000 đến 143.000 lao động ra nước ngoài làm việc; lượng kiều hối từ lực lượng lao động này gửi về đạt 3,5 - 4 tỉ USD, góp phần thúc đẩy phát triển kinh tế - xã hội của đất nước.\n(Theo Báo Điện tử Chính phủ số ra ngày 30/12/2023)",
             "prompt": "Nội dung nào sau đây không phản ánh vai trò của hoạt động kinh tế quốc tế trong thông tin trên?",
             "options": {
@@ -1508,6 +1509,7 @@ SPT_CIVICS_LAW_EXAM = {
             "question_type": "multiple_choice",
             "domain": "civics_law",
             "difficulty": "easy",
+            "points": 0.25,
             "passage": "Ngày 7/12/2019, học sinh lớp 7 trường N đã tham gia hoạt động trải nghiệm tại Đền Kiếp Bạc (Hải Dương, nay là Hải Phòng). Tại đây, học sinh được tham gia nhiều hoạt động ý nghĩa do hướng dẫn viên chia sẻ và các thầy cô giáo tổ chức để tìm hiểu về lịch sử Việt Nam thời Nhà Trần và nhân vật Đức Thánh Trần. Qua các hoạt động ấy, học sinh thêm tự hào về truyền thống yêu nước chống giặc ngoại xâm của dân tộc ta và có nhiều ý tưởng mới cho các hoạt động tiếp theo tại trường như tổ chức thi vẽ tranh, viết bài chia sẻ, làm video... để quảng bá về giá trị văn hóa, lịch sử của ngôi đền này. Buổi trải nghiệm còn giúp học sinh nhận thấy rằng việc triển khai các dịch vụ phục vụ khách tham quan tại khu di tích là cần thiết để phát triển kinh tế địa phương, nhưng nếu không được quản lí tốt sẽ ảnh hưởng đến mỹ quan của khu di tích.",
             "prompt": "Hoạt động thăm quan, học tập tại Đền Kiếp Bạc của học sinh trường N trong thông tin trên thể hiện quyền của công dân trong bảo vệ di sản văn hoá ở nội dung nào sau đây?",
             "options": {
@@ -1525,6 +1527,7 @@ SPT_CIVICS_LAW_EXAM = {
             "question_type": "multiple_choice",
             "domain": "civics_law",
             "difficulty": "medium",
+            "points": 0.25,
             "passage": "Ngày 7/12/2019, học sinh lớp 7 trường N đã tham gia hoạt động trải nghiệm tại Đền Kiếp Bạc (Hải Dương, nay là Hải Phòng). Tại đây, học sinh được tham gia nhiều hoạt động ý nghĩa do hướng dẫn viên chia sẻ và các thầy cô giáo tổ chức để tìm hiểu về lịch sử Việt Nam thời Nhà Trần và nhân vật Đức Thánh Trần. Qua các hoạt động ấy, học sinh thêm tự hào về truyền thống yêu nước chống giặc ngoại xâm của dân tộc ta và có nhiều ý tưởng mới cho các hoạt động tiếp theo tại trường như tổ chức thi vẽ tranh, viết bài chia sẻ, làm video... để quảng bá về giá trị văn hóa, lịch sử của ngôi đền này. Buổi trải nghiệm còn giúp học sinh nhận thấy rằng việc triển khai các dịch vụ phục vụ khách tham quan tại khu di tích là cần thiết để phát triển kinh tế địa phương, nhưng nếu không được quản lí tốt sẽ ảnh hưởng đến mỹ quan của khu di tích.",
             "prompt": "Nhận định nào sau đây đúng nhất với tinh thần bảo vệ di sản văn hóa được thể hiện trong thông tin trên?",
             "options": {

@@ -96,16 +96,16 @@ const analyticsView = {
       } else {
         subscoresBar.innerHTML = `
           <div class="subscore-item">
-            <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 1: Ngôn ngữ</div>
-            <div class="num" style="color: #4f46e5;" id="report-sec1-score">${grade.sec1_score} / ${grade.sec1_max || 400}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 1: Sử dụng ngôn ngữ</div>
+            <div class="num" style="color: #4f46e5;" id="report-sec1-score">${grade.sec1_score} / ${grade.sec1_max || 600}</div>
           </div>
           <div class="subscore-item">
-            <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 2: Toán, Logic & Số liệu</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 2: Toán học</div>
             <div class="num" style="color: #0ea5e9;" id="report-sec2-score">${grade.sec2_score} / ${grade.sec2_max || 300}</div>
           </div>
           <div class="subscore-item">
-            <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 3: Giải quyết vấn đề</div>
-            <div class="num" style="color: #10b981;" id="report-sec3-score">${grade.sec3_score} / ${grade.sec3_max || 500}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 3: Tư duy khoa học</div>
+            <div class="num" style="color: #10b981;" id="report-sec3-score">${grade.sec3_score} / ${grade.sec3_max || 300}</div>
           </div>
         `;
       }
@@ -488,9 +488,9 @@ const analyticsView = {
       reportLines.push(
         `--------------------------------------------------`,
         `ĐIỂM CÁC PHẦN THI (CHUẨN ĐHQG-HCM 1200Đ):`,
-        `• Phần 1 (Ngôn ngữ)           : ${grade.sec1_score} / 400đ`,
-        `• Phần 2 (Toán & Số liệu)     : ${grade.sec2_score} / 300đ`,
-        `• Phần 3 (Giải quyết vấn đề)  : ${grade.sec3_score} / 500đ`
+        `• Phần 1 (Sử dụng ngôn ngữ)   : ${grade.sec1_score} / 600đ`,
+        `• Phần 2 (Toán học)           : ${grade.sec2_score} / 300đ`,
+        `• Phần 3 (Tư duy khoa học)    : ${grade.sec3_score} / 300đ`
       );
     } else {
       reportLines.push(
