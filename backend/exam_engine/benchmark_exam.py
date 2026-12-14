@@ -1328,30 +1328,30 @@ BENCHMARK_QUESTIONS = [
     "section_id": "section_3_problem_solving",
     "domain": "physics",
     "difficulty": "easy",
-    "prompt": "Trong quá trình truyền tải điện năng đi xa, để giảm công suất hao phí do tỏa nhiệt trên đường dây truyền tải n lần, biện pháp hiệu quả nhất là:",
+    "prompt": "Trong quá trình truyền tải điện năng đi xa, để giảm công suất hao phí do tỏa nhiệt trên đường dây truyền tải $n$ lần, biện pháp hiệu quả nhất là:",
     "options": {
-      "A": "Tăng điện áp hiệu dụng ở nơi phát lên sqrt(n) lần",
-      "B": "Giảm điện trở của dây dẫn đi n lần bằng cách tăng tiết diện dây",
-      "C": "Tăng điện áp hiệu dụng ở nơi phát lên n lần",
-      "D": "Giảm công suất truyền tải đi n lần"
+      "A": "Tăng điện áp hiệu dụng ở nơi phát lên $\\sqrt{n}$ lần",
+      "B": "Giảm điện trở của dây dẫn đi $n$ lần bằng cách tăng tiết diện dây",
+      "C": "Tăng điện áp hiệu dụng ở nơi phát lên $n$ lần",
+      "D": "Giảm công suất truyền tải đi $n$ lần"
     },
     "correct_answer": "A",
-    "explanation": "Công suất hao phí Delta_P = R * P^2 / (U * cos(phi))^2. Khi U tăng lên k lần thì hao phí giảm k^2 lần. Để giảm hao phí n lần, ta cần tăng điện áp U lên sqrt(n) lần."
+    "explanation": "Công suất hao phí $\\Delta P = \\frac{R P^2}{(U \\cos\\varphi)^2}$. Khi $U$ tăng lên $k$ lần thì hao phí giảm $k^2$ lần. Để giảm hao phí $n$ lần, ta cần tăng điện áp $U$ lên $\\sqrt{n}$ lần."
   },
   {
     "question_number": 86,
     "section_id": "section_3_problem_solving",
     "domain": "physics",
     "difficulty": "medium",
-    "prompt": "Một con lắc lò xo gồm vật nặng m và lò xo độ cứng k dao động điều hòa. Chu kỳ dao động T của con lắc được tính bằng công thức:",
+    "prompt": "Một con lắc lò xo gồm vật nặng $m$ và lò xo độ cứng $k$ dao động điều hòa. Chu kỳ dao động $T$ của con lắc được tính bằng công thức:",
     "options": {
-      "A": "T = 2 * pi * sqrt(m / k)",
-      "B": "T = 2 * pi * sqrt(k / m)",
-      "C": "T = (1 / 2*pi) * sqrt(k / m)",
-      "D": "T = 2 * pi * sqrt(g / l)"
+      "A": "$T = 2\\pi\\sqrt{\\frac{m}{k}}$",
+      "B": "$T = 2\\pi\\sqrt{\\frac{k}{m}}$",
+      "C": "$T = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$",
+      "D": "$T = 2\\pi\\sqrt{\\frac{g}{l}}$"
     },
     "correct_answer": "A",
-    "explanation": "Chu kỳ con lắc lò xo: T = 2 * pi * sqrt(m / k)."
+    "explanation": "Chu kỳ dao động của con lắc lò xo: $T = 2\\pi\\sqrt{\\frac{m}{k}}$."
   },
   {
     "question_number": 87,
@@ -1366,22 +1366,22 @@ BENCHMARK_QUESTIONS = [
       "D": "Sóng vô tuyến cực ngắn"
     },
     "correct_answer": "B",
-    "explanation": "Tia X có bước sóng rất ngắn (10^-11 m đến 10^-8 m), năng lượng photon lớn nên có khả năng đâm xuyên mạnh qua mô mềm, ứng dụng chụp X-quang chẩn đoán hình ảnh."
+    "explanation": "Tia X có bước sóng rất ngắn ($10^{-11}\\text{ m}$ đến $10^{-8}\\text{ m}$), năng lượng photon lớn nên có khả năng đâm xuyên mạnh qua mô mềm, ứng dụng chụp X-quang chẩn đoán hình ảnh."
   },
   {
     "question_number": 88,
     "section_id": "section_3_problem_solving",
     "domain": "physics",
     "difficulty": "hard",
-    "prompt": "Một đoạn mạch xoay chiều RLC nối tiếp gồm điện trở R = 40 Ohm, cuộn cảm thuần có cảm kháng ZL = 70 Ohm và tụ điện có dung kháng ZC = 30 Ohm. Tổng trở Z của đoạn mạch là:",
+    "prompt": "Một đoạn mạch xoay chiều RLC nối tiếp gồm điện trở $R = 40\\ \\Omega$, cuộn cảm thuần có cảm kháng $Z_L = 70\\ \\Omega$ và tụ điện có dung kháng $Z_C = 30\\ \\Omega$. Tổng trở $Z$ của đoạn mạch là:",
     "options": {
-      "A": "40 * sqrt(2) Ohm (xấp xỉ 56.6 Ohm)",
-      "B": "80 Ohm",
-      "C": "40 Ohm",
-      "D": "140 Ohm"
+      "A": "$40\\sqrt{2}\\ \\Omega$ (xấp xỉ $56{,}6\\ \\Omega$)",
+      "B": "$80\\ \\Omega$",
+      "C": "$40\\ \\Omega$",
+      "D": "$140\\ \\Omega$"
     },
     "correct_answer": "A",
-    "explanation": "Z = sqrt(R^2 + (ZL - ZC)^2) = sqrt(40^2 + (70 - 30)^2) = sqrt(40^2 + 40^2) = 40 * sqrt(2) Ohm."
+    "explanation": "$Z = \\sqrt{R^2 + (Z_L - Z_C)^2} = \\sqrt{40^2 + (70 - 30)^2} = \\sqrt{40^2 + 40^2} = 40\\sqrt{2}\\ \\Omega$."
   },
   {
     "question_number": 89,
@@ -1403,11 +1403,11 @@ BENCHMARK_QUESTIONS = [
     "section_id": "section_3_problem_solving",
     "domain": "physics",
     "difficulty": "hard",
-    "prompt": "Hạt nhân 238_92 U phóng xạ alpha biến đổi thành hạt nhân chì 206_82 Pb qua một chuỗi phóng xạ. Số hạt alpha và beta trừ được phát ra trong chuỗi phân rã này lần lượt là:",
+    "prompt": "Hạt nhân $^{238}_{92}\\text{U}$ phóng xạ $\\alpha$ biến đổi thành hạt nhân chì $^{206}_{82}\\text{Pb}$ qua một chuỗi phóng xạ. Số hạt $\\alpha$ và $\\beta^-$ được phát ra trong chuỗi phân rã này lần lượt là:",
     "options": {
-      "A": "8 hạt alpha và 6 hạt beta trừ",
-      "B": "6 hạt alpha và 8 hạt beta trừ",
-      "C": "8 hạt alpha và 8 hạt beta trừ",
+      "A": "$8$ hạt $\\alpha$ và $6$ hạt $\\beta^-$",
+      "B": "$6$ hạt $\\alpha$ và $8$ hạt $\\beta^-$",
+      "C": "$8$ hạt $\\alpha$ và $8$ hạt $\\beta^-$",
       "D": "4 hạt alpha và 2 hạt beta trừ"
     },
     "correct_answer": "A",

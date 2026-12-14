@@ -1,3 +1,4 @@
+import os
 import json
 from datetime import datetime
 from sqlalchemy import create_engine, Column, Integer, String, Text, Float, DateTime
@@ -5,7 +6,18 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from backend.config import DB_PATH
 
 Base = declarative_base()
-engine = create_engine(f"sqlite:///{DB_PATH}", connect_args={"check_same_thread": False})
+
+# Hỗ trợ PostgreSQL (Render Postgres / Neon / Supabase) qua biến môi trường DATABASE_URL
+# để KHÔNG bị mất dữ liệu học sinh/bài thi khi redeploy trên Render.
+_env_db_url = os.getenv("DATABASE_URL", "").strip()
+if _env_db_url.startswith("postgres://"):
+    _env_db_url = _env_db_url.replace("postgres://", "postgresql://", 1)
+
+if _env_db_url:
+    engine = create_engine(_env_db_url, pool_pre_ping=True)
+else:
+    engine = create_engine(f"sqlite:///{DB_PATH}", connect_args={"check_same_thread": False})
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 class ExamModel(Base):
@@ -105,6 +117,8 @@ class SubmissionModel(Base):
 
 def init_db():
     Base.metadata.create_all(bind=engine)
+    if engine.dialect.name != "sqlite":
+        return
     try:
         with engine.connect() as conn:
             cursor = conn.connection.cursor()

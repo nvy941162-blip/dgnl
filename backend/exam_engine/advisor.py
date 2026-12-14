@@ -77,6 +77,13 @@ DOMAIN_ADVICE_CATALOG = {
             "Nắm vững các quy luật phân hóa tự nhiên theo Bắc - Nam, Đông - Tây và theo đai cao của Việt Nam.",
             "Phân tích xu hướng chuyển dịch cơ cấu ngành kinh tế và khai thác thế mạnh của từng vùng kinh tế trọng điểm."
         ]
+    },
+    "civics_law": {
+        "title": "Phần Giáo dục Kinh tế & Pháp luật (V-ACT 2026 mới)",
+        "tips": [
+            "Nắm chắc các bước lập kế hoạch kinh doanh, quản lý tài chính doanh nghiệp khởi nghiệp và điều kiện cấp tín dụng ngân hàng.",
+            "Phân biệt rõ 4 loại trách nhiệm xã hội của doanh nghiệp: Kinh tế, Pháp lý, Đạo đức và Nhân văn."
+        ]
     }
 }
 

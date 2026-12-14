@@ -259,10 +259,25 @@ const app = {
     const modeInput = document.getElementById('full-exam-mode-input');
     if (modeInput) modeInput.value = modeKey;
 
+    // Reset sạch sẽ trạng thái & Cache của Studio tạo đề
+    const readyBanner = document.getElementById('full-exam-ready-banner');
+    if (readyBanner) readyBanner.style.display = 'none';
+
+    const progressBox = document.getElementById('full-exam-progress-box');
+    if (progressBox) progressBox.style.display = 'none';
+
     if (typeof generatorStudio !== 'undefined') {
       generatorStudio.currentMode = modeKey;
+      generatorStudio.isGenerating120 = false;
+      if (generatorStudio.pollTimer) {
+        clearInterval(generatorStudio.pollTimer);
+        generatorStudio.pollTimer = null;
+      }
       if (typeof generatorStudio.updateRecentUI === 'function') {
         generatorStudio.updateRecentUI();
+      }
+      if (modeKey === 'vact_full' && typeof generatorStudio.loadNextExamTitle === 'function') {
+        generatorStudio.loadNextExamTitle();
       }
     }
 
@@ -278,11 +293,11 @@ const app = {
       vact_full: {
         badge: "120 Câu - 150 Phút - 1200đ",
         btnText: "⚡ Bắt Đầu Tạo Đề 120 Câu Bằng AI",
-        heroTitle: "🚀 TẠO ĐỀ THI ĐGNL HOÀN CHỈNH 120 CÂU (V-ACT)",
-        heroDesc: "Tự động sinh trọn vẹn 120 câu hỏi (Ngôn ngữ 40c, Logic/Số liệu 30c, Giải quyết vấn đề 50c), tính trọng số IRT 1200 điểm.",
-        title: "Đề Thi ĐGNL Số 02 - Luyện Thi Bứt Phá Điểm Số",
+        heroTitle: "🚀 TẠO ĐỀ THI ĐGNL HOÀN CHỈNH 120 CÂU (V-ACT 2026)",
+        heroDesc: "Tự động sinh trọn vẹn 120 câu chuẩn V-ACT 2026 (Sử dụng ngôn ngữ 60c, Toán học 30c, Tư duy khoa học 30c), tính trọng số IRT 1200 điểm (600 - 300 - 300).",
+        title: "Đề Thi ĐGNL V-ACT 2026 - Luyện Thi Bứt Phá Điểm Số",
         theme: "Khoa học, Xã hội, Biến đổi khí hậu & Đổi mới kinh tế",
-        desc: "🎯 Đã chọn: Tạo Đề ĐGNL Hoàn Chỉnh 120 Câu (Chuẩn ĐHQG-HCM 1200 điểm IRT)"
+        desc: "🎯 Đã chọn: Tạo Đề ĐGNL Hoàn Chỉnh 120 Câu (Chuẩn V-ACT 2026 ĐHQG-HCM 1200 điểm IRT)"
       },
       spt_math: {
         badge: "25 Câu - 90 Phút - Thang 10.0đ",
@@ -362,7 +377,10 @@ const app = {
     if (cfg.title && titleInput) titleInput.value = cfg.title;
     if (cfg.theme && themeInput) themeInput.value = cfg.theme;
     if (statusText) statusText.innerText = cfg.desc;
-    if (startBtn && cfg.btnText) startBtn.innerHTML = cfg.btnText;
+    if (startBtn) {
+      startBtn.disabled = false;
+      if (cfg.btnText) startBtn.innerHTML = cfg.btnText;
+    }
     if (badge && cfg.badge) badge.innerText = cfg.badge;
     if (heroTitle && cfg.heroTitle) heroTitle.innerText = cfg.heroTitle;
     if (heroDesc && cfg.heroDesc) heroDesc.innerText = cfg.heroDesc;
@@ -405,18 +423,21 @@ const app = {
 
   formatMathText(text) {
     if (!text) return '';
-    let str = String(text);
+    let str = String(text)
+      .replace(/\s*\((?:Mã đề|Đề số)\s*#?\d+\)/gi, '')
+      .replace(/\s*\[(?:Biến thể|Đề số|Mã đề)\s*#?\d+\]/gi, '');
 
-    // Tách chuỗi theo các khối đã có dấu $ (ví dụ ... hoặc $...$)
+    // Tách chuỗi theo các khối đã có dấu $ (ví dụ $$...$$ hoặc $...$)
     // để không can thiệp làm hỏng các công thức đã bọc chuẩn
     const tokens = str.split(/(\$\$[\s\S]*?\$\$|\$[^\$\n]+?\$)/g);
     
     // Pattern tìm các công thức LaTeX trần chưa được bọc dấu $
-    const nakedPattern = /(\b[a-zA-Z]\s*=\s*\\(?:frac|sqrt|int|log|vec|lim|sum)\b[^\$\n]+|\\(?:frac\{[^{}]+\}\{[^{}]+\}|sqrt\{[^{}]+\}|int_\{?[^{}\s]+\}?^\{?[^{}\s]+\}?|log_\{?[^{}\s]+\}?\([^{}]+\)))/g;
+    // Bao gồm: số + \text{...}, \frac, \sqrt, \int, \log, \vec, \lim, \sum, \text{...}, ký hiệu hy lạp, quan hệ toán học
+    const nakedPattern = /(\b\d+(?:[.,]\d+)?\s*\\text\{[^{}]+\}(?:\^[^{}\s]+)?|\b[a-zA-Z]\s*=\s*\\(?:frac|sqrt|int|log|vec|lim|sum)\b[^\$\n]+|\\(?:frac\{[^{}]+\}\{[^{}]+\}|sqrt\{[^{}]+\}|int_\{?[^{}\s]+\}?^\{?[^{}\s]+\}?|log_\{?[^{}\s]+\}?\([^{}]+\)|text\{[^{}]+\}(?:\^[^{}\s]+)?|(?:alpha|beta|gamma|delta|Delta|lambda|Lambda|mu|pi|rho|sigma|omega|Omega|infty|approx|ne|le|ge|pm|times|cdot|perp|parallel|angle)\b))/g;
 
     const parts = tokens.map(token => {
       if (!token) return '';
-      // Nếu đã nằm trong $...$ hoặc ..., giữ nguyên 100%
+      // Nếu đã nằm trong $...$ hoặc $$...$$, giữ nguyên 100%
       if (token.startsWith('$') && token.endsWith('$')) {
         return token;
       }
@@ -451,6 +472,10 @@ const app = {
     } else if (tabName === 'generator') {
       if (typeof generatorStudio !== 'undefined' && generatorStudio.loadNextExamTitle) {
         generatorStudio.loadNextExamTitle();
+      }
+    } else if (tabName === 'analytics') {
+      if (typeof analyticsView !== 'undefined' && analyticsView.loadLatest) {
+        analyticsView.loadLatest();
       }
     } else if (tabName === 'settings') {
       this.loadSettingsStatus();
@@ -565,6 +590,13 @@ const app = {
         badgeHtml = `<span class="badge badge-primary" style="font-size: 0.75rem;">🎯 V-ACT Chuẩn Hóa (${maxScore}đ)</span>`;
       }
 
+      const isAdmin = Boolean(window.authManager && window.authManager.isAdmin && window.authManager.isAdmin());
+      const editBtn = isAdmin ? `
+        <button class="btn btn-outline" style="color: #b45309; border-color: #fde68a; background: #fffbeb; padding: 0.55rem 0.85rem; font-size: 0.85rem; font-weight: 600;" title="Chỉnh sửa thông tin và câu hỏi đề thi này" onclick="examEditor.open('${e.id}')">
+          ✏️ Sửa Đề
+        </button>
+      ` : '';
+
       const deleteBtn = isGenerated ? `
         <button class="btn btn-outline" style="color: #dc2626; border-color: #fecaca; padding: 0.55rem 0.9rem;" title="Xóa đề này" onclick="app.deleteExam('${e.id}', '${e.title.replace(/'/g, "\\'")}')">
           🗑️ Xóa
@@ -590,6 +622,7 @@ const app = {
             <a href="/api/exams/${e.id}/print" target="_blank" class="btn btn-outline" style="text-decoration: none; padding: 0.55rem 0.85rem; font-size: 0.85rem; font-weight: 600;" title="Mở bản in A4 và đáp án chuẩn khảo thí">
               🖨️ In Đề
             </a>
+            ${editBtn}
             <button class="btn btn-primary" onclick="examRunner.loadAndStartExam('${e.id}')">
               Vào Thi Thử
             </button>
@@ -698,13 +731,21 @@ const mistakesNotebook = {
     }
 
     container.innerHTML = items.map((m, idx) => {
-      const qPayload = encodeURIComponent(JSON.stringify({
-        prompt: m.prompt,
-        user_answer: m.user_answer,
-        correct_answer: m.correct_answer,
-        explanation: m.explanation,
-        question_type: m.question_type || 'multiple_choice'
-      }));
+      const tutorId = (typeof analyticsView !== 'undefined' && analyticsView.registerTutorPayload)
+        ? analyticsView.registerTutorPayload({
+            question_number: m.question_number || (idx + 1),
+            prompt: m.prompt,
+            user_answer: m.user_answer,
+            correct_answer: m.correct_answer,
+            explanation: m.explanation,
+            question_type: m.question_type || 'multiple_choice'
+          })
+        : null;
+      const tutorBtn = tutorId !== null
+        ? `<button class="btn btn-primary btn-sm" onclick="analyticsView.openTutorModal(${tutorId})" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">
+                🤖 Hỏi Gia Sư AI
+              </button>`
+        : '';
 
       return `
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 0.6rem; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -714,16 +755,14 @@ const mistakesNotebook = {
               <strong style="margin-left: 0.5rem; color: #1e293b;">Câu ${idx + 1} (${m.exam_title || 'Đề thi'})</strong>
             </div>
             <div style="display: flex; gap: 0.4rem; align-items: center;">
-              <button class="btn btn-primary btn-sm" onclick="analyticsView.askAITutor('${qPayload}')" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">
-                🤖 Hỏi Gia Sư AI
-              </button>
+              ${tutorBtn}
               <button class="btn btn-outline btn-sm" onclick="mistakesNotebook.deleteItem('${m.id}')" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; color: #dc2626; border-color: #fecaca;">
                 🗑️ Xóa
               </button>
             </div>
           </div>
           <div style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.75rem; color: #334155;">
-            ${m.prompt}
+            ${app.formatMathText(m.prompt)}
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; background: #f8fafc; padding: 0.65rem 0.85rem; border-radius: 0.4rem; font-size: 0.85rem; margin-bottom: 0.5rem;">
             <div><span style="color: #dc2626; font-weight: 700;">❌ Bạn đã chọn:</span> ${typeof m.user_answer === 'object' ? JSON.stringify(m.user_answer) : m.user_answer}</div>
@@ -731,7 +770,7 @@ const mistakesNotebook = {
           </div>
           ${m.explanation ? `
             <div style="font-size: 0.85rem; color: #475569; background: #fffbeb; border-left: 3px solid #f59e0b; padding: 0.5rem 0.75rem; border-radius: 0.2rem;">
-              <strong>💡 Phân tích & Lời giải:</strong> ${m.explanation}
+              <strong>💡 Phân tích & Lời giải:</strong> ${app.formatMathText(m.explanation)}
             </div>
           ` : ''}
         </div>
@@ -878,6 +917,9 @@ const authManager = {
     }
     if (window.mistakesNotebook && typeof window.mistakesNotebook.updateBadge === 'function') {
       window.mistakesNotebook.updateBadge();
+    }
+    if (window.app && app.cachedExams && app.cachedExams.length) {
+      app.renderExamList();
     }
   },
 
@@ -1123,8 +1165,12 @@ const adminManager = {
       const tbody = document.getElementById('admin-users-table-body');
       if (!tbody) return;
 
+      const masterCheck = document.getElementById('check-all-users');
+      if (masterCheck) masterCheck.checked = false;
+      this.onUserCheckChange();
+
       if (users.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #94a3b8;">Chưa có tài khoản học sinh nào.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: #94a3b8;">Chưa có tài khoản học sinh nào.</td></tr>';
         return;
       }
 
@@ -1143,8 +1189,11 @@ const adminManager = {
           </div>
         `;
 
+        const checkCol = isAdmin ? '' : `<input type="checkbox" class="user-select-check" value="${u.id}" onchange="adminManager.onUserCheckChange()">`;
+
         return `
           <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 0.75rem 0.5rem; text-align: center;">${checkCol}</td>
             <td style="padding: 0.75rem 0.5rem;">
               <strong>${u.username}</strong>
               <div style="margin-top: 2px;">${roleTag}</div>
@@ -1164,6 +1213,54 @@ const adminManager = {
     }
   },
 
+  toggleAllUsers(checked) {
+    const checks = document.querySelectorAll('.user-select-check');
+    checks.forEach(c => c.checked = checked);
+    this.onUserCheckChange();
+  },
+
+  onUserCheckChange() {
+    const checks = document.querySelectorAll('.user-select-check:checked');
+    const count = checks.length;
+    const btn = document.getElementById('btn-batch-delete-users');
+    const cntEl = document.getElementById('selected-users-count');
+    if (cntEl) cntEl.innerText = count;
+    if (btn) {
+      btn.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+  },
+
+  async deleteSelectedUsers() {
+    const checks = document.querySelectorAll('.user-select-check:checked');
+    const userIds = Array.from(checks).map(c => c.value);
+    if (userIds.length === 0) {
+      alert("Vui lòng chọn ít nhất một tài khoản để xóa.");
+      return;
+    }
+
+    if (!confirm(`Bạn có chắc chắn muốn XÓA ${userIds.length} tài khoản đã chọn cùng toàn bộ dữ liệu làm bài của họ không?\nThao tác này không thể hoàn tác!`)) {
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/admin/users/batch-delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_ids: userIds })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Lỗi xóa danh sách tài khoản.");
+      alert(data.message || `Đã xóa ${data.deleted_count} tài khoản thành công!`);
+      this.loadUsers();
+      this.loadLeaderboard();
+      if (typeof authManager !== 'undefined' && authManager.fetchDemoStudents) {
+        authManager.fetchDemoStudents();
+      }
+    } catch (err) {
+      alert("Lỗi xóa tài khoản hàng loạt: " + err.message);
+    }
+  },
+
   async deleteUser(userId, fullName) {
     if (!confirm(`Bạn có chắc chắn muốn XÓA học sinh '${fullName}' và toàn bộ lịch sử thi cử liên quan không?`)) return;
     try {
@@ -1172,6 +1269,7 @@ const adminManager = {
       if (!res.ok) throw new Error(data.detail || "Không thể xóa học sinh.");
       alert(data.message);
       this.loadUsers();
+      this.loadLeaderboard();
       authManager.fetchDemoStudents();
     } catch (err) {
       alert("Lỗi xóa học sinh: " + err.message);
@@ -1205,8 +1303,12 @@ const adminManager = {
       const tbody = document.getElementById('admin-leaderboard-table-body');
       if (!tbody) return;
 
+      const masterCheck = document.getElementById('check-all-submissions');
+      if (masterCheck) masterCheck.checked = false;
+      this.onSubCheckChange();
+
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: #94a3b8;">Chưa có bài thi nào được nộp trong hệ thống.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem; color: #94a3b8;">Chưa có bài thi nào được nộp trong hệ thống.</td></tr>';
         return;
       }
 
@@ -1220,6 +1322,9 @@ const adminManager = {
 
         return `
           <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 0.75rem 0.5rem; text-align: center;">
+              <input type="checkbox" class="sub-select-check" value="${r.id}" onchange="adminManager.onSubCheckChange()">
+            </td>
             <td style="padding: 0.75rem 0.5rem; text-align: center;">${rankBadge}</td>
             <td style="padding: 0.75rem 0.5rem;">
               <strong style="color: #1e293b;">${r.candidate_name}</strong>
@@ -1248,6 +1353,51 @@ const adminManager = {
 
     } catch (err) {
       console.warn("Lỗi tải Leaderboard: " + err.message);
+    }
+  },
+
+  toggleAllSubmissions(checked) {
+    const checks = document.querySelectorAll('.sub-select-check');
+    checks.forEach(c => c.checked = checked);
+    this.onSubCheckChange();
+  },
+
+  onSubCheckChange() {
+    const checks = document.querySelectorAll('.sub-select-check:checked');
+    const count = checks.length;
+    const btn = document.getElementById('btn-batch-delete-submissions');
+    const cntEl = document.getElementById('selected-subs-count');
+    if (cntEl) cntEl.innerText = count;
+    if (btn) {
+      btn.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+  },
+
+  async deleteSelectedSubmissions() {
+    const checks = document.querySelectorAll('.sub-select-check:checked');
+    const subIds = Array.from(checks).map(c => c.value);
+    if (subIds.length === 0) {
+      alert("Vui lòng chọn ít nhất một bài thi để xóa.");
+      return;
+    }
+
+    if (!confirm(`Bạn có chắc chắn muốn XÓA ${subIds.length} bài thi đã chọn không?\nThao tác này không thể hoàn tác!`)) {
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/admin/submissions/batch-delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ submission_ids: subIds })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Lỗi xóa danh sách bài thi.");
+      alert(data.message || `Đã xóa ${data.deleted_count} bài thi thành công!`);
+      this.loadLeaderboard();
+      this.loadUsers();
+    } catch (err) {
+      alert("Lỗi xóa bài thi hàng loạt: " + err.message);
     }
   },
 
@@ -1333,8 +1483,325 @@ const adminManager = {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  },
+
+  async exportBackup() {
+    try {
+      const res = await fetch('/api/admin/backup');
+      if (!res.ok) throw new Error('Không thể tải bản sao lưu.');
+      const data = await res.json();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `Backup_DGNL_${stamp}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      alert('Lỗi sao lưu dữ liệu: ' + err.message);
+    }
+  },
+
+  async handleRestoreFile(event) {
+    const file = event.target && event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const user = (window.authManager && window.authManager.currentUser) || {};
+      const res = await fetch('/api/admin/restore', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          users: parsed.users || [],
+          submissions: parsed.submissions || [],
+          exams: parsed.exams || [],
+          user_id: user.id || null,
+          role: user.role || null
+        })
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.detail || 'Khôi phục thất bại.');
+      alert('✅ ' + (out.message || 'Đã khôi phục dữ liệu thành công!'));
+      this.loadUsers();
+      this.loadLeaderboard();
+      if (window.app && app.loadExams) app.loadExams();
+    } catch (err) {
+      alert('❌ Lỗi khôi phục dữ liệu: ' + err.message);
+    } finally {
+      event.target.value = '';
+    }
   }
 };
+
+// Exam Editor Controller (Chỉnh sửa đề thi cho Admin)
+const examEditor = {
+  exam: null,
+  questions: [],
+  currentIndex: 0,
+
+  async open(examId) {
+    if (!window.authManager || !window.authManager.isAdmin || !window.authManager.isAdmin()) {
+      alert('Chỉ Quản trị viên (Admin) mới có quyền chỉnh sửa đề thi.');
+      return;
+    }
+    try {
+      const res = await fetch(`/api/exams/${encodeURIComponent(examId)}?mode=review`);
+      if (!res.ok) throw new Error('Không tải được chi tiết đề thi.');
+      const data = await res.json();
+      this.exam = data;
+      this.questions = Array.isArray(data.questions) ? JSON.parse(JSON.stringify(data.questions)) : [];
+      this.currentIndex = -1;
+
+      document.getElementById('editor-exam-title').value = data.title || '';
+      document.getElementById('editor-exam-duration').value = data.duration_minutes || 150;
+      document.getElementById('editor-exam-desc').value = data.description || '';
+      document.getElementById('editor-exam-subtitle').innerText = `Mã đề: ${data.id} • ${this.questions.length} câu hỏi`;
+
+      const modal = document.getElementById('exam-editor-modal');
+      if (modal) modal.style.display = 'flex';
+      this.selectQuestion(0, true);
+    } catch (e) {
+      alert('Lỗi mở trình chỉnh sửa đề thi: ' + e.message);
+    }
+  },
+
+  close() {
+    const modal = document.getElementById('exam-editor-modal');
+    if (modal) modal.style.display = 'none';
+  },
+
+  renderPalette() {
+    const listEl = document.getElementById('editor-question-list');
+    const totalEl = document.getElementById('editor-q-total');
+    if (totalEl) totalEl.innerText = this.questions.length;
+    if (!listEl) return;
+
+    listEl.innerHTML = this.questions.map((q, idx) => {
+      const active = idx === this.currentIndex;
+      return `<button type="button" onclick="examEditor.selectQuestion(${idx})" style="padding: 0.35rem 0.2rem; border-radius: 6px; border: 1px solid ${active ? '#d97706' : '#cbd5e1'}; background: ${active ? '#f59e0b' : '#ffffff'}; color: ${active ? '#ffffff' : '#334155'}; font-weight: 700; font-size: 0.78rem; cursor: pointer;">${idx + 1}</button>`;
+    }).join('');
+  },
+
+  selectQuestion(idx, skipSync = false) {
+    if (idx < 0 || idx >= this.questions.length) return;
+    if (!skipSync && this.currentIndex >= 0) {
+      this.syncCurrentFromInputs();
+    }
+    this.currentIndex = idx;
+    const q = this.questions[idx];
+
+    document.getElementById('editor-q-heading').innerText = `Câu hỏi số ${idx + 1} (Trọng số hiện tại: ${q.points || 10}đ)`;
+    const domSelect = document.getElementById('editor-q-domain');
+    if (domSelect) {
+      const targetDom = q.domain || 'math';
+      if (!Array.from(domSelect.options).some(opt => opt.value === targetDom)) {
+        const extraOpt = document.createElement('option');
+        extraOpt.value = targetDom;
+        extraOpt.textContent = targetDom;
+        domSelect.appendChild(extraOpt);
+      }
+      domSelect.value = targetDom;
+    }
+    document.getElementById('editor-q-difficulty').value = q.difficulty || 'medium';
+    document.getElementById('editor-q-passage').value = q.passage || '';
+    document.getElementById('editor-q-prompt').value = q.prompt || '';
+    document.getElementById('editor-q-explanation').value = q.explanation || '';
+
+    this.renderOptionsInputs(q);
+    this.renderPromptPreview();
+    this.renderPalette();
+  },
+
+  renderOptionsInputs(q) {
+    const container = document.getElementById('editor-options-container');
+    if (!container) return;
+    const qType = q.question_type || (typeof q.correct_answer === 'object' ? 'true_false' : 'multiple_choice');
+
+    if (qType === 'true_false' && q.tf_statements) {
+      const ansObj = typeof q.correct_answer === 'object' && q.correct_answer ? q.correct_answer : {};
+      container.innerHTML = `
+        <div style="font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.35rem;">Các mệnh đề Đúng / Sai:</div>
+        ${['a', 'b', 'c', 'd'].map(k => {
+          const val = (q.tf_statements[k] || '').replace(/"/g, '&quot;');
+          const cur = (ansObj[k] || 'Đ').toUpperCase();
+          return `
+            <div style="display: grid; grid-template-columns: 1fr 90px; gap: 0.5rem; margin-bottom: 0.4rem;">
+              <input type="text" data-tf-stmt="${k}" value="${val}" oninput="examEditor.syncCurrentFromInputs()" style="padding: 0.4rem 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.86rem;">
+              <select data-tf-ans="${k}" onchange="examEditor.syncCurrentFromInputs()" style="padding: 0.4rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                <option value="Đ" ${cur === 'Đ' || cur === 'D' ? 'selected' : ''}>Đúng</option>
+                <option value="S" ${cur === 'S' ? 'selected' : ''}>Sai</option>
+              </select>
+            </div>
+          `;
+        }).join('')}
+      `;
+    } else if (qType === 'short_answer' || qType === 'fill_blank' || qType === 'fill_in_the_blank' || qType === 'essay') {
+      const ansVal = String(q.correct_answer || '').replace(/"/g, '&quot;');
+      container.innerHTML = `
+        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.25rem;">Đáp án chuẩn (${qType}):</label>
+        <input type="text" id="editor-short-ans" value="${ansVal}" oninput="examEditor.syncCurrentFromInputs()" style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+      `;
+    } else {
+      const opts = q.options || { A: '', B: '', C: '', D: '' };
+      const curAns = String(q.correct_answer || 'A').trim().toUpperCase();
+      container.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+          <span style="font-size: 0.8rem; font-weight: 700; color: #475569;">Các phương án lựa chọn & Đáp án đúng:</span>
+          <select id="editor-mcq-correct" onchange="examEditor.syncCurrentFromInputs()" style="padding: 0.3rem 0.6rem; border: 1.5px solid #10b981; border-radius: 6px; font-weight: 700; color: #065f46; background: #ecfdf5;">
+            ${['A', 'B', 'C', 'D'].map(k => `<option value="${k}" ${curAns === k ? 'selected' : ''}>Đáp án đúng: ${k}</option>`).join('')}
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          ${['A', 'B', 'C', 'D'].map(k => {
+            const val = String(opts[k] || '').replace(/"/g, '&quot;');
+            return `
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <strong style="width: 22px; color: var(--primary);">${k}.</strong>
+                <input type="text" data-mcq-opt="${k}" value="${val}" oninput="examEditor.syncCurrentFromInputs()" style="flex: 1; padding: 0.42rem 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.86rem;">
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+  },
+
+  syncCurrentFromInputs() {
+    const q = this.questions[this.currentIndex];
+    if (!q) return;
+    const domEl = document.getElementById('editor-q-domain');
+    const diffEl = document.getElementById('editor-q-difficulty');
+    const passEl = document.getElementById('editor-q-passage');
+    const promptEl = document.getElementById('editor-q-prompt');
+    const expEl = document.getElementById('editor-q-explanation');
+    if (!promptEl) return;
+
+    q.domain = domEl ? domEl.value : q.domain;
+    q.difficulty = diffEl ? diffEl.value : q.difficulty;
+    const passVal = passEl ? passEl.value.trim() : '';
+    q.passage = passVal || null;
+    q.prompt = promptEl.value;
+    q.explanation = expEl ? expEl.value : '';
+
+    const mcqAnsEl = document.getElementById('editor-mcq-correct');
+    const shortAnsEl = document.getElementById('editor-short-ans');
+    if (mcqAnsEl) {
+      q.correct_answer = mcqAnsEl.value;
+      q.options = q.options || {};
+      document.querySelectorAll('[data-mcq-opt]').forEach(inp => {
+        q.options[inp.getAttribute('data-mcq-opt')] = inp.value;
+      });
+    } else if (shortAnsEl) {
+      q.correct_answer = shortAnsEl.value;
+    } else if (q.tf_statements) {
+      q.correct_answer = typeof q.correct_answer === 'object' && q.correct_answer ? q.correct_answer : {};
+      document.querySelectorAll('[data-tf-stmt]').forEach(inp => {
+        q.tf_statements[inp.getAttribute('data-tf-stmt')] = inp.value;
+      });
+      document.querySelectorAll('[data-tf-ans]').forEach(sel => {
+        q.correct_answer[sel.getAttribute('data-tf-ans')] = sel.value;
+      });
+    }
+  },
+
+  renderPromptPreview() {
+    const preview = document.getElementById('editor-prompt-preview');
+    const promptEl = document.getElementById('editor-q-prompt');
+    if (!preview || !promptEl) return;
+    preview.innerHTML = app.formatMathText(promptEl.value || '');
+    app.renderMath(preview);
+  },
+
+  addQuestion() {
+    this.syncCurrentFromInputs();
+    const newNum = this.questions.length + 1;
+    const last = this.questions[this.questions.length - 1] || {};
+    this.questions.push({
+      question_number: newNum,
+      section_id: last.section_id || 'part_3_scientific_reasoning',
+      domain: last.domain || 'math',
+      difficulty: 'medium',
+      question_type: 'multiple_choice',
+      passage: null,
+      prompt: 'Nội dung câu hỏi mới...',
+      options: { A: 'Phương án A', B: 'Phương án B', C: 'Phương án C', D: 'Phương án D' },
+      correct_answer: 'A',
+      explanation: 'Giải thích đáp án...'
+    });
+    this.selectQuestion(this.questions.length - 1);
+  },
+
+  deleteCurrentQuestion() {
+    if (this.questions.length <= 1) {
+      alert('Đề thi phải có ít nhất 1 câu hỏi!');
+      return;
+    }
+    if (!confirm(`Xóa câu hỏi số ${this.currentIndex + 1} khỏi đề thi này?`)) return;
+    this.questions.splice(this.currentIndex, 1);
+    const nextIdx = Math.min(this.currentIndex, this.questions.length - 1);
+    this.selectQuestion(nextIdx, true);
+  },
+
+  async save() {
+    if (!this.exam) return;
+    this.syncCurrentFromInputs();
+    const title = (document.getElementById('editor-exam-title').value || '').trim();
+    const duration = parseInt(document.getElementById('editor-exam-duration').value || '150', 10);
+    const description = (document.getElementById('editor-exam-desc').value || '').trim();
+    if (!title) {
+      alert('Vui lòng nhập tên đề thi.');
+      return;
+    }
+
+    const saveBtn = document.getElementById('editor-save-btn');
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.innerText = '⏳ Đang lưu...';
+    }
+    try {
+      const user = (window.authManager && window.authManager.currentUser) || {};
+      const res = await fetch(`/api/exams/${encodeURIComponent(this.exam.id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          description,
+          duration_minutes: duration,
+          questions: this.questions,
+          user_id: user.id || null,
+          role: user.role || null
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Lưu đề thi thất bại.');
+      alert('✅ ' + (data.message || 'Đã lưu thay đổi đề thi thành công!'));
+      this.close();
+      if (window.app && app.loadExams) app.loadExams();
+    } catch (e) {
+      alert('❌ Lỗi lưu đề thi: ' + e.message);
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.innerText = '💾 Lưu Đề Thi';
+      }
+    }
+  }
+};
+window.examEditor = examEditor;
+
+// Cảnh báo ngăn học sinh vô tình tải lại hoặc thoát trình duyệt khi đang làm bài thi
+window.addEventListener('beforeunload', (e) => {
+  if (window.examRunner && typeof examRunner.isExamInProgress === 'function' && examRunner.isExamInProgress()) {
+    const warningMsg = 'Bạn đang trong phòng thi! Toàn bộ tiến trình làm bài có thể bị gián đoạn nếu bạn rời đi!';
+    e.preventDefault();
+    e.returnValue = warningMsg;
+    return warningMsg;
+  }
+});
 
 window.authManager = authManager;
 

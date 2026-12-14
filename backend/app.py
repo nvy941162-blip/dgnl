@@ -60,8 +60,10 @@ def seed_benchmark_exam():
             )
             db.add(exam)
             print("Successfully seeded benchmark exam into database!")
+        else:
+            existing.data_json = json.dumps(propagate_passages(BENCHMARK_QUESTIONS), ensure_ascii=False)
 
-        # 2. Đề Tham Khảo V-ACT 2026 chính thức (120 câu)
+        # 2. Đề Tham Khảo V-ACT 2026 chính thức (120 câu - Cấu trúc 60-30-30)
         existing_vact = db.query(ExamModel).filter(ExamModel.id == VACT_2026_SAMPLE_EXAM["id"]).first()
         if not existing_vact:
             vact_exam = ExamModel(
@@ -77,6 +79,12 @@ def seed_benchmark_exam():
             )
             db.add(vact_exam)
             print("Successfully seeded V-ACT 2026 official sample exam into database!")
+        else:
+            existing_vact.title = VACT_2026_SAMPLE_EXAM["title"]
+            existing_vact.description = VACT_2026_SAMPLE_EXAM["description"]
+            existing_vact.total_questions = VACT_2026_SAMPLE_EXAM["total_questions"]
+            existing_vact.duration_minutes = VACT_2026_SAMPLE_EXAM["duration_minutes"]
+            existing_vact.data_json = json.dumps(propagate_passages(VACT_2026_SAMPLE_EXAM["questions"]), ensure_ascii=False)
 
         # 3. Nạp 8 Đề Tham Khảo SPT (ĐH Sư phạm Hà Nội)
         for spt in ALL_SPT_SAMPLE_EXAMS:
@@ -96,8 +104,14 @@ def seed_benchmark_exam():
                 )
                 db.add(spt_db)
                 print(f"Successfully seeded SPT exam: {spt['title']}")
+            else:
+                existing_spt.data_json = json.dumps(propagate_passages(spt["questions"]), ensure_ascii=False)
 
         db.commit()
+
+        # Tự động đồng bộ các hình vẽ và biểu đồ khoa học kỹ thuật
+        from backend.exam_engine.update_db_diagrams import apply_diagrams_to_db
+        apply_diagrams_to_db()
     except Exception as e:
         print(f"Error seeding exams: {e}")
         db.rollback()
@@ -122,7 +136,7 @@ class SubmitExamRequest(BaseModel):
     candidate_name: Optional[str] = "Thí sinh ĐGNL"
     user_id: Optional[str] = None
     answers: Dict[str, Any] # { "1": "A", "17": {"a": "Đ", ...}, ... }
-    time_spent_seconds: int
+    time_spent_seconds: Optional[int] = 0
 
 class GenerateAgentRequest(BaseModel):
     topic: str
@@ -143,6 +157,36 @@ class SaveSettingsRequest(BaseModel):
     gemini_api_keys: Optional[str] = None
     gemini_model: Optional[str] = None
     openai_model: Optional[str] = None
+
+class BatchDeleteUsersRequest(BaseModel):
+    user_ids: List[str]
+
+class BatchDeleteSubmissionsRequest(BaseModel):
+    submission_ids: List[str]
+
+class UpdateExamRequest(BaseModel):
+    title: str
+    description: Optional[str] = ""
+    duration_minutes: int = 150
+    questions: List[Dict[str, Any]]
+    user_id: Optional[str] = None
+    role: Optional[str] = None
+
+class RestoreBackupRequest(BaseModel):
+    users: Optional[List[Dict[str, Any]]] = None
+    submissions: Optional[List[Dict[str, Any]]] = None
+    exams: Optional[List[Dict[str, Any]]] = None
+    user_id: Optional[str] = None
+    role: Optional[str] = None
+
+def _is_admin_requester(role: Optional[str], user_id: Optional[str], db: Session) -> bool:
+    if role == "admin":
+        return True
+    if user_id:
+        u = db.query(UserModel).filter(UserModel.id == user_id).first()
+        if u and (u.role == "admin" or u.username == "admin"):
+            return True
+    return False
 
 # --- API Endpoints ---
 
@@ -282,6 +326,22 @@ def admin_delete_user(user_id: str, db: Session = Depends(get_db)):
     db.commit()
     return {"status": "success", "message": f"Đã xóa học sinh '{u.full_name}' và dữ liệu bài thi liên quan!"}
 
+@app.post("/api/admin/users/batch-delete")
+def admin_batch_delete_users(req: BatchDeleteUsersRequest, db: Session = Depends(get_db)):
+    """Admin xóa nhiều tài khoản học sinh đã chọn cùng lúc"""
+    if not req.user_ids:
+        return {"status": "success", "message": "Không có tài khoản nào được chọn.", "deleted_count": 0}
+
+    users = db.query(UserModel).filter(UserModel.id.in_(req.user_ids)).all()
+    deleted_count = 0
+    for u in users:
+        if u.role != "admin" and u.username != "admin":
+            db.query(SubmissionModel).filter(SubmissionModel.user_id == u.id).delete()
+            db.delete(u)
+            deleted_count += 1
+    db.commit()
+    return {"status": "success", "message": f"Đã xóa thành công {deleted_count} tài khoản học sinh đã chọn!", "deleted_count": deleted_count}
+
 @app.post("/api/admin/users/{user_id}/reset-password")
 def admin_reset_password(user_id: str, new_pass: str = Body(..., embed=True), db: Session = Depends(get_db)):
     """Admin đặt lại mật khẩu cho học sinh"""
@@ -351,6 +411,16 @@ def admin_delete_single_submission(submission_id: str, db: Session = Depends(get
     db.commit()
     return {"status": "success", "message": f"Đã xóa bài làm của thí sinh '{candidate}' thành công!"}
 
+@app.post("/api/admin/submissions/batch-delete")
+def admin_batch_delete_submissions(req: BatchDeleteSubmissionsRequest, db: Session = Depends(get_db)):
+    """Admin xóa nhiều bài làm đã chọn cùng lúc"""
+    if not req.submission_ids:
+        return {"status": "success", "message": "Không có bài làm nào được chọn.", "deleted_count": 0}
+
+    deleted_count = db.query(SubmissionModel).filter(SubmissionModel.id.in_(req.submission_ids)).delete(synchronize_session=False)
+    db.commit()
+    return {"status": "success", "message": f"Đã xóa thành công {deleted_count} bài làm đã chọn!", "deleted_count": deleted_count}
+
 @app.delete("/api/admin/submissions")
 def admin_delete_all_submissions(db: Session = Depends(get_db)):
     """Admin xóa toàn bộ bài làm của tất cả thí sinh để làm mới kỳ thi"""
@@ -359,12 +429,165 @@ def admin_delete_all_submissions(db: Session = Depends(get_db)):
     db.commit()
     return {"status": "success", "message": f"Đã xóa toàn bộ {count} bài làm của thí sinh thành công!"}
 
+@app.get("/api/admin/backup")
+def admin_export_backup(db: Session = Depends(get_db)):
+    """Xuất toàn bộ dữ liệu tài khoản học sinh, kết quả bài thi và đề AI tạo để sao lưu trước khi nâng cấp server."""
+    users = db.query(UserModel).all()
+    subs = db.query(SubmissionModel).all()
+    gen_exams = db.query(ExamModel).filter(ExamModel.source != "benchmark").all()
+
+    return {
+        "exported_at": datetime.utcnow().isoformat(),
+        "users": [
+            {
+                "id": u.id,
+                "username": u.username,
+                "password_hash": u.password_hash,
+                "full_name": u.full_name,
+                "role": u.role,
+                "student_class": u.student_class,
+                "school": u.school,
+                "created_at": u.created_at.isoformat() if u.created_at else None,
+            }
+            for u in users
+        ],
+        "submissions": [
+            {
+                "id": s.id,
+                "user_id": s.user_id,
+                "exam_id": s.exam_id,
+                "candidate_name": s.candidate_name,
+                "started_at": s.started_at.isoformat() if s.started_at else None,
+                "submitted_at": s.submitted_at.isoformat() if s.submitted_at else None,
+                "time_spent_seconds": s.time_spent_seconds,
+                "total_score": s.total_score,
+                "sec1_score": s.sec1_score,
+                "sec2_score": s.sec2_score,
+                "sec3_score": s.sec3_score,
+                "answers_json": s.answers_json,
+                "results_json": s.results_json,
+                "radar_data_json": s.radar_data_json,
+                "ai_advice": s.ai_advice,
+            }
+            for s in subs
+        ],
+        "exams": [
+            {
+                "id": e.id,
+                "title": e.title,
+                "description": e.description,
+                "total_questions": e.total_questions,
+                "duration_minutes": e.duration_minutes,
+                "source": e.source,
+                "exam_type": e.exam_type,
+                "subject": e.subject,
+                "max_score": e.max_score,
+                "created_at": e.created_at.isoformat() if e.created_at else None,
+                "data_json": e.data_json,
+            }
+            for e in gen_exams
+        ],
+    }
+
+@app.post("/api/admin/restore")
+def admin_restore_backup(req: RestoreBackupRequest, db: Session = Depends(get_db)):
+    """Khôi phục tài khoản học sinh, bài thi đã nộp và đề AI tạo từ file sao lưu JSON."""
+    if not _is_admin_requester(req.role, req.user_id, db):
+        raise HTTPException(status_code=403, detail="Chỉ Quản trị viên mới được phép khôi phục dữ liệu.")
+
+    def parse_dt(val):
+        if not val:
+            return datetime.utcnow()
+        try:
+            return datetime.fromisoformat(str(val).replace("Z", ""))
+        except Exception:
+            return datetime.utcnow()
+
+    restored_users = 0
+    for u in (req.users or []):
+        uid = u.get("id")
+        uname = (u.get("username") or "").strip().lower()
+        if not uid or not uname:
+            continue
+        exists = db.query(UserModel).filter((UserModel.id == uid) | (UserModel.username == uname)).first()
+        if not exists:
+            db.add(UserModel(
+                id=uid,
+                username=uname,
+                password_hash=u.get("password_hash") or hash_password("123"),
+                full_name=u.get("full_name") or uname,
+                role=u.get("role") or "student",
+                student_class=u.get("student_class") or "12A1",
+                school=u.get("school") or "THPT",
+                created_at=parse_dt(u.get("created_at")),
+            ))
+            restored_users += 1
+
+    restored_exams = 0
+    for e in (req.exams or []):
+        eid = e.get("id")
+        if not eid:
+            continue
+        exists = db.query(ExamModel).filter(ExamModel.id == eid).first()
+        if not exists:
+            db.add(ExamModel(
+                id=eid,
+                title=e.get("title") or "Đề thi khôi phục",
+                description=e.get("description"),
+                total_questions=int(e.get("total_questions") or 120),
+                duration_minutes=int(e.get("duration_minutes") or 150),
+                source=e.get("source") or "langgraph_generated",
+                exam_type=e.get("exam_type") or "vact",
+                subject=e.get("subject"),
+                max_score=float(e.get("max_score") or 1200.0),
+                created_at=parse_dt(e.get("created_at")),
+                data_json=e.get("data_json") or "[]",
+            ))
+            restored_exams += 1
+
+    restored_subs = 0
+    for s in (req.submissions or []):
+        sid = s.get("id")
+        if not sid:
+            continue
+        exists = db.query(SubmissionModel).filter(SubmissionModel.id == sid).first()
+        if not exists:
+            db.add(SubmissionModel(
+                id=sid,
+                user_id=s.get("user_id"),
+                exam_id=s.get("exam_id") or "vact_sample_2026",
+                candidate_name=s.get("candidate_name") or "Thí sinh ĐGNL",
+                started_at=parse_dt(s.get("started_at")),
+                submitted_at=parse_dt(s.get("submitted_at")),
+                time_spent_seconds=int(s.get("time_spent_seconds") or 0),
+                total_score=float(s.get("total_score") or 0.0),
+                sec1_score=float(s.get("sec1_score") or 0.0),
+                sec2_score=float(s.get("sec2_score") or 0.0),
+                sec3_score=float(s.get("sec3_score") or 0.0),
+                answers_json=s.get("answers_json") or "{}",
+                results_json=s.get("results_json") or "{}",
+                radar_data_json=s.get("radar_data_json") or "{}",
+                ai_advice=s.get("ai_advice"),
+            ))
+            restored_subs += 1
+
+    db.commit()
+    return {
+        "status": "success",
+        "message": f"Đã khôi phục {restored_users} tài khoản, {restored_subs} bài nộp và {restored_exams} đề thi!",
+        "restored_users": restored_users,
+        "restored_submissions": restored_subs,
+        "restored_exams": restored_exams,
+    }
+
 @app.get("/api/health")
 def health_check():
+    from backend.database import engine
     return {
         "status": "online",
         "app": APP_TITLE,
         "version": APP_VERSION,
+        "database_backend": engine.dialect.name,
         "llm_configured": bool(os.getenv("OPENAI_API_KEY") or os.getenv("GEMINI_API_KEY"))
     }
 
@@ -450,11 +673,13 @@ def get_exam(exam_id: str, mode: str = "test", db: Session = Depends(get_db)):
     if not exam:
         raise HTTPException(status_code=404, detail="Không tìm thấy đề thi.")
 
+    from backend.exam_engine.grader import compute_empirical_item_stats
     questions = json.loads(exam.data_json)
     
     exam_max_score = exam.max_score or (10.0 if exam.exam_type == "spt" else 1200.0)
-    # Tính trọng số điểm từng câu để hiển thị cho thí sinh biết
-    weights = calculate_question_weights(questions, max_total_score=exam_max_score)
+    empirical_stats = compute_empirical_item_stats(exam_id, db) if exam_max_score > 20.0 else None
+    # Tính trọng số điểm IRT từng câu để hiển thị cho thí sinh biết
+    weights = calculate_question_weights(questions, max_total_score=exam_max_score, empirical_stats=empirical_stats)
 
     sanitized_questions = []
     for q in questions:
@@ -488,6 +713,57 @@ def delete_all_generated_exams(db: Session = Depends(get_db)):
     db.commit()
     return {"status": "success", "message": f"Đã xóa {deleted_count} đề thi do AI tạo thành công!"}
 
+@app.put("/api/exams/{exam_id}")
+def update_exam(exam_id: str, req: UpdateExamRequest, db: Session = Depends(get_db)):
+    """Chỉnh sửa thông tin đề thi và danh sách câu hỏi (chỉ dành cho Quản trị viên)"""
+    if not _is_admin_requester(req.role, req.user_id, db):
+        raise HTTPException(status_code=403, detail="Chỉ Quản trị viên (Admin) mới có quyền chỉnh sửa đề thi.")
+
+    exam = db.query(ExamModel).filter(ExamModel.id == exam_id).first()
+    if not exam:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đề thi cần chỉnh sửa.")
+
+    clean_title = (req.title or "").strip()
+    if not clean_title:
+        raise HTTPException(status_code=400, detail="Tên đề thi không được để trống.")
+    if not req.questions or len(req.questions) == 0:
+        raise HTTPException(status_code=400, detail="Đề thi phải có ít nhất 1 câu hỏi.")
+
+    from backend.exam_engine.grader import compute_empirical_item_stats
+
+    normalized_questions = []
+    for idx, q in enumerate(req.questions, 1):
+        q_item = dict(q)
+        q_item["question_number"] = idx
+        q_item["prompt"] = str(q_item.get("prompt") or "").strip()
+        if "passage" in q_item and q_item["passage"] is not None:
+            p_str = str(q_item["passage"]).strip()
+            q_item["passage"] = p_str if p_str else None
+        q_item["explanation"] = str(q_item.get("explanation") or "").strip()
+        q_item["difficulty"] = (q_item.get("difficulty") or "medium").strip()
+        normalized_questions.append(q_item)
+
+    exam_max_score = exam.max_score or (10.0 if exam.exam_type == "spt" else 1200.0)
+    if exam_max_score > 20.0:
+        empirical_stats = compute_empirical_item_stats(exam_id, db)
+        weights = calculate_question_weights(normalized_questions, max_total_score=exam_max_score, empirical_stats=empirical_stats)
+        for q_item in normalized_questions:
+            q_item["points"] = weights.get(q_item["question_number"], 10.0)
+
+    exam.title = clean_title
+    exam.description = (req.description or "").strip()
+    exam.duration_minutes = max(5, int(req.duration_minutes or 150))
+    exam.total_questions = len(normalized_questions)
+    exam.data_json = json.dumps(normalized_questions, ensure_ascii=False)
+    db.commit()
+
+    return {
+        "status": "success",
+        "message": f"Đã lưu chỉnh sửa đề thi '{exam.title}' ({exam.total_questions} câu)!",
+        "exam_id": exam.id,
+        "total_questions": exam.total_questions
+    }
+
 @app.delete("/api/exams/{exam_id}")
 def delete_exam(exam_id: str, db: Session = Depends(get_db)):
     """Xóa một đề thi cụ thể theo ID (bảo vệ đề chuẩn gốc benchmark)"""
@@ -508,25 +784,32 @@ def submit_exam(exam_id: str, req: SubmitExamRequest, db: Session = Depends(get_
     if not exam:
         raise HTTPException(status_code=404, detail="Không tìm thấy đề thi.")
 
+    from backend.exam_engine.grader import compute_empirical_item_stats
     questions = json.loads(exam.data_json)
     exam_max_score = exam.max_score or (10.0 if exam.exam_type == "spt" else 1200.0)
+    empirical_stats = compute_empirical_item_stats(exam_id, db) if exam_max_score > 20.0 else None
     grade_report = grade_submission(
         questions, 
         req.answers, 
         exam_type=exam.exam_type or "vact", 
-        max_score=exam_max_score
+        max_score=exam_max_score,
+        empirical_stats=empirical_stats
     )
     
-    # Phân tích năng lực chuyên sâu (Pandas & Scipy)
+    # Phân tích năng lực chuyên sâu (Pandas & Scipy & IRT Item Response Theory)
     competency_analysis = calculate_competency_insights(
         grade_report["domain_stats"], 
         grade_report["total_score"],
         max_score=exam_max_score,
-        is_spt=grade_report.get("is_spt", False)
+        is_spt=grade_report.get("is_spt", False),
+        detailed_results=grade_report.get("detailed_results", [])
     )
     
     # Vẽ Biểu đồ Mạng nhện Radar Chart (Matplotlib)
-    radar_image_base64 = generate_radar_chart_base64(grade_report["domain_stats"])
+    radar_image_base64 = generate_radar_chart_base64(
+        grade_report["domain_stats"], 
+        is_spt=grade_report.get("is_spt", False)
+    )
 
     # Sinh lời khuyên ôn tập cá nhân hóa từ Chuyên gia AI
     ai_advice = generate_personalized_advice(
@@ -572,6 +855,79 @@ def submit_exam(exam_id: str, req: SubmitExamRequest, db: Session = Depends(get_
         "radar_image": radar_image_base64,
         "ai_advice": ai_advice
     }
+
+def format_submission_for_analytics(sub: SubmissionModel, db: Session):
+    results = json.loads(sub.results_json) if sub.results_json else {}
+    radar_data = json.loads(sub.radar_data_json) if sub.radar_data_json else {}
+    competency = radar_data.get("competency", {})
+    radar_image = radar_data.get("radar_image", "")
+    
+    # If radar_image is missing or empty, regenerate dynamically
+    if not radar_image and "domain_stats" in results:
+        try:
+            radar_image = generate_radar_chart_base64(
+                results["domain_stats"],
+                is_spt=results.get("is_spt", False)
+            )
+        except Exception as e:
+            print(f"Error generating radar image on format: {e}")
+
+    # If competency is missing, recalculate it
+    if not competency and "domain_stats" in results:
+        try:
+            exam = db.query(ExamModel).filter(ExamModel.id == sub.exam_id).first()
+            exam_max = exam.max_score if exam and exam.max_score else (10.0 if results.get("is_spt") else 1200.0)
+            competency = calculate_competency_insights(
+                results["domain_stats"],
+                sub.total_score,
+                max_score=exam_max,
+                is_spt=results.get("is_spt", False),
+                detailed_results=results.get("detailed_results", [])
+            )
+        except Exception as e:
+            print(f"Error generating competency on format: {e}")
+
+    exam = db.query(ExamModel).filter(ExamModel.id == sub.exam_id).first()
+    exam_title = exam.title if exam else "Bài thi ĐGNL"
+
+    return {
+        "submission_id": sub.id,
+        "exam_id": sub.exam_id,
+        "exam_title": exam_title,
+        "candidate_name": sub.candidate_name,
+        "time_spent_seconds": sub.time_spent_seconds,
+        "grade_report": results,
+        "competency_analysis": competency,
+        "radar_image": radar_image,
+        "ai_advice": sub.ai_advice,
+        "submitted_at": sub.submitted_at.strftime("%d/%m/%Y %H:%M") if sub.submitted_at else ""
+    }
+
+@app.get("/api/submissions/latest")
+def get_latest_submission(user_id: Optional[str] = None, candidate_name: Optional[str] = None, db: Session = Depends(get_db)):
+    query = db.query(SubmissionModel)
+    sub = None
+    if user_id:
+        sub = query.filter(SubmissionModel.user_id == user_id).order_by(SubmissionModel.submitted_at.desc()).first()
+    elif candidate_name:
+        sub = query.filter(SubmissionModel.candidate_name == candidate_name).order_by(SubmissionModel.submitted_at.desc()).first()
+
+    # Fallback to latest overall submission in the system if no user-specific submission found
+    if not sub:
+        sub = db.query(SubmissionModel).order_by(SubmissionModel.submitted_at.desc()).first()
+
+    if not sub:
+        return {"has_submission": False, "data": None}
+
+    formatted = format_submission_for_analytics(sub, db)
+    return {"has_submission": True, "data": formatted}
+
+@app.get("/api/submissions/{submission_id}/analytics")
+def get_submission_analytics(submission_id: str, db: Session = Depends(get_db)):
+    sub = db.query(SubmissionModel).filter(SubmissionModel.id == submission_id).first()
+    if not sub:
+        raise HTTPException(status_code=404, detail="Không tìm thấy kết quả làm bài.")
+    return format_submission_for_analytics(sub, db)
 
 @app.get("/api/submissions/{submission_id}")
 def get_submission(submission_id: str, user_id: Optional[str] = None, db: Session = Depends(get_db)):
@@ -919,7 +1275,11 @@ HƯỚNG DẪN TRẢ LỜI:
 """
 
     try:
-        success, reply, key_mask = gemini_rotator.generate_content(prompt=system_prompt)
+        success, reply, key_mask = gemini_rotator.generate_content(
+            prompt=system_prompt,
+            max_attempts=2,
+            timeout=6.0
+        )
         if success and reply:
             return {"tutor_reply": reply}
     except Exception as e:
@@ -977,45 +1337,12 @@ def generate_full_exam(req: GenerateFullExamRequest, db: Session = Depends(get_d
     mode = (req.mode or "vact_full").strip()
     title_raw = (req.title or "").strip()
     theme_raw = (req.theme or "").strip()
-    title_lower = title_raw.lower()
-    theme_lower = theme_raw.lower()
-
-    # Nhận diện thông minh nếu mode chưa được gửi chuẩn hoặc bị mặc định vact_full
-    if mode == "vact_full":
-        # Toán học
-        if any(k in title_lower or k in theme_lower for k in ["toán", "đại số", "giải tích", "hình học", "lượng giác", "xác suất", "tích phân", "đạo hàm", "spt_math"]):
-            mode = "spt_math"
-        # Tiếng Anh
-        elif any(k in title_lower or k in theme_lower for k in ["tiếng anh", "english", "lexico", "reading comprehension", "word formation", "spt_english"]):
-            mode = "spt_english"
-        # Hóa học
-        elif any(k in title_lower or k in theme_lower for k in ["hóa", "chemistry", "hữu cơ", "vô cơ", "este", "phản ứng", "cân bằng hóa học", "spt_chemistry"]):
-            mode = "spt_chemistry"
-        # Địa lí
-        elif any(k in title_lower or k in theme_lower for k in ["địa", "geography", "dân cư", "vùng kinh tế", "địa hình", "khí hậu", "spt_geography"]):
-            mode = "spt_geography"
-        # Lịch sử
-        elif any(k in title_lower or k in theme_lower for k in ["lịch sử", "history", "cách mạng", "chiến dịch", "kháng chiến", "hiệp định", "sử", "spt_history"]):
-            mode = "spt_history"
-        # GDKT & Pháp luật
-        elif any(k in title_lower or k in theme_lower for k in ["gdkt", "pháp luật", "kinh tế thị trường", "công dân", "hiến pháp", "spt_civics"]):
-            mode = "spt_civics"
-        # Công nghệ Công nghiệp
-        elif any(k in title_lower or k in theme_lower for k in ["công nghiệp", "cơ khí", "mạch điện", "bản vẽ", "tự động hóa", "công nghệ cn", "spt_tech_ind"]):
-            mode = "spt_tech_ind"
-        # Công nghệ Nông nghiệp
-        elif any(k in title_lower or k in theme_lower for k in ["nông nghiệp", "lâm nghiệp", "thủy sản", "trồng trọt", "chăn nuôi", "công nghệ nn", "spt_tech_agr"]):
-            mode = "spt_tech_agr"
 
     from backend.agent_council.full_exam_generator import SPT_CONFIGS, full_exam_generator
 
     if mode in SPT_CONFIGS:
         cfg = SPT_CONFIGS[mode]
-        # Nếu tiêu đề bị dính chữ "ĐGNL Số..." do cache cũ, tự động đổi về tiêu đề chuẩn của môn SPT
-        if not title_raw or "đgnl số" in title_lower or "đề thi đgnl" in title_lower:
-            final_title = f"Đề Tham Khảo SPT ĐH Sư Phạm Hà Nội - Môn {cfg['name']}"
-        else:
-            final_title = title_raw
+        final_title = title_raw or f"Đề Tham Khảo SPT ĐH Sư Phạm Hà Nội - Môn {cfg['name']}"
     else:
         mode = "vact_full"
         final_title = resolve_next_exam_title(title_raw, db)

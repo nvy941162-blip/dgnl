@@ -182,10 +182,10 @@
             chuẩn hóa cấu trúc ĐHQG: <strong>120 câu hỏi - 150 phút - Thang điểm 1200 theo trọng số IRT</strong>.
           </p>
           <div class="hero-tags">
-            <span class="tag-pill">📖 Ngôn ngữ (400đ)</span>
-            <span class="tag-pill">📐 Toán & Logic & Số liệu (300đ)</span>
-            <span class="tag-pill">🔬 Giải quyết vấn đề (500đ)</span>
-            <span class="tag-pill">🕸️ Radar Chart 10 Năng Lực</span>
+            <span class="tag-pill">📖 Sử dụng ngôn ngữ (600đ)</span>
+            <span class="tag-pill">📐 Toán học (300đ)</span>
+            <span class="tag-pill">🔬 Tư duy khoa học (300đ)</span>
+            <span class="tag-pill">🕸️ Radar Chart 11 Năng Lực</span>
           </div>
         </div>
         <div>
@@ -274,6 +274,9 @@
           <a id="exam-print-btn" href="#" target="_blank" class="btn btn-outline" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.9rem; font-weight: 600;" title="Mở trang in đề thi A4">
             🖨️ In Đề
           </a>
+          <button id="exam-export-word-btn" class="btn btn-outline" style="padding: 0.5rem 0.9rem; font-size: 0.9rem; font-weight: 600; color:#1e40af; border-color:#93c5fd;" onclick="examRunner.exportWordExam()" title="Tải đề thi về máy dưới dạng file Word (.doc) chuẩn không chứa mã LaTeX">
+            📄 Xuất Word Đề
+          </button>
           <button class="btn btn-success" onclick="examRunner.confirmSubmitExam()">
             📤 Nộp Bài Thi
           </button>
@@ -494,16 +497,16 @@
 
           <div class="subscores-bar" id="report-subscores-bar">
             <div class="subscore-item">
-              <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 1: Ngôn ngữ</div>
-              <div class="num" style="color: #4f46e5;" id="report-sec1-score">310 / 400</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 1: Sử dụng ngôn ngữ</div>
+              <div class="num" style="color: #4f46e5;" id="report-sec1-score">450 / 600</div>
             </div>
             <div class="subscore-item">
-              <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 2: Toán, Logic & Số liệu</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 2: Toán học</div>
               <div class="num" style="color: #0ea5e9;" id="report-sec2-score">240 / 300</div>
             </div>
             <div class="subscore-item">
-              <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 3: Giải quyết vấn đề</div>
-              <div class="num" style="color: #10b981;" id="report-sec3-score">390 / 500</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">Phần 3: Tư duy khoa học</div>
+              <div class="num" style="color: #10b981;" id="report-sec3-score">250 / 300</div>
             </div>
           </div>
         </div>
@@ -521,8 +524,17 @@
             <button class="btn btn-outline" style="background:#ffffff; font-weight:600; padding:0.55rem 1rem;" onclick="analyticsView.copyReportText()" title="Sao chép tóm tắt kết quả bài thi để dán (Ctrl+V) vào Zalo, Word, Excel">
               📋 Sao Chép Báo Cáo Điểm
             </button>
-            <button class="btn btn-outline" style="background:#ffffff; font-weight:600; padding:0.55rem 1rem;" onclick="analyticsView.exportCSV()" title="Tải bảng điểm chi tiết cả bài thi về máy dưới dạng Excel/CSV">
+            <button class="btn btn-outline" style="background:#ffffff; font-weight:600; padding:0.55rem 1rem;" onclick="analyticsView.copyJSON()" title="Sao chép toàn bộ dữ liệu hồ sơ năng lực dạng JSON để dán vào Python, R, SPSS, Colab">
+              📋 Sao Chép JSON
+            </button>
+            <button class="btn btn-outline" style="background:#ffffff; font-weight:600; padding:0.55rem 1rem;" onclick="analyticsView.exportCSV()" title="Tải bảng điểm chi tiết cả bài thi về máy dưới dạng Excel/CSV (đã khử sạch mã LaTeX sang ký tự chuẩn)">
               📥 Xuất File Excel (CSV)
+            </button>
+            <button class="btn btn-outline" style="background:#ffffff; font-weight:600; padding:0.55rem 1rem; color:#1e40af; border-color:#93c5fd;" onclick="analyticsView.exportWord()" title="Tải toàn bộ hồ sơ năng lực và bảng điểm chi tiết ra file Word (.doc) chuẩn đồ họa, không chứa mã LaTeX">
+              📄 Xuất File Word (.doc)
+            </button>
+            <button class="btn btn-outline" style="background:#ffffff; font-weight:600; padding:0.55rem 1rem;" onclick="analyticsView.exportJSON()" title="Tải file JSON chuẩn chứa trọn vẹn điểm số, tham số IRT và ma trận năng lực đa chiều">
+              📥 Xuất File JSON (Khảo Thí)
             </button>
             <button class="btn btn-success" style="font-weight:600; padding:0.55rem 1rem;" onclick="window.print()" title="In phiếu điểm hoặc lưu thành file PDF A4">
               🖨️ In Phiếu Điểm (PDF)
@@ -530,10 +542,71 @@
           </div>
         </div>
 
+        <!-- Báo Cáo & Nhận Xét Năng Lực Chuẩn Khảo Thí IRT (Item Response Theory) -->
+        <div class="card" id="report-irt-card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1.5px solid #bfdbfe;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-size: 1.5rem;">🎯</span>
+              <div>
+                <h3 style="font-size: 1.25rem; color: #1e3a8a; margin: 0;">Báo Cáo & Nhận Xét Năng Lực Khảo Thí IRT (Item Response Theory)</h3>
+                <small style="color: #64748b;">Ước lượng năng lực tiềm ẩn $\theta$, sai số đo lường $\text{SEM}$ và phân tích 4 bậc nhận thức GDPT 2018</small>
+              </div>
+            </div>
+            <span class="badge badge-primary" id="irt-model-badge" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">Mô hình 2PL / 3PL Khảo Thí</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+            <div style="background: #ffffff; padding: 0.85rem 1rem; border-radius: 0.5rem; border: 1px solid #e2e8f0;">
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">CHỈ SỐ NĂNG LỰC TIỀM ẨN ($\theta$)</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: #2563eb; margin: 0.2rem 0;" id="irt-theta-value">+1.25</div>
+              <small style="color: #64748b;" id="irt-ci-display">Khoảng tin cậy 95%: [+0.85; +1.65]</small>
+            </div>
+            <div style="background: #ffffff; padding: 0.85rem 1rem; border-radius: 0.5rem; border: 1px solid #e2e8f0;">
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">SAI SỐ ĐO LƯỜNG CHUẨN (SEM)</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: #059669; margin: 0.2rem 0;" id="irt-sem-value">±0.21</div>
+              <small style="color: #059669;">Độ tin cậy đo lường: Rất cao (>90%)</small>
+            </div>
+            <div style="background: #ffffff; padding: 0.85rem 1rem; border-radius: 0.5rem; border: 1px solid #e2e8f0;">
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">MỨC ĐỘ TƯ DUY NỔI TRỘI</div>
+              <div style="font-size: 1.2rem; font-weight: 700; color: #7c3aed; margin: 0.4rem 0;" id="irt-cognitive-dominant">Vận Dụng (Tư Duy Độc Lập)</div>
+              <small style="color: #64748b;" id="irt-percentile-hint">Thuộc top thí sinh phân hóa tốt</small>
+            </div>
+          </div>
+
+          <!-- 4 Bậc nhận thức GDPT 2018 -->
+          <div style="background: #ffffff; padding: 1rem; border-radius: 0.5rem; border: 1px solid #e2e8f0; margin-bottom: 1.25rem;">
+            <div style="font-size: 0.9rem; font-weight: 700; color: #1e293b; margin-bottom: 0.65rem;">Hiệu Suất Theo 4 Bậc Nhận Thức Khảo Thí:</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem;" id="irt-cognitive-grid">
+              <div style="background: #f8fafc; padding: 0.5rem 0.75rem; border-radius: 0.4rem; border-left: 3px solid #10b981;">
+                <small style="color: #64748b; display: block;">Nhận biết</small>
+                <strong id="cog-p-easy" style="font-size: 1.05rem; color: #10b981;">85%</strong>
+              </div>
+              <div style="background: #f8fafc; padding: 0.5rem 0.75rem; border-radius: 0.4rem; border-left: 3px solid #3b82f6;">
+                <small style="color: #64748b; display: block;">Thông hiểu</small>
+                <strong id="cog-p-med" style="font-size: 1.05rem; color: #3b82f6;">75%</strong>
+              </div>
+              <div style="background: #f8fafc; padding: 0.5rem 0.75rem; border-radius: 0.4rem; border-left: 3px solid #f59e0b;">
+                <small style="color: #64748b; display: block;">Vận dụng</small>
+                <strong id="cog-p-hard" style="font-size: 1.05rem; color: #f59e0b;">60%</strong>
+              </div>
+              <div style="background: #f8fafc; padding: 0.5rem 0.75rem; border-radius: 0.4rem; border-left: 3px solid #ef4444;">
+                <small style="color: #64748b; display: block;">Vận dụng cao</small>
+                <strong id="cog-p-vhard" style="font-size: 1.05rem; color: #ef4444;">45%</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nhận xét chi tiết từ mô hình IRT -->
+          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 0.5rem; padding: 1rem;">
+            <strong style="color: #166534; font-size: 0.95rem; display: block; margin-bottom: 0.4rem;">💬 Nhận Xét Khảo Thí Định Lượng & Hướng Bứt Phá:</strong>
+            <div id="report-irt-commentary" style="font-size: 0.92rem; line-height: 1.65; color: #1e293b;"></div>
+          </div>
+        </div>
+
         <!-- Radar Chart and Strengths/Weaknesses -->
         <div class="radar-section card">
           <div>
-            <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Biểu Đồ Radar Đánh Giá 10 Miền Năng Lực</h3>
+            <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Biểu Đồ Radar Đánh Giá Năng Lực Đa Chiều</h3>
             <div class="radar-img-box">
               <img id="report-radar-img" src="" alt="Biểu đồ mạng nhện năng lực">
             </div>
@@ -643,14 +716,31 @@
 
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-          <h3 style="color: var(--primary); margin: 0;">Danh Sách Tài Khoản Học Sinh & Thống Kê Thi Thử</h3>
-          <span id="admin-user-count" class="badge badge-primary">0 học sinh</span>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <h3 style="color: var(--primary); margin: 0;">Danh Sách Tài Khoản Học Sinh & Thống Kê Thi Thử</h3>
+            <span id="admin-user-count" class="badge badge-primary">0 học sinh</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="adminManager.exportBackup()" style="color: #0369a1; border-color: #bae6fd; background: #f0f9ff; font-weight: 600;" title="Tải file JSON sao lưu toàn bộ tài khoản, kết quả bài thi & đề AI trước khi up code lên Render">
+              💾 Sao Lưu Dữ Liệu (.json)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('admin-restore-file').click()" style="color: #047857; border-color: #a7f3d0; background: #ecfdf5; font-weight: 600;" title="Khôi phục toàn bộ học sinh & bài nộp từ file JSON sao lưu">
+              ♻️ Khôi Phục Dữ Liệu
+            </button>
+            <input type="file" id="admin-restore-file" accept=".json" style="display: none;" onchange="adminManager.handleRestoreFile(event)">
+            <button id="btn-batch-delete-users" class="btn btn-outline btn-sm" onclick="adminManager.deleteSelectedUsers()" style="color: #dc2626; border-color: #fca5a5; font-weight: 600;" title="Chỉ xóa những tài khoản có đánh dấu check">
+              🗑️ Xóa Tài Khoản Đã Chọn (<span id="selected-users-count">0</span>)
+            </button>
+          </div>
         </div>
 
         <div style="overflow-x: auto;">
           <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
             <thead>
               <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; text-align: left;">
+                <th style="padding: 0.75rem 0.5rem; text-align: center; width: 40px;">
+                  <input type="checkbox" id="check-all-users" onchange="adminManager.toggleAllUsers(this.checked)" title="Chọn tất cả tài khoản">
+                </th>
                 <th style="padding: 0.75rem 0.5rem;">Tên Đăng Nhập</th>
                 <th style="padding: 0.75rem 0.5rem;">Họ Và Tên</th>
                 <th style="padding: 0.75rem 0.5rem;">Lớp / Trường</th>
@@ -662,7 +752,7 @@
             </thead>
             <tbody id="admin-users-table-body">
               <tr>
-                <td colspan="7" style="text-align: center; padding: 2rem; color: #94a3b8;">Đang tải danh sách học sinh...</td>
+                <td colspan="8" style="text-align: center; padding: 2rem; color: #94a3b8;">Đang tải danh sách học sinh...</td>
               </tr>
             </tbody>
           </table>
@@ -677,14 +767,14 @@
             <small style="color: #64748b;">Toàn bộ bài thi của học sinh được sắp xếp theo tỷ lệ phần trăm và điểm số thực tế để ban quản lý giám sát</small>
           </div>
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <button id="btn-batch-delete-submissions" class="btn btn-outline btn-sm" onclick="adminManager.deleteSelectedSubmissions()" style="color: #dc2626; border-color: #fca5a5; font-size: 0.85rem; font-weight: 600;" title="Chỉ xóa những bài thi có đánh dấu check">
+              🗑️ Xóa Bài Thi Đã Chọn (<span id="selected-subs-count">0</span>)
+            </button>
             <button class="btn btn-outline btn-sm" onclick="adminManager.copyLeaderboard()" style="font-size: 0.85rem;" title="Sao chép toàn bộ bảng xếp hạng để dán sang Excel, Word">
               📋 Sao Chép Bảng Điểm
             </button>
             <button class="btn btn-outline btn-sm" onclick="adminManager.exportLeaderboardCSV()" style="font-size: 0.85rem;" title="Tải file Excel .CSV có dấu tiếng Việt">
               📥 Xuất File Excel
-            </button>
-            <button class="btn btn-outline btn-sm" onclick="adminManager.deleteAllSubmissions()" style="font-size: 0.85rem; color: #dc2626; border-color: #fca5a5;" title="Xóa toàn bộ bài thi để bắt đầu kỳ thi mới">
-              🗑️ Xóa Tất Cả Bài Thi
             </button>
           </div>
         </div>
@@ -693,6 +783,9 @@
           <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
             <thead>
               <tr style="background: #eef2ff; border-bottom: 2px solid #c7d2fe; text-align: left;">
+                <th style="padding: 0.75rem 0.5rem; text-align: center; width: 40px;">
+                  <input type="checkbox" id="check-all-submissions" onchange="adminManager.toggleAllSubmissions(this.checked)" title="Chọn tất cả bài thi">
+                </th>
                 <th style="padding: 0.75rem 0.5rem; text-align: center;">Hạng</th>
                 <th style="padding: 0.75rem 0.5rem;">Thí Sinh / Học Sinh</th>
                 <th style="padding: 0.75rem 0.5rem;">Lớp - Trường</th>
@@ -706,7 +799,7 @@
             </thead>
             <tbody id="admin-leaderboard-table-body">
               <tr>
-                <td colspan="9" style="text-align: center; padding: 2rem; color: #94a3b8;">Đang tải bảng xếp hạng...</td>
+                <td colspan="10" style="text-align: center; padding: 2rem; color: #94a3b8;">Đang tải bảng xếp hạng...</td>
               </tr>
             </tbody>
           </table>
@@ -853,10 +946,150 @@
     </div>
   </div>
 
+  <!-- Interactive AI Tutor Modal (Gia Sư AI Sư Phạm) -->
+  <div id="ai-tutor-modal" class="img-zoom-modal" style="display: none; z-index: 999999; background: rgba(15, 23, 42, 0.75); align-items: center; justify-content: center; padding: 1rem;" onclick="if(event.target === this) analyticsView.closeTutorModal()">
+    <div style="background: #ffffff; border-radius: 14px; width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);">
+      <div style="background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%); color: white; padding: 1rem 1.35rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span style="font-size: 1.5rem;">🤖</span>
+          <div>
+            <h3 style="margin: 0; font-size: 1.1rem; color: white;">Gia Sư AI Sư Phạm</h3>
+            <small id="tutor-modal-subtitle" style="opacity: 0.9;">Giải đáp chi tiết & phân tích bẫy tư duy</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.45); padding: 0.25rem 0.65rem;" onclick="analyticsView.closeTutorModal()">✖ Đóng</button>
+      </div>
+
+      <div style="padding: 1.25rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.9rem;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 0.35rem; text-transform: uppercase;">Câu hỏi đang xem xét</div>
+          <div id="tutor-question-preview" style="font-size: 0.95rem; font-weight: 600; color: #0f172a; line-height: 1.55;"></div>
+          <div id="tutor-answer-badges" style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; font-size: 0.84rem;"></div>
+        </div>
+
+        <div>
+          <label for="tutor-user-query" style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Thắc mắc của bạn gửi Gia sư AI:</label>
+          <textarea id="tutor-user-query" rows="2" style="width: 100%; padding: 0.65rem 0.8rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.92rem; resize: vertical;">Thầy/Cô hãy giải thích tại sao câu này lại chọn đáp án như vậy và em dễ bị bẫy ở bước nào ạ?</textarea>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; align-items: center;">
+            <button type="button" id="tutor-send-btn" class="btn btn-primary" style="padding: 0.55rem 1.1rem; font-weight: 600;" onclick="analyticsView.submitTutorQuery()">
+              🚀 Hỏi Gia Sư AI Ngay
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="font-size: 0.8rem;" onclick="analyticsView.submitTutorQuery('Hãy chỉ giúp em cách loại trừ nhanh các phương án gây nhiễu ở câu này!')">
+              ⚡ Mẹo loại đáp án nhiễu
+            </button>
+          </div>
+        </div>
+
+        <div id="tutor-reply-wrapper" style="display: none; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: #1d4ed8; margin-bottom: 0.45rem;">💡 Phản Hồi Từ Gia Sư AI:</div>
+          <div id="tutor-reply-content" style="font-size: 0.93rem; color: #1e293b; line-height: 1.65;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Exam Editor Modal (Chỉnh Sửa Đề Thi Cho Admin) -->
+  <div id="exam-editor-modal" class="img-zoom-modal" style="display: none; z-index: 999999; background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 1rem;" onclick="if(event.target === this) examEditor.close()">
+    <div style="background: #ffffff; border-radius: 14px; width: 100%; max-width: 1080px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);">
+      <div style="background: linear-gradient(135deg, #b45309 0%, #d97706 100%); color: white; padding: 0.9rem 1.35rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span style="font-size: 1.4rem;">✏️</span>
+          <div>
+            <h3 style="margin: 0; font-size: 1.1rem; color: white;">Chỉnh Sửa Đề Thi & Ngân Hàng Câu Hỏi</h3>
+            <small id="editor-exam-subtitle" style="opacity: 0.92;">Quản trị viên chỉnh sửa nội dung, đáp án & độ khó IRT</small>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button type="button" id="editor-save-btn" class="btn" style="background: #10b981; color: white; border: none; font-weight: 700; padding: 0.45rem 1rem;" onclick="examEditor.save()">
+            💾 Lưu Đề Thi
+          </button>
+          <button type="button" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.45); padding: 0.4rem 0.75rem;" onclick="examEditor.close()">✖ Đóng</button>
+        </div>
+      </div>
+
+      <!-- Thông tin chung của đề thi -->
+      <div style="padding: 0.85rem 1.25rem; background: #fffbeb; border-bottom: 1px solid #fde68a; display: grid; grid-template-columns: 2fr 120px 2.5fr; gap: 0.75rem; align-items: end;">
+        <div>
+          <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #78350f; margin-bottom: 0.2rem;">Tên đề thi:</label>
+          <input type="text" id="editor-exam-title" style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #fcd34d; border-radius: 6px; font-weight: 600;">
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #78350f; margin-bottom: 0.2rem;">Thời gian (phút):</label>
+          <input type="number" id="editor-exam-duration" min="5" max="300" style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #fcd34d; border-radius: 6px; font-weight: 600;">
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.78rem; font-weight: 700; color: #78350f; margin-bottom: 0.2rem;">Mô tả ngắn:</label>
+          <input type="text" id="editor-exam-desc" style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #fcd34d; border-radius: 6px;">
+        </div>
+      </div>
+
+      <!-- Thân soạn thảo câu hỏi -->
+      <div style="display: grid; grid-template-columns: 220px 1fr; flex: 1; min-height: 0; overflow: hidden;">
+        <!-- Cột chọn câu hỏi -->
+        <div style="background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 0.85rem; display: flex; flex-direction: column; overflow-y: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+            <strong style="font-size: 0.85rem; color: #334155;">Danh sách (<span id="editor-q-total">0</span>)</strong>
+            <button type="button" class="btn btn-sm" style="background: #4f46e5; color: white; border: none; padding: 0.25rem 0.55rem; font-size: 0.75rem;" onclick="examEditor.addQuestion()">➕ Thêm Câu</button>
+          </div>
+          <div id="editor-question-list" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem;"></div>
+        </div>
+
+        <!-- Chi tiết câu hỏi đang chọn -->
+        <div style="padding: 1rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <strong id="editor-q-heading" style="font-size: 1.02rem; color: var(--primary);">Câu hỏi số 1</strong>
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <select id="editor-q-domain" onchange="examEditor.syncCurrentFromInputs()" style="padding: 0.35rem 0.55rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.82rem;">
+                <option value="vietnamese">Tiếng Việt</option>
+                <option value="english">Tiếng Anh</option>
+                <option value="math">Toán học</option>
+                <option value="logic">Tư duy logic</option>
+                <option value="data_analysis">Phân tích số liệu</option>
+                <option value="chemistry">Hóa học</option>
+                <option value="physics">Vật lý</option>
+                <option value="biology">Sinh học</option>
+                <option value="history">Lịch sử</option>
+                <option value="geography">Địa lý</option>
+                <option value="civics_law">GD Kinh tế & Pháp luật</option>
+                <option value="tech_industry">Công nghệ Công nghiệp</option>
+                <option value="tech_agriculture">Công nghệ Nông nghiệp</option>
+              </select>
+              <select id="editor-q-difficulty" onchange="examEditor.syncCurrentFromInputs()" style="padding: 0.35rem 0.55rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.82rem;">
+                <option value="easy">Nhận biết (easy)</option>
+                <option value="medium">Thông hiểu (medium)</option>
+                <option value="hard">Vận dụng (hard)</option>
+                <option value="very_hard">Vận dụng cao (very_hard)</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #fecaca; font-size: 0.78rem; padding: 0.3rem 0.6rem;" onclick="examEditor.deleteCurrentQuestion()">🗑️ Xóa câu này</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.2rem;">Ngữ liệu / Đoạn văn chung (để trống nếu là câu đơn):</label>
+            <textarea id="editor-q-passage" rows="2" oninput="examEditor.syncCurrentFromInputs()" style="width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.88rem;"></textarea>
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.2rem;">Nội dung câu hỏi (hỗ trợ KaTeX trong cặp $...$):</label>
+            <textarea id="editor-q-prompt" rows="3" oninput="examEditor.syncCurrentFromInputs(); examEditor.renderPromptPreview()" style="width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.9rem;"></textarea>
+            <div id="editor-prompt-preview" style="margin-top: 0.35rem; padding: 0.45rem 0.7rem; background: #f8fafc; border-left: 3px solid #6366f1; border-radius: 4px; font-size: 0.88rem; color: #1e293b;"></div>
+          </div>
+
+          <div id="editor-options-container"></div>
+
+          <div>
+            <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 0.2rem;">Lời giải / Giải thích chi tiết:</label>
+            <textarea id="editor-q-explanation" rows="2" oninput="examEditor.syncCurrentFromInputs()" style="width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.88rem;"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- JavaScript Modules -->
-  <script src="/js/app.js?v=2026.11"></script>
-  <script src="/js/exam.js?v=2026.11"></script>
-  <script src="/js/generator.js?v=2026.11"></script>
-  <script src="/js/analytics.js?v=2026.11"></script>
+  <script src="/js/app.js?v=2026.12.15c"></script>
+  <script src="/js/analytics.js?v=2026.12.15c"></script>
+  <script src="/js/exam.js?v=2026.12.15c"></script>
+  <script src="/js/generator.js?v=2026.12.15c"></script>
 </body>
 </html>

@@ -38,8 +38,9 @@ if IS_VERCEL:
         except Exception as e:
             print(f"Lỗi sao chép database lên /tmp: {e}")
 else:
-    DATA_DIR = BASE_DIR / "data"
-    DATA_DIR.mkdir(exist_ok=True)
+    custom_data_dir = os.getenv("DATA_DIR") or os.getenv("RENDER_DISK_PATH")
+    DATA_DIR = Path(custom_data_dir) if custom_data_dir else (BASE_DIR / "data")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     STATIC_DIR = BASE_DIR / "static"
     STATIC_DIR.mkdir(exist_ok=True)
@@ -68,8 +69,15 @@ EXAM_DURATION_MINUTES = 150
 TOTAL_QUESTIONS = 120
 MAX_TOTAL_SCORE = 1200
 
-# Sub-section max scores (ĐHQG HCM Standard: 400 - 300 - 500 = 1200)
+# Sub-section max scores (ĐHQG-HCM V-ACT 2026 Standard: 600 - 300 - 300 = 1200)
 SCORE_DISTRIBUTION = {
+    "section_1_language": 600.0,            # 60 câu (30 Tiếng Việt + 30 Tiếng Anh)
+    "section_2_math": 300.0,                # 30 câu Toán học
+    "section_3_scientific_thinking": 300.0  # 30 câu Tư duy khoa học (12 Logic/Số liệu + 18 Suy luận KH)
+}
+
+# Cấu trúc cũ (2018-2024) giữ để chấm tương thích đề mẫu cũ dgnl_benchmark_standard_2025
+SCORE_DISTRIBUTION_LEGACY = {
     "section_1_language": 400.0,       # 40 câu (20 TV + 20 TA)
     "section_2_logic_data": 300.0,     # 30 câu (10 Toán + 10 Logic + 10 Số liệu)
     "section_3_problem_solving": 500.0 # 50 câu (10 Hóa + 10 Lý + 10 Sinh + 10 Sử + 10 Địa)

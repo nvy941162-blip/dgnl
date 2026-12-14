@@ -105,7 +105,9 @@ class GeminiKeyRotator:
         system_instruction: str = "",
         response_json: bool = False,
         temperature: float = 0.7,
-        max_output_tokens: int = 4000
+        max_output_tokens: int = 4000,
+        max_attempts: Optional[int] = None,
+        timeout: float = 45.0
     ) -> Tuple[bool, str, Optional[str]]:
         """
         Gọi Gemini REST API với khả năng xoay vòng tự động qua toàn bộ danh sách key.
@@ -115,8 +117,8 @@ class GeminiKeyRotator:
         if not self.keys:
             return False, "Chưa cấu hình GEMINI_API_KEYS trong file .env", None
 
-        # Thử qua tối đa số lượng keys trong danh sách
-        attempts = len(self.keys)
+        # Thử qua tối đa số lần chỉ định (hoặc toàn bộ keys)
+        attempts = min(len(self.keys), max_attempts) if max_attempts else len(self.keys)
         for attempt in range(attempts):
             key_info = self.get_available_key()
             if not key_info:
@@ -147,7 +149,7 @@ class GeminiKeyRotator:
                 payload["generationConfig"]["responseMimeType"] = "application/json"
 
             try:
-                with httpx.Client(timeout=45.0) as client:
+                with httpx.Client(timeout=timeout) as client:
                     resp = client.post(url, json=payload)
                     
                     if resp.status_code == 200:
