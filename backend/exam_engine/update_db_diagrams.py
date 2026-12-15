@@ -3,10 +3,8 @@
 CẬP NHẬT CÁC CÂU HỎI CÓ HÌNH VẼ & BIỂU ĐỒ TRỰC QUAN VÀO DATABASE VÀ DỮ LIỆU ĐỀ THI
 """
 import json
-import sqlite3
-from pathlib import Path
 
-from backend.config import DB_PATH
+from backend.database import SessionLocal, ExamModel
 from backend.exam_engine.diagram_generator import (
     draw_orthographic_projection,
     draw_smart_greenhouse_diagram,
@@ -22,32 +20,33 @@ from backend.exam_engine.diagram_generator import (
 )
 
 def apply_diagrams_to_db():
-    print(f"Connecting to database: {DB_PATH}")
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
+    print("Connecting to configured database for diagram sync...")
+    db = SessionLocal()
+    try:
+        # Pre-generate diagrams to avoid duplicate computation
+        print("Generating base64 diagrams...")
+        img_ortho = draw_orthographic_projection()
+        img_greenhouse = draw_smart_greenhouse_diagram()
+        img_hydroponics = draw_hydroponics_nft_diagram()
+        img_nanosilver = draw_nanosilver_chart()
+        img_climate = draw_climate_chart("Trạm Khí tượng Hà Nội")
+        img_gdp = draw_gdp_structure_chart()
+        img_math_cubic = draw_math_cubic_graph()
+        img_math_rational = draw_math_rational_graph()
+        img_math_pyramid = draw_math_spatial_pyramid()
+        img_telecom = draw_telecom_network()
+        img_phone_pies = draw_vact2026_phone_pie_charts()
+        print("All diagrams generated successfully.")
 
-    # Pre-generate diagrams to avoid duplicate computation
-    print("Generating base64 diagrams...")
-    img_ortho = draw_orthographic_projection()
-    img_greenhouse = draw_smart_greenhouse_diagram()
-    img_hydroponics = draw_hydroponics_nft_diagram()
-    img_nanosilver = draw_nanosilver_chart()
-    img_climate = draw_climate_chart("Trạm Khí tượng Hà Nội")
-    img_gdp = draw_gdp_structure_chart()
-    img_math_cubic = draw_math_cubic_graph()
-    img_math_rational = draw_math_rational_graph()
-    img_math_pyramid = draw_math_spatial_pyramid()
-    img_telecom = draw_telecom_network()
-    img_phone_pies = draw_vact2026_phone_pie_charts()
-    print("All diagrams generated successfully.")
+        exams = db.query(ExamModel).all()
+        updated_count = 0
 
-    cursor.execute("SELECT id, title, data_json FROM exams")
-    rows = cursor.fetchall()
-    updated_count = 0
-
-    for exam_id, title, data_json in rows:
-        if not data_json:
-            continue
+        for exam in exams:
+            exam_id = exam.id
+            title = exam.title
+            data_json = exam.data_json
+            if not data_json:
+                continue
         try:
             questions = json.loads(data_json)
         except Exception:
@@ -116,15 +115,15 @@ def apply_diagrams_to_db():
                 q["chart_image"] = img_phone_pies
                 changed = True
 
-        if changed:
-            new_data_json = json.dumps(questions, ensure_ascii=False)
-            cursor.execute("UPDATE exams SET data_json = ? WHERE id = ?", (new_data_json, exam_id))
-            updated_count += 1
-            print(f"Updated diagrams for exam: {title} ({exam_id})")
+            if changed:
+                exam.data_json = json.dumps(questions, ensure_ascii=False)
+                updated_count += 1
+                print(f"Updated diagrams for exam: {title} ({exam_id})")
 
-    conn.commit()
-    conn.close()
-    print(f"Successfully applied diagrams to {updated_count} exams in SQLite database!")
+        db.commit()
+        print(f"Successfully applied diagrams to {updated_count} exams in database!")
+    finally:
+        db.close()
 
 if __name__ == "__main__":
     apply_diagrams_to_db()

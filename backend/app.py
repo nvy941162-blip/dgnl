@@ -44,24 +44,11 @@ app.add_middleware(
 def seed_benchmark_exam():
     db = next(get_db())
     try:
-        # 1. Đề Benchmark chuẩn gốc
-        existing = db.query(ExamModel).filter(ExamModel.id == BENCHMARK_EXAM_METADATA["id"]).first()
-        if not existing:
-            exam = ExamModel(
-                id=BENCHMARK_EXAM_METADATA["id"],
-                title=BENCHMARK_EXAM_METADATA["title"],
-                description=BENCHMARK_EXAM_METADATA["description"],
-                total_questions=BENCHMARK_EXAM_METADATA["total_questions"],
-                duration_minutes=BENCHMARK_EXAM_METADATA["duration_minutes"],
-                source=BENCHMARK_EXAM_METADATA["source"],
-                exam_type="vact",
-                max_score=1200.0,
-                data_json=json.dumps(propagate_passages(BENCHMARK_QUESTIONS), ensure_ascii=False)
-            )
-            db.add(exam)
-            print("Successfully seeded benchmark exam into database!")
-        else:
-            existing.data_json = json.dumps(propagate_passages(BENCHMARK_QUESTIONS), ensure_ascii=False)
+        # 1. Xóa các đề mẫu V-ACT cũ không đúng cấu trúc 2026 (nếu còn tồn tại)
+        old_pilot = db.query(ExamModel).filter(ExamModel.id == BENCHMARK_EXAM_METADATA["id"]).first()
+        if old_pilot:
+            db.delete(old_pilot)
+            print("Removed legacy 2025 benchmark exam to keep only official V-ACT 2026!")
 
         # 2. Đề Tham Khảo V-ACT 2026 chính thức (120 câu - Cấu trúc 60-30-30)
         existing_vact = db.query(ExamModel).filter(ExamModel.id == VACT_2026_SAMPLE_EXAM["id"]).first()

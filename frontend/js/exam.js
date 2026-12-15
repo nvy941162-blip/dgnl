@@ -13,7 +13,7 @@ const examRunner = {
   },
 
   async startBenchmarkExam() {
-    await this.loadAndStartExam("dgnl_benchmark_standard_2025");
+    await this.loadAndStartExam("vact_sample_2026");
   },
 
   async startSPTExam(subjectId) {

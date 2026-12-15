@@ -438,8 +438,12 @@ const app = {
       if (token.startsWith('$') && token.endsWith('$')) {
         return token;
       }
+      // Làm sạch ngắt dòng gãy do copy PDF (giữ nguyên xuống dòng thơ/đối thoại/tiêu đề)
+      let cleaned = token
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/([^\.\!\?\:\;\"”\…\)\n])\n([a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ])/g, '$1 $2');
       // Chỉ bọc $ cho các biểu thức LaTeX trần nằm bên ngoài
-      return token.replace(nakedPattern, (match) => `$${match}$`);
+      return cleaned.replace(nakedPattern, (match) => `$${match}$`);
     });
 
     return parts.join('').replace(/\n/g, '<br>');
