@@ -23,12 +23,60 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-main);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.exam-topbar {
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.exam-topbar-info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.exam-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.editor-meta-grid {
+  padding: 0.85rem 1.25rem;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  display: grid;
+  grid-template-columns: 2fr 120px 2.5fr;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.editor-body-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* Header */
@@ -1211,10 +1259,32 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
     max-width: 100%;
   }
 
+  .navbar {
+    padding: 0.65rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+  }
+
   .exam-layout {
-    grid-template-columns: 1fr 290px;
-    height: calc(100vh - 110px);
+    grid-template-columns: 1fr;
+    height: auto;
     gap: 1rem;
+  }
+
+  .editor-meta-grid {
+    grid-template-columns: 1fr 120px;
+  }
+
+  .editor-meta-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .editor-body-grid {
+    grid-template-columns: 185px 1fr;
   }
 
   .hero-banner {
@@ -1231,7 +1301,7 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
   }
 
   .palette-grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
   }
 
   .dropdown-menu-box {
@@ -1241,14 +1311,15 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
   }
 }
 
-/* --- 3. Mobile Phones & Phablets (< 768px) --- */
+/* --- 3. Mobile Phones & Phablets (< 768px: Android, iPhone, Foldables) --- */
 @media (max-width: 767px) {
   /* Navbar Mobile Layout */
   .navbar {
-    padding: 0.6rem 0.75rem;
+    padding: 0.55rem 0.75rem;
+    padding-top: max(0.55rem, env(safe-area-inset-top));
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
+    gap: 0.45rem;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -1256,16 +1327,19 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
 
   .brand {
     justify-content: space-between;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
+    gap: 0.4rem;
   }
 
   .brand-badge {
-    font-size: 0.7rem;
-    padding: 0.15rem 0.4rem;
+    font-size: 0.68rem;
+    padding: 0.15rem 0.45rem;
+    white-space: nowrap;
   }
 
   .nav-links {
     display: flex;
+    flex-wrap: nowrap;
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
@@ -1279,26 +1353,34 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
   }
 
   .nav-btn {
-    padding: 0.45rem 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.84rem;
     flex-shrink: 0;
+    min-height: 38px;
   }
 
-  /* Mobile Dropdown: full-width sheet */
+  #nav-user-container {
+    flex-shrink: 0;
+    margin-left: 0.15rem !important;
+  }
+
+  /* Mobile Dropdown: centered bottom/middle sheet that never collides with navbar */
   .dropdown-menu-box {
     position: fixed !important;
-    top: 85px !important;
-    left: 8px !important;
-    right: 8px !important;
+    top: 50% !important;
+    left: 10px !important;
+    right: 10px !important;
+    transform: translateY(-50%) !important;
     width: auto !important;
     min-width: 0 !important;
     max-width: none !important;
-    max-height: calc(85vh - 90px);
+    max-height: 80dvh;
     overflow-y: auto;
-    border-radius: 0.75rem;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
-    z-index: 1000;
-    padding: 0.85rem;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0.85rem;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    z-index: 1100;
+    padding: 0.9rem;
   }
 
   .dropdown-grid-subjects {
@@ -1307,14 +1389,74 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
   }
 
   .dropdown-subitem {
-    padding: 0.5rem 0.4rem;
+    padding: 0.5rem 0.45rem;
     font-size: 0.82rem;
+    min-height: 44px;
   }
 
-  /* Container */
+  /* Container & Cards */
   .container {
     padding: 0.75rem 0.5rem;
     width: 100%;
+  }
+
+  .card {
+    padding: 1rem 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Dashboard Exam List Cards */
+  .exam-list-card {
+    padding: 1rem 0.9rem !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+
+  .exam-list-card-info {
+    flex: none !important;
+    width: 100%;
+  }
+
+  .exam-list-card-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .exam-list-card-actions .btn,
+  .exam-list-card-actions a.btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+  }
+
+  /* Exam Top Bar */
+  .exam-topbar {
+    padding: 0.75rem 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .exam-topbar-info {
+    flex: none;
+  }
+
+  .exam-topbar-actions {
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .exam-topbar-actions .timer-badge {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .exam-topbar-actions .btn,
+  .exam-topbar-actions a.btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 0.5rem 0.65rem !important;
+    font-size: 0.85rem !important;
   }
 
   /* Dashboard Hero */
@@ -1372,7 +1514,8 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
   }
 
   /* Form Inputs Stack on Mobile */
-  #tab-generator div[style*="grid-template-columns: 1fr 1fr"] {
+  #tab-generator div[style*="grid-template-columns: 1fr 1fr"],
+  #form-register div[style*="grid-template-columns: 1fr 1fr"] {
     grid-template-columns: 1fr !important;
     gap: 0.75rem !important;
   }
@@ -1429,10 +1572,13 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
   .panel-header {
     padding: 0.65rem 0.85rem;
     font-size: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
   .panel-content {
     padding: 0.85rem;
+    -webkit-overflow-scrolling: touch;
   }
 
   .question-text {
@@ -1470,9 +1616,41 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
     padding: 0.35rem 0.75rem;
   }
 
-  /* True/False Buttons Mobile */
-  .tf-actions {
-    flex-direction: row;
+  /* True/False Matrix Table: stack each statement cleanly on narrow phones */
+  .tf-matrix-table,
+  .tf-matrix-table tbody,
+  .tf-matrix-table tr,
+  .tf-matrix-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .tf-matrix-table thead {
+    display: none;
+  }
+
+  .tf-matrix-table tr {
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0;
+  }
+
+  .tf-matrix-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .tf-matrix-table td {
+    border-bottom: none;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .tf-actions-cell {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .tf-btn-group {
+    display: flex;
     width: 100%;
     gap: 0.5rem;
   }
@@ -1505,6 +1683,41 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
     border-radius: 0.5rem;
   }
 
+  /* Admin Exam Editor Mobile */
+  #exam-editor-modal {
+    padding: 0.35rem !important;
+  }
+
+  #exam-editor-modal > div {
+    max-height: 96dvh !important;
+  }
+
+  .editor-meta-grid {
+    grid-template-columns: 1fr;
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .editor-body-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .editor-body-grid > div:first-child {
+    border-right: none !important;
+    border-bottom: 1px solid #e2e8f0;
+    max-height: 150px;
+  }
+
+  #editor-question-list {
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)) !important;
+  }
+
+  /* Touch-friendly horizontal scroll on wide tables */
+  div[style*="overflow-x: auto"] {
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Zoom Lightbox Mobile */
   .img-zoom-toolbar {
     padding: 0.5rem 0.75rem;
@@ -1517,16 +1730,21 @@ button, input, select, textarea, .option-item, .palette-btn, .tf-btn {
     gap: 0.25rem;
   }
 
-  /* Sticky Bottom Exam Action Controls for Mobile Comfort */
+  /* Sticky Bottom Exam Action Controls for Mobile Comfort + iPhone safe area */
   #exam-navigation-actions {
     position: sticky;
     bottom: 0;
     background: #ffffff;
     z-index: 50;
     box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
-    margin: 1rem -0.75rem 0 -0.75rem !important;
-    padding: 0.65rem 0.75rem !important;
+    margin: 1rem -0.85rem 0 -0.85rem !important;
+    padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom)) 0.85rem !important;
     border-top: 1.5px solid #cbd5e1 !important;
+  }
+
+  #exam-navigation-actions button {
+    flex: 1;
+    min-height: 44px;
   }
 }
 

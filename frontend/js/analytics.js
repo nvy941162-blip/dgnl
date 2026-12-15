@@ -218,54 +218,11 @@ const analyticsView = {
       adviceBox.innerHTML = formatted;
     }
 
-    // Tự động lưu các câu sai vào Sổ Tay Bẫy Điểm (Mistake Notebook)
-    this.autoSaveMistakes(data);
-
     // 6. Detailed question review table
     this.renderDetailedQuestionsTable('all');
 
     // 7. Load tiến trình lịch sử học tập
     this.loadHistoryChart();
-  },
-
-  autoSaveMistakes(data) {
-    try {
-      const results = data.grade_report?.detailed_results || [];
-      const examTitle = data.grade_report?.is_spt ? "Bài thi SPT ĐHSPHN" : "Bài thi ĐGNL V-ACT";
-      let notebook = JSON.parse(localStorage.getItem('dgnl_mistakes_notebook') || '[]');
-      
-      let addedCount = 0;
-      results.forEach(r => {
-        if (!r.is_correct && r.user_answer !== null && r.user_answer !== "") {
-          const exists = notebook.some(m => m.prompt === r.prompt);
-          if (!exists) {
-            notebook.unshift({
-              id: 'mis_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-              exam_title: examTitle,
-              question_number: r.question_number,
-              domain: r.domain,
-              prompt: r.prompt,
-              user_answer: r.user_answer,
-              correct_answer: r.correct_answer,
-              explanation: r.explanation,
-              question_type: r.question_type,
-              options: r.options,
-              tf_statements: r.tf_statements,
-              saved_at: new Date().toLocaleDateString('vi-VN')
-            });
-            addedCount++;
-          }
-        }
-      });
-      // Giới hạn 100 câu sai gần nhất
-      notebook = notebook.slice(0, 100);
-      localStorage.setItem('dgnl_mistakes_notebook', JSON.stringify(notebook));
-      if (typeof app !== 'undefined' && app.updateMistakeBadge) {
-        app.updateMistakeBadge(notebook.length);
-      }
-    } catch (e) {
-      console.warn("Could not auto-save mistakes:", e);
-    }
   },
 
   renderDetailedQuestionsTable(filter = 'all') {

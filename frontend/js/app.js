@@ -182,9 +182,6 @@ const app = {
     if (typeof generatorStudio !== 'undefined' && generatorStudio.loadNextExamTitle) {
       generatorStudio.loadNextExamTitle();
     }
-    if (typeof mistakesNotebook !== 'undefined' && mistakesNotebook.updateBadge) {
-      mistakesNotebook.updateBadge();
-    }
   },
 
   setupEventListeners() {
@@ -604,8 +601,8 @@ const app = {
       ` : '';
 
       return `
-        <div style="border: 1px solid var(--border); border-radius: 0.6rem; padding: 1.25rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; background: #ffffff; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.06)'" onmouseout="this.style.boxShadow='none'">
-          <div>
+        <div class="exam-list-card" style="border: 1px solid var(--border); border-radius: 0.6rem; padding: 1.25rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: #ffffff; transition: box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.06)'" onmouseout="this.style.boxShadow='none'">
+          <div class="exam-list-card-info" style="flex: 1 1 320px; min-width: 0;">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-wrap: wrap;">
               <h4 style="font-size: 1.1rem; color: var(--primary);">${e.title}</h4>
               ${badgeHtml}
@@ -618,7 +615,7 @@ const app = {
               ${e.subject ? `<span>📚 Môn: <strong>${e.subject}</strong></span>` : ''}
             </div>
           </div>
-          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+          <div class="exam-list-card-actions" style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <a href="/api/exams/${e.id}/print" target="_blank" class="btn btn-outline" style="text-decoration: none; padding: 0.55rem 0.85rem; font-size: 0.85rem; font-weight: 600;" title="Mở bản in A4 và đáp án chuẩn khảo thí">
               🖨️ In Đề
             </a>
@@ -689,127 +686,6 @@ const app = {
       this.showTab('dashboard');
     } catch (err) {
       alert('Lỗi lưu cài đặt: ' + err.message);
-    }
-  }
-};
-
-// Mistake Notebook Controller (Sổ Tay Bẫy Điểm & Luyện Tập Câu Sai)
-const mistakesNotebook = {
-  openModal() {
-    const modal = document.getElementById('mistakes-modal');
-    if (modal) {
-      modal.style.display = 'flex';
-      this.render();
-    }
-  },
-  closeModal() {
-    const modal = document.getElementById('mistakes-modal');
-    if (modal) modal.style.display = 'none';
-  },
-  getStorageKey() {
-    const user = (window.authManager && window.authManager.currentUser) ? window.authManager.currentUser.username : 'default';
-    return `dgnl_mistakes_notebook_${user}`;
-  },
-  getItems() {
-    try {
-      return JSON.parse(localStorage.getItem(this.getStorageKey()) || '[]');
-    } catch {
-      return [];
-    }
-  },
-  render() {
-    const items = this.getItems();
-    const container = document.getElementById('mistakes-list-container');
-    const label = document.getElementById('mistakes-total-label');
-    if (label) label.innerText = `Đang có ${items.length} câu hỏi cần khắc phục bẫy điểm`;
-    this.updateBadge();
-
-    if (!container) return;
-    if (items.length === 0) {
-      container.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 2rem;">Chưa có câu sai nào trong sổ tay. Hãy làm bài thi thử để hệ thống tự động ghi nhận nhé!</p>';
-      return;
-    }
-
-    container.innerHTML = items.map((m, idx) => {
-      const tutorId = (typeof analyticsView !== 'undefined' && analyticsView.registerTutorPayload)
-        ? analyticsView.registerTutorPayload({
-            question_number: m.question_number || (idx + 1),
-            prompt: m.prompt,
-            user_answer: m.user_answer,
-            correct_answer: m.correct_answer,
-            explanation: m.explanation,
-            question_type: m.question_type || 'multiple_choice'
-          })
-        : null;
-      const tutorBtn = tutorId !== null
-        ? `<button class="btn btn-primary btn-sm" onclick="analyticsView.openTutorModal(${tutorId})" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">
-                🤖 Hỏi Gia Sư AI
-              </button>`
-        : '';
-
-      return `
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 0.6rem; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-            <div>
-              <span class="badge badge-primary" style="font-size: 0.75rem;">${m.domain || 'Tổng hợp'}</span>
-              <strong style="margin-left: 0.5rem; color: #1e293b;">Câu ${idx + 1} (${m.exam_title || 'Đề thi'})</strong>
-            </div>
-            <div style="display: flex; gap: 0.4rem; align-items: center;">
-              ${tutorBtn}
-              <button class="btn btn-outline btn-sm" onclick="mistakesNotebook.deleteItem('${m.id}')" style="font-size: 0.8rem; padding: 0.3rem 0.6rem; color: #dc2626; border-color: #fecaca;">
-                🗑️ Xóa
-              </button>
-            </div>
-          </div>
-          <div style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.75rem; color: #334155;">
-            ${app.formatMathText(m.prompt)}
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; background: #f8fafc; padding: 0.65rem 0.85rem; border-radius: 0.4rem; font-size: 0.85rem; margin-bottom: 0.5rem;">
-            <div><span style="color: #dc2626; font-weight: 700;">❌ Bạn đã chọn:</span> ${typeof m.user_answer === 'object' ? JSON.stringify(m.user_answer) : m.user_answer}</div>
-            <div><span style="color: #16a34a; font-weight: 700;">✅ Đáp án đúng:</span> ${typeof m.correct_answer === 'object' ? JSON.stringify(m.correct_answer) : m.correct_answer}</div>
-          </div>
-          ${m.explanation ? `
-            <div style="font-size: 0.85rem; color: #475569; background: #fffbeb; border-left: 3px solid #f59e0b; padding: 0.5rem 0.75rem; border-radius: 0.2rem;">
-              <strong>💡 Phân tích & Lời giải:</strong> ${app.formatMathText(m.explanation)}
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }).join('');
-
-    app.renderMath(container);
-  },
-  deleteItem(id) {
-    let items = this.getItems().filter(m => m.id !== id);
-    localStorage.setItem(this.getStorageKey(), JSON.stringify(items));
-    this.render();
-  },
-  clearAll() {
-    if (!confirm("Bạn có chắc chắn muốn xóa toàn bộ câu hỏi trong Sổ tay câu sai không?")) return;
-    localStorage.removeItem(this.getStorageKey());
-    this.render();
-  },
-  startDrill() {
-    const items = this.getItems();
-    if (items.length === 0) {
-      alert("Sổ tay chưa có câu sai nào để luyện tập!");
-      return;
-    }
-    this.closeModal();
-    // Lấy tối đa 10 câu
-    const drillSet = items.slice(0, 10);
-    examRunner.startCustomMistakePractice(drillSet);
-  },
-  updateBadge() {
-    const items = this.getItems();
-    const badge = document.getElementById('mistakes-count-badge');
-    if (badge) {
-      if (items.length > 0) {
-        badge.innerText = items.length;
-        badge.style.display = 'inline-block';
-      } else {
-        badge.style.display = 'none';
-      }
     }
   }
 };

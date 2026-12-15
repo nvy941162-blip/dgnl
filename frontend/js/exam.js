@@ -52,53 +52,6 @@ const examRunner = {
     }
   },
 
-  startCustomMistakePractice(mistakes) {
-    if (!mistakes || mistakes.length === 0) {
-      alert("Sổ tay chưa có câu sai nào!");
-      return;
-    }
-    const questions = mistakes.map((m, idx) => ({
-      id: m.id || ('q_mis_' + idx),
-      question_number: idx + 1,
-      section_id: 'part_1',
-      domain: m.domain || 'Luyện tập câu sai',
-      prompt: m.prompt,
-      passage: m.passage || null,
-      chart_image: null,
-      question_type: m.question_type || 'multiple_choice',
-      options: m.options || [],
-      tf_statements: m.tf_statements || [],
-      points: 10.0,
-      difficulty: 'Vận dụng'
-    }));
-
-    this.examData = {
-      id: 'mistake_practice_' + Date.now(),
-      title: `Luyện Tập Bứt Phá: ${questions.length} Câu Từng Sai`,
-      duration_minutes: Math.max(15, questions.length * 2),
-      exam_type: 'spt',
-      max_score: questions.length * 10,
-      questions: questions
-    };
-
-    this.currentQuestionIndex = 0;
-    this.userAnswers = {};
-    this.flaggedQuestions = new Set();
-    this.remainingSeconds = this.examData.duration_minutes * 60;
-    this.examStartTime = Date.now();
-
-    document.getElementById('exam-title-display').innerText = this.examData.title;
-    const printBtn = document.getElementById('exam-print-btn');
-    if (printBtn) printBtn.style.display = 'none';
-
-    this.renderPalette();
-    this.renderCurrentQuestion();
-    this.startTimer();
-
-    app.showTab('exam');
-    this.saveSession();
-  },
-
   startTimer() {
     if (this.timerInterval) clearInterval(this.timerInterval);
     
