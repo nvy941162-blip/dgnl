@@ -192,7 +192,9 @@ class GeminiKeyRotator:
             prompt=prompt,
             system_instruction=system_instruction,
             response_json=True,
-            max_output_tokens=max_output_tokens
+            max_output_tokens=max_output_tokens,
+            max_attempts=4,
+            timeout=35.0
         )
         if not ok:
             return False, None, key_mask

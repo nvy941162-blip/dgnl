@@ -582,126 +582,57 @@ CHỈ TRẢ VỀ JSON ARRAY HỢP LỆ.
                     sample_vact_fps.add(get_prompt_fingerprint(sq["prompt"]))
 
             # -------------------------------------------------------------
-            # BƯỚC 1: KÍCH HOẠT HỘI ĐỒNG PHẦN 1 (SỬ DỤNG NGÔN NGỮ: 60 CÂU = 600Đ)
+            # BƯỚC 1-3: CHẠY SONG SONG HỘI ĐỒNG TÁC TỬ 11 PHÂN MÔN V-ACT 2026
+            # (Sử dụng ThreadPoolExecutor xoay vòng đa key để rút ngắn từ ~5 phút xuống ~1-2 phút)
             # -------------------------------------------------------------
-            task["percent"] = 12
-            task["current_step"] = "LangGraph: Kích hoạt HyDE RAG & Language Agent sinh 30 câu Tiếng Việt chuẩn V-ACT 2026..."
-            add_log("HyDE RAG Agent", f"Truy xuất kho tri thức văn học, ngữ nghĩa & đọc hiểu V-ACT 2026 về: '{topic_theme}'.")
-            time.sleep(1.5)
+            task["percent"] = 10
+            task["current_step"] = "LangGraph: Kích hoạt song song Hội đồng Tác tử 11 phân môn chuẩn V-ACT 2026..."
+            add_log("HyDE RAG Agent", f"Truy xuất tri thức & khởi chạy song song 11 phân môn V-ACT 2026 về: '{topic_theme}'.")
 
-            # 30 câu Tiếng Việt mới (Câu 1 - 30)
-            vn_items = domain_generators.generate_vietnamese_batch(topic_theme, target_count=30)
-            for it in vn_items[:30]:
-                passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                refined_q["question_number"] = len(questions) + 1
-                refined_q["domain"] = "vietnamese"
-                refined_q["section_id"] = "part_1_vietnamese"
-                questions.append(refined_q)
-                task["generated_count"] = len(questions)
-            add_log("Language Agent", "Đã sinh và thẩm định 30 câu Tiếng Việt mới (Câu 1 - 30 | Phần 1: Sử dụng ngôn ngữ).")
+            domain_specs = [
+                ("vietnamese", "part_1_vietnamese", 30, lambda: domain_generators.generate_vietnamese_batch(topic_theme, target_count=30), "Language Agent", "30 câu Tiếng Việt (Câu 1 - 30)"),
+                ("english", "part_1_english", 30, lambda: domain_generators.generate_english_batch(topic_theme, target_count=30), "Language Agent", "30 câu Tiếng Anh (Câu 31 - 60)"),
+                ("math", "part_2_math", 30, lambda: domain_generators.generate_math_batch(topic_theme, target_count=30), "Math Agent", "30 câu Toán học KaTeX (Câu 61 - 90)"),
+                ("logic", "part_3_logic_data", 6, lambda: domain_generators.generate_logic_batch(topic_theme, target_count=6), "Logic & Data Agent", "6 câu Tư duy logic (Câu 91 - 96)"),
+                ("data_analysis", "part_3_logic_data", 6, lambda: domain_generators.generate_data_analysis_batch(topic_theme, target_count=6), "Logic & Data Agent", "6 câu Phân tích số liệu & biểu đồ (Câu 97 - 102)"),
+                ("chemistry", "part_3_scientific_reasoning", 3, lambda: domain_generators.generate_chemistry_batch(topic_theme, target_count=3), "Science Council", "3 câu Hóa học"),
+                ("physics", "part_3_scientific_reasoning", 3, lambda: domain_generators.generate_physics_batch(topic_theme, target_count=3), "Science Council", "3 câu Vật lý"),
+                ("biology", "part_3_scientific_reasoning", 3, lambda: domain_generators.generate_biology_batch(topic_theme, target_count=3), "Science Council", "3 câu Sinh học"),
+                ("history", "part_3_scientific_reasoning", 3, lambda: domain_generators.generate_history_batch(topic_theme, target_count=3), "Social & Law Agent", "3 câu Lịch sử"),
+                ("geography", "part_3_scientific_reasoning", 3, lambda: domain_generators.generate_geography_batch(topic_theme, target_count=3), "Social & Law Agent", "3 câu Địa lý"),
+                ("civics_law", "part_3_scientific_reasoning", 3, lambda: domain_generators.generate_civics_law_batch(topic_theme, target_count=3), "Economics & Law Agent", "3 câu GD Kinh tế & Pháp luật"),
+            ]
 
-            task["percent"] = 28
-            task["current_step"] = "Language Agent: Sinh 30 câu Tiếng Anh chuẩn V-ACT 2026 (Grammar, Error ID & Reading)..."
-            time.sleep(1.5)
+            domain_results: Dict[str, List[Dict[str, Any]]] = {}
+            completed_q_count = 0
 
-            # 30 câu Tiếng Anh mới (Câu 31 - 60)
-            en_items = domain_generators.generate_english_batch(topic_theme, target_count=30)
-            for it in en_items[:30]:
-                passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                refined_q["question_number"] = len(questions) + 1
-                refined_q["domain"] = "english"
-                refined_q["section_id"] = "part_1_english"
-                questions.append(refined_q)
-                task["generated_count"] = len(questions)
-            add_log("Language Agent", "Đã hoàn thành 30 câu Tiếng Anh mới (Câu 31 - 60 | Phần 1 đạt trọn 60 câu - 600đ).")
+            with ThreadPoolExecutor(max_workers=6) as executor:
+                future_to_spec = {
+                    executor.submit(fn): (dom, sec_id, cnt, agent_lbl, desc_lbl)
+                    for dom, sec_id, cnt, fn, agent_lbl, desc_lbl in domain_specs
+                }
+                for fut in as_completed(future_to_spec):
+                    dom, sec_id, cnt, agent_lbl, desc_lbl = future_to_spec[fut]
+                    raw_items = fut.result() or []
+                    refined_list: List[Dict[str, Any]] = []
+                    for it in raw_items[:cnt]:
+                        passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
+                        refined_q["domain"] = dom
+                        refined_q["section_id"] = sec_id
+                        refined_list.append(refined_q)
+                    domain_results[dom] = refined_list
+                    completed_q_count += len(refined_list)
+                    task["generated_count"] = completed_q_count
+                    task["percent"] = min(86, 12 + int((completed_q_count / 120.0) * 74))
+                    task["current_step"] = f"{agent_lbl}: Đã hoàn thành {desc_lbl} ({completed_q_count}/120 câu)..."
+                    add_log(agent_lbl, f"Đã sinh và thẩm định {desc_lbl}.")
 
-            # -------------------------------------------------------------
-            # BƯỚC 2: KÍCH HOẠT PHẦN 2 (TOÁN HỌC ĐỘC LẬP: 30 CÂU = 300Đ)
-            # -------------------------------------------------------------
-            task["percent"] = 48
-            task["current_step"] = "Math Agent: Giải toán THPT & sinh 30 câu Toán học chuẩn V-ACT 2026 (KaTeX)..."
-            time.sleep(1.8)
-
-            # 30 câu Toán học (Câu 61 - 90)
-            math_items = domain_generators.generate_math_batch(topic_theme, target_count=30)
-            for it in math_items[:30]:
-                passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                refined_q["question_number"] = len(questions) + 1
-                refined_q["domain"] = "math"
-                refined_q["section_id"] = "part_2_math"
-                questions.append(refined_q)
-                task["generated_count"] = len(questions)
-            add_log("Math Agent", "Đã hoàn thành 30 câu Toán học độc lập chuẩn KaTeX (Câu 61 - 90 | Phần 2: 300đ).")
-
-            # -------------------------------------------------------------
-            # BƯỚC 3: PHẦN 3 - TƯ DUY KHOA HỌC (30 CÂU = 300Đ)
-            #   3.1. Logic & Phân tích số liệu (12 câu: 6 Logic + 6 Số liệu)
-            # -------------------------------------------------------------
-            task["percent"] = 60
-            task["current_step"] = "Logic & Data Agent: Sinh 6 câu Tư duy logic & 6 câu Phân tích số liệu kèm biểu đồ..."
-            time.sleep(1.4)
-
-            # 6 câu Tư duy logic (Câu 91 - 96)
-            logic_items = domain_generators.generate_logic_batch(topic_theme, target_count=6)
-            for it in logic_items[:6]:
-                passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                refined_q["question_number"] = len(questions) + 1
-                refined_q["domain"] = "logic"
-                refined_q["section_id"] = "part_3_logic_data"
-                questions.append(refined_q)
-                task["generated_count"] = len(questions)
-
-            # 6 câu Phân tích số liệu kèm ảnh biểu đồ & bảng thống kê (Câu 97 - 102)
-            data_items = domain_generators.generate_data_analysis_batch(topic_theme, target_count=6)
-            for it in data_items[:6]:
-                passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                refined_q["question_number"] = len(questions) + 1
-                refined_q["domain"] = "data_analysis"
-                refined_q["section_id"] = "part_3_logic_data"
-                questions.append(refined_q)
-                task["generated_count"] = len(questions)
-            add_log("Logic & Data Agent", "Đã xuất biểu đồ trực quan và hoàn thành 12 câu Phần 3.1: Logic & Phân tích số liệu (Câu 91 - 102).")
-
-            # -------------------------------------------------------------
-            #   3.2. Suy luận khoa học (18 câu = 6 chùm x 3 câu: Hóa, Lý, Sinh, Sử, Địa, KT&PL)
-            # -------------------------------------------------------------
-            task["percent"] = 72
-            task["current_step"] = "Science Council: Sinh 3 chùm KHTN (Hóa học, Vật lý, Sinh học - 9 câu)..."
-            time.sleep(1.4)
-
-            for dom_name, gen_fn in [
-                ("chemistry", domain_generators.generate_chemistry_batch),
-                ("physics", domain_generators.generate_physics_batch),
-                ("biology", domain_generators.generate_biology_batch),
-            ]:
-                cluster_items = gen_fn(topic_theme, target_count=3)
-                for it in cluster_items[:3]:
-                    passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                    refined_q["question_number"] = len(questions) + 1
-                    refined_q["domain"] = dom_name
-                    refined_q["section_id"] = "part_3_scientific_reasoning"
-                    questions.append(refined_q)
-                    task["generated_count"] = len(questions)
-            add_log("Science Council", "Đã hoàn thành 9 câu Suy luận khoa học Tự nhiên: Hóa học, Vật lý, Sinh học (Câu 103 - 111).")
-
-            task["percent"] = 84
-            task["current_step"] = "Social & Law Council: Sinh 3 chùm KHXH & GD Kinh tế - Pháp luật (Sử, Địa, KT&PL - 9 câu)..."
-            time.sleep(1.4)
-
-            for dom_name, gen_fn in [
-                ("history", domain_generators.generate_history_batch),
-                ("geography", domain_generators.generate_geography_batch),
-                ("civics_law", domain_generators.generate_civics_law_batch),
-            ]:
-                cluster_items = gen_fn(topic_theme, target_count=3)
-                for it in cluster_items[:3]:
-                    passed, refined_q, report = self.critic_agent.evaluate_and_refine(it)
-                    refined_q["question_number"] = len(questions) + 1
-                    refined_q["domain"] = dom_name
-                    refined_q["section_id"] = "part_3_scientific_reasoning"
-                    questions.append(refined_q)
-                    task["generated_count"] = len(questions)
-            add_log("Economics & Law Agent", "Đã hoàn thành 9 câu Lịch sử, Địa lý & GD Kinh tế - Pháp luật (Câu 112 - 120 | Phần 3: 300đ).")
+            # Ghép đúng thứ tự chuẩn V-ACT 2026 (1 -> 120)
+            for dom, _, _, _, _, _ in domain_specs:
+                for q in domain_results.get(dom, []):
+                    q["question_number"] = len(questions) + 1
+                    questions.append(q)
+            task["generated_count"] = len(questions)
 
             # -------------------------------------------------------------
             # BƯỚC KHỬ TRÙNG LẶP 2 LỚP TUYỆT ĐỐI (VỚI ĐỀ MẪU & NỘI BỘ 120 CÂU)
@@ -743,7 +674,6 @@ CHỈ TRẢ VỀ JSON ARRAY HỢP LỆ.
                             break
                 seen_vact_fp.add(fp)
             add_log("Deduplication Gatekeeper", "Đã kiểm tra 2 lớp: 0 câu trùng đề mẫu V-ACT 2026 và 120/120 câu độc bản hoàn toàn.")
-            time.sleep(1.5)
 
             # -------------------------------------------------------------
             # BƯỚC 4: CRITIC AGENT & IRT WEIGHTING CHUẨN V-ACT 2026 (600-300-300)
@@ -756,14 +686,12 @@ CHỈ TRẢ VỀ JSON ARRAY HỢP LỆ.
                 q["points"] = weights.get(q["question_number"], 10.0)
 
             add_log("Critic Agent", "Đã kiểm duyệt 120/120 câu chuẩn V-ACT 2026 (60 Ngôn ngữ - 30 Toán - 30 Tư duy khoa học | 1200.0đ IRT).")
-            time.sleep(1.5)
 
             # -------------------------------------------------------------
-            # BƯỚC 5: LƯU ĐỀ THI VÀO CƠ SỞ DỮ LIỆU SQLITE
+            # BƯỚC 5: LƯU ĐỀ THI VÀO CƠ SỞ DỮ LIỆU
             # -------------------------------------------------------------
             task["percent"] = 98
             task["current_step"] = "Đang lưu đề thi V-ACT 2026 (120 câu) vào cơ sở dữ liệu hệ thống..."
-            time.sleep(0.8)
 
             new_exam_id = f"exam_ai_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:4]}"
             db = SessionLocal()
